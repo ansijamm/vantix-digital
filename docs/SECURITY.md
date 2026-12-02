@@ -74,6 +74,43 @@ Since 2 December 2026 every order and question is saved on the server (`src/lib/
 - **Honest results:** a visitor is told "received" only if the submission was really saved, really emailed, or both. Tested both ways (section 3).
 - **What this does not do:** the files are plain text, not encrypted. Anyone who can sign in to the server or the hosting account can read them. There is no automatic deletion. See "Unresolved risks".
 
+This folder method is used on your own computer and on hosts that keep files. **It is not used on Netlify,** where the site is hosted today. The next section describes what applies there.
+
+### On Netlify, the current host (since 2 December 2026)
+
+On Netlify the two forms are sent by the visitor's browser straight to **Netlify Forms**. Netlify stores each submission in your dashboard and emails you. This changes several things in this report, and you should know them plainly.
+
+**What is weaker than on a host with its own server routes**
+
+- **The checks run in the visitor's browser, not on a server you control.** The form still checks every field before sending, but a person who wants to can skip the form and post anything they like directly to Netlify Forms. The protections in the tables above (server-side validation, rate limits, the price recalculated on the server, JPEG-only uploads checked by content) apply to the site's own server routes and are **not in force for Netlify Forms**.
+- **So treat what arrives as untrusted.** An order's estimate is a guide worked out in the customer's browser. A "reference picture" link could in principle point to a file that is not a picture. Open pictures only when you expect them. Never run a file. Links typed by a customer should be looked at before opening.
+- **Spam filtering is Netlify's,** not this site's: an automatic filter plus a hidden trap field. It can wrongly mark a real message as spam. Such a message is kept but not emailed, so look at the Spam list in Forms from time to time.
+- **Customer data is held by Netlify** (and passes through its email sender). Its security is then Netlify's and your Netlify account's. Turn on two-factor sign-in for that account.
+
+**What stays true**
+
+- A visitor is told "received" only when Netlify answered that it took the submission. Tested on the live site (section 3).
+- No keys or secrets exist for this setup, so none can leak.
+- The Content Security Policy, the security headers and HTTPS all apply as before. Checked on the live address.
+
+**A weakness found in Netlify's form handling, and the workaround**
+
+Found by testing on the live site on 2 December 2026:
+
+- If anyone sends Netlify a form post it does not recognize (for example with a form name that does not exist), Netlify answers "not found" **and then remembers that answer for the address** for a long time. Every later post to the same address, real ones included, then gets "not found" without being looked at, until the site is next published. One stray or hostile request could silence both forms.
+- During testing, my own probe request caused exactly this, and the next real test submission was refused. The form told the visitor honestly that nothing was received.
+- **Workaround in the site** (`src/lib/netlify-forms.ts`): Netlify remembers the answer per exact spelling of the address. The same file can be addressed in about a hundred million equivalent spellings, so each send uses a new random one, and a refused send is tried again at another. A spelling nobody has used before always reached the real form handler in testing.
+- **What remains:** this relies on behaviour Netlify does not document and could change. Someone determined could still interfere, at a cost of very many requests. If the forms ever report "not received" to real customers, publishing the site again clears Netlify's memory. Your email address is always shown as the fallback.
+
+**The Netlify badge**
+
+On the free plan Netlify adds a small "Powered by Netlify" badge to public sites by inserting its own script into every page. Removing the badge is a paid feature.
+
+- The site's strictest script rule would have blocked that script entirely. On Netlify the rule was therefore relaxed one step (`src/proxy.ts`): script files from the site's own address may run, as well as scripts carrying the per-request code. Scripts from any other website stay blocked.
+- Result, checked on the live site: Netlify's script now loads and creates the badge's frame, but a second small script inside that frame is still blocked by the policy, and **the badge does not visibly appear**.
+- Making it appear would mean listing that inner script's fingerprint in the policy (which breaks whenever Netlify changes the badge) or lowering the protection against injected scripts further. Neither was done.
+- **This is an open point for you.** If Netlify requires the badge on free sites and you want to be certain you comply, the choices are: accept a weaker script policy, or move to a paid Netlify plan that removes the badge. Netlify's terms on this were not read.
+
 **Malware scanning:** there is no antivirus scan, because that needs a paid external service. The practical protection is the combination above: only genuine JPEG images are accepted, they are never served or run by the site, and they reach you through your email provider, which scans attachments itself. See "Unresolved risks".
 
 ### Payments
@@ -154,6 +191,24 @@ Not tested, because no account exists yet: real email delivery through Resend, a
 
 The test submissions were deleted afterwards.
 
+**Live site on Netlify (2 December 2026, https://vantix-digital-studio.netlify.app)**
+
+| Attempt | Result |
+| --- | --- |
+| Open the site from outside, with no Netlify sign-in | 200. Content Security Policy header present, `X-Frame-Options: DENY` |
+| 25 pages and files reached from the site's own links | All load |
+| Unknown address | 404 |
+| Question sent through `/contact` in the browser | Netlify answered 200. Thank-you shown with reference `VD-261202-0A02A5`. Listed in Netlify Forms |
+| Order sent through all six steps of `/start?theme=luxury-signature` with one picture | Theme was preselected from the link. Netlify answered 200. Thank-you shown with reference `VD-261202-67D897`. Listed in Netlify Forms with all 25 fields and the picture. Estimate $5,500 + $450 = $5,950 |
+| Post with a form name Netlify does not know | 404. The site treats this as "not received" |
+| The same test before the workaround: real submission right after an unknown post | Refused with a remembered 404. Visitor shown "Your question was not received… email us directly". **No success message** |
+| Real submission to a freshly spelled address after the plain address was refused | Accepted (200) |
+| Three near-identical test posts sent within one second | Netlify filed them under Spam: stored, not emailed |
+| Email alert | Recipient `abduladelmailman@gmail.com` shown as confirmed in Netlify. **Arrival in the inbox was not verified by me:** only the owner can see that inbox |
+| Home page at phone width | No sideways scrolling |
+
+The test submissions are labelled "TEST" and were left in Netlify Forms for the owner to see and delete.
+
 **Order process route (1 December 2026)**
 
 | Attempt | Result |
@@ -203,6 +258,12 @@ The test submissions were deleted afterwards.
 | No automatic deletion of saved submissions | Not built | Decide a retention period and delete old folders by hand. Delete a customer's folder when they ask (the privacy page promises this) |
 | Saved submissions are not backed up by GitHub | On purpose: customer data must not go into a code repository | Back up the data folder separately, somewhere private |
 | On Vercel nothing can be saved | Vercel does not let a website keep files | Email (Resend) is required there and is the only record. See DEPLOYMENT.md for the alternatives |
+| On Netlify, form checks are not enforced by a server | Netlify Forms accepts posts directly | Treat every submission as untrusted (see "On Netlify, the current host"). If abuse appears, add Netlify's reCAPTCHA option to the forms, or move the forms back behind the site's own server routes with an email service |
+| Netlify can remember a "not found" answer and refuse real submissions | Behaviour of Netlify's network, not of this site | Worked around with a new address per send. If customers report "not received", publish the site again and tell Netlify support |
+| Netlify may wrongly file a real message as spam | Automatic filter | Look at Forms → Spam every week or two |
+| Submissions on Netlify exist only in Netlify | No second copy is made | Use "Download CSV" in Forms regularly, and keep the notification emails |
+| The Netlify badge does not show | Part of it is blocked by the site's security policy | Open point for the owner. See "The Netlify badge" |
+| The free plan pauses the site when its monthly credits run out | Netlify's rule | Watch the usage emails. Do not publish many small changes one by one |
 | The four theme examples use stock photographs | Free Unsplash License, checked by eye for faces, logos and artworks, not by a lawyer | Sources are recorded in LICENSES.md. Replace any picture you have doubts about |
 
 ## 5. Maintenance

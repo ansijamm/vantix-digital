@@ -1,10 +1,91 @@
 # Deployment
 
-How to put the website online using accounts that **you** own, and how to move it elsewhere later.
-
-Recommended setup: **GitHub** (code) → **Vercel** (hosting) → **your domain**.
+How the website is online today, using accounts that **you** own, and how to move it elsewhere later.
 
 Whenever a step asks you to sign in, create an account, accept terms or pay, do that part yourself. Never share a password or an API key with anyone, including an AI assistant.
+
+---
+
+## Where the site is now (set up on 2 December 2026)
+
+| | |
+| --- | --- |
+| **Public address** | https://vantix-digital-studio.netlify.app |
+| **Host** | Netlify, **Free plan**, in your own account ("Spect Uchiha's team") |
+| **Code** | GitHub, private repository `ansijamm/vantix-digital`, branch `main` |
+| **Orders and questions** | Netlify Forms: kept in your Netlify dashboard and emailed to you |
+| **Cost** | $0. No card was entered anywhere |
+
+You chose a free host. Vercel's free plan was ruled out because its terms limit it to personal or non-commercial use. The address `vantix-digital.netlify.app` and `vantixdigital.netlify.app` were already taken by someone else, so you picked `vantix-digital-studio`.
+
+### How an update reaches the live site
+
+Every `git push` to the `main` branch makes Netlify rebuild and publish the site by itself, in about a minute.
+
+**Each publish costs 15 of your 300 monthly credits.** See the next section before pushing small changes one by one.
+
+To upload a change to GitHub **without** publishing it (for example a change to these documents), put `[skip netlify]` anywhere in the commit message.
+
+### The limits of the free plan
+
+Read from Netlify's own pages on 2 December 2026. They can change: check https://www.netlify.com/pricing/.
+
+| What | Cost in credits |
+| --- | --- |
+| Monthly allowance | 300 credits |
+| Publishing the site | 15 each |
+| Visitors' data | 20 per GB |
+| Page and file requests | 2 per 10,000 |
+| Running the pages | 10 per GB-hour |
+| Form submissions | Free |
+
+- **If the credits run out, Netlify pauses the site until the next month.** It emails you at 50%, 75% and 100%. A paused site is offline for everyone.
+- As a rough guide: with a handful of updates a month, a few thousand visits fit. This is an estimate, not a measurement.
+- See what is left: Netlify → your team → **Usage**. On 2 December 2026, after setup, 255 credits remained.
+- **"Powered by Netlify" badge.** On the free plan Netlify adds a small badge to public sites, and removing it is a paid feature. See "The Netlify badge" in [SECURITY.md](SECURITY.md) for how it sits with this site's security policy. It is an open point for you to decide.
+- One thing not checked: Netlify's pricing page and website terms show no ban on business use of the free plan. Its full service agreement was not read.
+
+### Settings made in Netlify
+
+| Where in Netlify | Setting | Value |
+| --- | --- | --- |
+| Manage → General → Project name | Name | `vantix-digital-studio` |
+| Manage → Keys and secrets | `NEXT_PUBLIC_SITE_URL` | `https://vantix-digital-studio.netlify.app` |
+| Manage → Forms | Form detection | On |
+| Manage → Forms → Notifications | Email, any form | `abduladelmailman@gmail.com` (confirmed by you from Netlify's email) |
+| Manage → General → Visitor access | Visibility | Public |
+
+No secret keys are stored in Netlify. None are needed for this setup.
+
+To change the address later: change the project name, then change `NEXT_PUBLIC_SITE_URL` to match, then publish once (push any change). To use your own domain (bought from a registrar, yearly fee): Netlify → **Domains**, then set `NEXT_PUBLIC_SITE_URL` to it.
+
+### How the forms work on Netlify
+
+Free hosts do not let a website keep files, so the site cannot save orders itself there. Instead:
+
+1. When the site is built on Netlify it switches itself to "Netlify mode" (see `next.config.ts`).
+2. `public/__forms.html` tells Netlify which forms and fields exist: `order` and `question`.
+3. "Place an order" and "Ask a question" send what the visitor typed straight to Netlify Forms.
+4. Netlify keeps it under **Forms** in your dashboard and emails you. Pressing Reply answers the customer.
+5. The visitor sees "received" only when Netlify answered that it took the submission. Otherwise they see "not received" and your email address.
+
+Reading and managing submissions is described in [MAINTENANCE.md](MAINTENANCE.md). A weakness found in Netlify's form handling, and how the site works around it, is in [SECURITY.md](SECURITY.md).
+
+**If you add, remove or rename a form field,** change it in both `src/lib/netlify-forms.ts` and `public/__forms.html`. Netlify silently drops any field that is not listed in that HTML file.
+
+### Checked on the live site on 2 December 2026
+
+- The site opens from outside without any sign-in. 25 pages and files all load. Unknown addresses give "not found".
+- A real question sent through `/contact`: accepted by Netlify, thank-you shown with a reference, visible in the dashboard.
+- A real order sent through all six steps of `/start` with a picture: accepted, visible in the dashboard with every field and the picture.
+- The email alert shows as confirmed in Netlify. **Whether the emails actually arrive in the inbox can only be confirmed by you.**
+- Phone width: the home page does not scroll sideways.
+
+---
+
+## Using another host instead
+
+The rest of this document describes the other route: **GitHub** (code) → **Vercel** or another host → **your domain**. Nothing below is needed while the site stays on Netlify. Step 2 (GitHub) is already done.
 
 ---
 

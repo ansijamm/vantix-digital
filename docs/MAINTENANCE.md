@@ -231,7 +231,34 @@ Change a number, run `npm run build`, deploy. The store, the comparison table, t
 
 ---
 
-## Reading orders and questions
+## Reading orders and questions (on Netlify, the current host)
+
+Every order and every question is kept by Netlify and emailed to you.
+
+**In your email.** Each one arrives at `abduladelmailman@gmail.com` from `formresponses@netlify.com`, with a subject like:
+
+- `New Vantix Digital Order: Jane Doe (VD-261202-67D897)`
+- `New Customer Inquiry: Jane Doe (VD-261202-0A02A5)`
+
+The email lists everything the customer entered. **Press Reply to answer the customer**: the reply is addressed to the email they typed in the form. The code in brackets is the reference the customer saw on screen.
+
+**In your Netlify dashboard.** Sign in at https://app.netlify.com → project `vantix-digital-studio` → **Manage → Forms**. Every submission is listed there, newest first, under `order` or `question`. Click one to see every field. Reference pictures appear as links.
+
+Things to know:
+
+- **Check the Spam list now and then.** Netlify filters spam automatically. Something it wrongly marks as spam is still kept, but you get no email for it. In Forms, change "Show: Verified" to "Spam".
+- **Delete what you no longer need,** and delete a customer's submission when they ask. Open it and use its Actions menu. This cannot be undone.
+- **Download everything:** the "Download CSV" button on the Forms page. Do this now and then as your own backup. Netlify is the only place these are kept.
+- **Change who gets the email:** Forms → Notifications. A new address outside your Netlify team must click Confirm in an email from Netlify before it receives anything.
+- **Change the subject lines:** they are set in `src/lib/netlify-forms.ts` (the lines starting with `subject:`).
+- The estimate in an order is worked out in the customer's browser on this host. It is a guide for you, never a quote. Always send a written quote.
+- Reference pictures are stored by Netlify at long, unguessable links. Open only pictures you expect, and treat anything that is not a picture with suspicion.
+
+The folder-based method below (`npm run inbox`) is what the site uses on your own computer and on any host that keeps files. It is not used on Netlify.
+
+---
+
+## Reading orders and questions (on your computer or a host that keeps files)
 
 Every order ("Place an order") and every question ("Ask a question") is saved on the server the moment it is received, each in its own folder, and is also emailed to you once email is set up.
 
@@ -279,6 +306,8 @@ Reply to the email to answer the customer. **The estimate is not a quote, and no
 Links were typed by the customer. Look at the address before opening one.
 
 To change the questions or steps, edit `src/components/builder/ProjectBuilder.tsx`. The rules for what is accepted are in `src/lib/project-request.ts`, and the upload limits are the `uploadRules` block at the top of that file.
+
+**On Netlify, a field exists in three places.** If you add, remove or rename one, change all three or Netlify will drop it without warning: the form itself (`ProjectBuilder.tsx` or `InquiryForm.tsx`), the list sent to Netlify (`src/lib/netlify-forms.ts`), and the list Netlify reads when the site is published (`public/__forms.html`).
 
 ---
 

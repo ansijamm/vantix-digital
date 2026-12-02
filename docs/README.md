@@ -25,7 +25,9 @@ Every page offers the same two buttons. Their labels and addresses are set once,
 | **Place an order** | `/start` | Six steps: website type, package and theme, size and design, options, description and references, contact details. The estimate updates as the customer chooses. Sending it saves the order on the server and emails it to you |
 | **Ask a question** | `/contact` | A short form: name, email, question. Sending it saves the question on the server and emails it to you |
 
-A customer is told "received" only when the server has really saved the submission, really emailed it, or both. Read saved submissions with `npm run inbox` (see MAINTENANCE.md).
+A customer is told "received" only when the submission was really taken: by Netlify Forms on the live site, or by the site's own server (saved, emailed, or both) anywhere else.
+
+**The site is live at https://vantix-digital-studio.netlify.app** (Netlify, free plan, since 2 December 2026). There, orders and questions arrive in your email and in your Netlify dashboard under Forms. See DEPLOYMENT.md and MAINTENANCE.md.
 
 ## Pages
 
@@ -149,8 +151,12 @@ Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 - Payment terms are still a recommendation ([PAYMENTS.md](PAYMENTS.md)). Theme prices were chosen on 1 December 2026.
 - Optional: founder portrait photos and a line in each founder's own words.
 - Review the logo system at `/brand`.
-- Set up email notifications (Resend, see ENVIRONMENT.md). Until then orders and questions are saved on the server only, and you read them with `npm run inbox`. On Vercel, email is required: see DEPLOYMENT.md.
-- Create the accounts in [OWNERSHIP.md](OWNERSHIP.md) when ready to launch.
+- Confirm that Netlify's notification emails really arrive in your inbox, and check its Spam list in Forms now and then.
+- Turn on two-factor sign-in for your Netlify and GitHub accounts.
+- Decide about the "Powered by Netlify" badge (SECURITY.md, "The Netlify badge").
+- Delete the submissions labelled "TEST" from Netlify Forms when you have seen them.
+- Optional: your own domain name (yearly fee at a registrar).
+- Stripe account, only when you want online payments ([OWNERSHIP.md](OWNERSHIP.md), [PAYMENTS.md](PAYMENTS.md)).
 - Decide on analytics. None is installed.
 - Have the privacy page (`/privacy`) reviewed before launch.
 - GitHub: done on 2 December 2026 (private repository `ansijamm/vantix-digital`). Remaining: turn on two-factor authentication for that account.

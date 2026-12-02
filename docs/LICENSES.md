@@ -118,7 +118,8 @@ These are services, not software in this project. Each has its own terms that yo
 | Service | Role | Required |
 | --- | --- | --- |
 | GitHub | Code hosting | Recommended |
-| Vercel | Website hosting | Recommended, replaceable (see DEPLOYMENT.md) |
+| Netlify | Website hosting, form inbox and notification emails | In use (free plan). Replaceable (see DEPLOYMENT.md) |
+| Vercel | Website hosting | An alternative, not used |
 | Resend | Emails each order and question to you | Optional where the host keeps files, required on Vercel (see DEPLOYMENT.md). Replaceable: one function in `src/lib/mailer.ts` |
 | Unsplash | Source of the 14 example photographs | Not used by the running site. The pictures are stored in this project |
 | Stripe | Hosted checkout for deposits and payments | Optional. Switched off until you add keys |

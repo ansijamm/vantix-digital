@@ -7,6 +7,7 @@ Environment variables are settings that live outside the code: the public addres
 | Name | Required | Secret | Example | Purpose |
 | --- | --- | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes, in production | No | `https://www.yourdomain.com` | The public address of the site, without a trailing slash. Used for canonical links, the sitemap, `robots.txt` and social sharing previews |
+| `NEXT_PUBLIC_FORM_BACKEND` | No | No | `netlify` or `server` | Where the two forms send what a visitor typed. Leave it unset: it becomes `netlify` by itself when the site is built on Netlify, and `server` everywhere else. Read when the site is **built** |
 | `DATA_DIR` | No | No | `D:\vantix-data` | The folder where orders and questions are saved. Empty means `.data` inside the project folder. Must be a folder the website can write to, outside `public/` |
 | `RESEND_API_KEY` | For email notifications. Required on Vercel | **Yes** | `re_...` | API key from your own Resend account |
 | `CONTACT_TO_EMAIL` | For email notifications. Required on Vercel | No | `hello@yourdomain.com` | The inbox that receives orders and questions |
@@ -18,10 +19,15 @@ Environment variables are settings that live outside the code: the public addres
 
 `NEXT_PUBLIC_SITE_URL` is read when the site is **built**. After changing it, redeploy.
 
+## On Netlify (the current host)
+
+Only one variable is set there: `NEXT_PUBLIC_SITE_URL`. The forms go through Netlify Forms, so **no email key, no `DATA_DIR` and no secret of any kind is needed**. The Resend and `DATA_DIR` rows below apply only on other hosts. See "Where the site is now" in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## What happens when they are missing
 
 | Situation | Behaviour |
 | --- | --- |
+| Hosted on Netlify | The forms use Netlify Forms and do not look at the email or `DATA_DIR` variables at all |
 | `NEXT_PUBLIC_SITE_URL` missing | The site works, but SEO links point to `http://localhost:3000`. Set it before going live |
 | Email variables missing, on a computer or server that can keep files | Both forms work. Each order and question is saved in the data folder, and you read them with `npm run inbox`. No email is sent |
 | Email variables missing, on a host that cannot keep files (Vercel) | The forms do **not** pretend to succeed. The visitor sees "not received" and your email address, and the server log records the reason. Set the email variables to fix it |

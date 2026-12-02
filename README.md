@@ -2,6 +2,8 @@
 
 The source code of the Vantix Digital website: a Next.js site with a 3D animated hero, a store of four website themes with working example sites, a step-by-step order process with a live price estimate, and an "Ask a question" form. Orders and questions are saved on the server and emailed.
 
+**Live site:** https://vantix-digital-studio.netlify.app (Netlify, free plan). Every push to `main` publishes it. Put `[skip netlify]` in a commit message to upload without publishing.
+
 ```powershell
 npm install
 npm run dev
