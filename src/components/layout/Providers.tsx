@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
+import { CursorLight, IntroDone, ScrollProgress } from "./Ambient";
 import { SmoothScroll } from "./SmoothScroll";
 import { TransitionProvider } from "./TransitionProvider";
 
@@ -10,6 +11,9 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll />
+      <IntroDone />
+      <ScrollProgress />
+      <CursorLight />
       <TransitionProvider>{children}</TransitionProvider>
     </MotionConfig>
   );

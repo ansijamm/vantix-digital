@@ -103,6 +103,9 @@ export function EmblemScene({ onReady }: { onReady: () => void }) {
     // Negative Y flips the SVG coordinate system (y grows downward) the right way up.
     emblem.scale.set(size, -size, size);
 
+    // Turn the studio lights slowly around the emblem so highlights travel across the metal.
+    state.scene.environmentRotation.y = Math.sin(time * 0.24) * 0.9 + scroll * 1.2;
+
     if (dust.current) {
       dust.current.rotation.y = time * 0.02 + pointer.current.x * 0.04;
       dust.current.position.y = scroll * 1.2;

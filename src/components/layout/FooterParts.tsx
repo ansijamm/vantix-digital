@@ -39,7 +39,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={() => scrollToTarget(0)}
-      className="link-line inline-flex items-center gap-2 self-start text-ash hover:text-snow sm:self-auto"
+      className="link-line inline-flex items-center gap-2 text-ash hover:text-snow"
     >
       Back to top
       <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">

@@ -71,7 +71,12 @@ export function Footer() {
           <p>
             © <CurrentYear /> {site.name}. All rights reserved.
           </p>
-          <BackToTop />
+          <div className="flex items-center gap-8">
+            <TransitionLink href="/privacy" className="link-line text-ash hover:text-snow">
+              Privacy
+            </TransitionLink>
+            <BackToTop />
+          </div>
         </div>
       </div>
     </footer>

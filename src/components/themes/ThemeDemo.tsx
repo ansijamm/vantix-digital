@@ -46,7 +46,10 @@ export function ThemeThumb({ id }: { id: ThemeId }) {
         className="@container pointer-events-none absolute left-0 top-0 origin-top-left select-none"
         style={{ width: THUMB_WIDTH, height: THUMB_WIDTH * 0.625, transform: `scale(${scale})` }}
       >
-        <Demo />
+        {/* On hover the example glides upward, as if someone were scrolling it. */}
+        <div className="transition-transform duration-1000 ease-in-out group-hover:-translate-y-[40%] group-hover:duration-[5500ms] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+          <Demo />
+        </div>
       </div>
     </div>
   );

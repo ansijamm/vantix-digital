@@ -1,7 +1,7 @@
 import { contact } from "@/content/home";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { InquiryForm } from "@/components/contact/InquiryForm";
-import { Reveal } from "@/components/ui/Reveal";
+import { Reveal, RevealMask } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionHeader";
 
 export function Contact() {
@@ -16,11 +16,11 @@ export function Contact() {
           <Reveal>
             <SectionLabel index="09" label="Contact" />
           </Reveal>
-          <Reveal>
-            <h2 id="contact-title" className="h-section mt-7">
+          <RevealMask className="mt-7">
+            <h2 id="contact-title" className="h-section">
               Tell us about your <em className="accent">project.</em>
             </h2>
-          </Reveal>
+          </RevealMask>
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ash">{contact.lead}</p>
           </Reveal>

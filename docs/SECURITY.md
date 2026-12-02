@@ -14,7 +14,7 @@ Date of this report: 1 December 2026. Tests were run on this computer against th
 | --- | --- |
 | No database | SQL and NoSQL injection, database theft, leaked connection strings |
 | No accounts, no logins, no admin area | Password attacks, session theft, broken access control |
-| No cookies set by the site | Cookie theft, most cross-site request forgery |
+| No cookies set by the site | Cookie theft, most cross-site request forgery. The only thing kept in the browser is a note, for the length of the visit, that the opening animation has already played |
 | Customer submissions are emailed, not stored on the website | Nothing on the server to steal after delivery |
 | Uploaded pictures are never saved where the site could serve them | Uploaded files being opened or run from the website |
 | Payments happen on Stripe's pages | Card data never reaches this website |

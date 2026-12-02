@@ -57,7 +57,7 @@ export function Faq() {
           <Reveal className="md:col-span-9 md:col-start-4">
             <div className="border-t border-white/10">
               {questions.map((item) => (
-                <details key={item.question} className="group border-b border-white/10">
+                <details key={item.question} className="faq group border-b border-white/10">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-light tracking-[-0.01em] text-platinum transition-colors hover:text-snow md:text-2xl [&::-webkit-details-marker]:hidden">
                     {item.question}
                     <span

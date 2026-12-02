@@ -25,6 +25,7 @@ This is the complete source code of the Vantlix Digital website. It is a standar
 | `/themes/<name>` | One theme, with a live example visitors can scroll and use |
 | `/start` | The project builder: six steps and a live price estimate |
 | `/work/<name>` | Portfolio pages (currently demonstration concepts, labelled as such) |
+| `/privacy` | Privacy notice. A plain-language draft to review before launch |
 | `/brand` | The logo system for review. Not in the menu, hidden from search engines |
 | `/pay/<link>` | Payment page for a signed link. Switched off until Stripe keys are added |
 
@@ -127,10 +128,12 @@ Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 
 ## Waiting on the owners
 
-- Approve or change the recommended prices and payment terms ([PRICING.md](PRICING.md), [PAYMENTS.md](PAYMENTS.md)).
-- Supply the missing founder details (shown as "Needs your input" in development).
+- Payment terms are still a recommendation ([PAYMENTS.md](PAYMENTS.md)). Theme prices were chosen on 1 December 2026.
+- Optional: founder portrait photos and a line in each founder's own words.
 - Confirm the Instagram handle spelling (`@vantix.digitals`).
 - Review the logo system at `/brand`.
 - Create the accounts in [OWNERSHIP.md](OWNERSHIP.md) when ready to launch.
 - Decide on analytics. None is installed.
-- A privacy policy page is recommended once forms are live. The wording is a legal decision for the business.
+- Have the privacy page (`/privacy`) reviewed before launch.
+- Put the code on GitHub: create the private repository and send its address (see DEPLOYMENT.md, step 2).
+- Testimonials appear on the site only when real ones are added to `src/content/testimonials.ts`.

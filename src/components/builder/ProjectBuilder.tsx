@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import { addOns, designLevels, formatPrice, themePricing, timelines, websiteTypes, type AddOnId } from "@/content/pricing";
 import { site } from "@/content/site";
 import { availableThemes, type ThemeId } from "@/content/themes";
@@ -170,6 +171,35 @@ async function preparePicture(file: File): Promise<Blob> {
 /* Estimate panel                                                      */
 /* ------------------------------------------------------------------ */
 
+/** The total counts up or down to its new value instead of jumping. */
+function AnimatedPrice({ value }: { value: number }) {
+  const node = useRef<HTMLSpanElement>(null);
+  const shown = useRef(value);
+  const [first] = useState(value);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const element = node.current;
+    if (!element) return;
+    if (reduceMotion) {
+      shown.current = value;
+      element.textContent = formatPrice(value);
+      return;
+    }
+    const controls = animate(shown.current, value, {
+      duration: 0.5,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (current) => {
+        shown.current = current;
+        element.textContent = formatPrice(Math.round(current));
+      },
+    });
+    return () => controls.stop();
+  }, [value, reduceMotion]);
+
+  return <span ref={node}>{formatPrice(first)}</span>;
+}
+
 function EstimatePanel({ result }: { result: Estimate }) {
   const money = (amount: number) => (amount === 0 ? "Included" : amount < 0 ? `−${formatPrice(-amount)}` : formatPrice(amount));
   return (
@@ -210,7 +240,7 @@ function EstimatePanel({ result }: { result: Estimate }) {
         <p className="flex items-baseline justify-between gap-4">
           <span className="text-platinum">Estimated total</span>
           <span className="text-3xl font-light tracking-[-0.02em] tabular-nums text-snow">
-            {result.customQuote ? "Custom quote" : formatPrice(result.total)}
+            {result.customQuote ? "Custom quote" : <AnimatedPrice value={result.total} />}
           </span>
         </p>
         {result.customQuote && result.total > 0 && (
@@ -550,7 +580,16 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
             }
           </h2>
 
-          <div className="mt-8">
+          {/* Each step fades out and the next one rises in. */}
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={step}
+            className="mt-8"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+          >
             {step === 0 && (
               <Group legend="Type of website">
                 {websiteTypes.map((item) => (
@@ -891,7 +930,8 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
                 </p>
               </div>
             )}
-          </div>
+          </motion.div>
+          </AnimatePresence>
 
           {/* Honeypot. Hidden from people and assistive technology; simple bots fill it in. */}
           <div className="hp-field" aria-hidden="true">

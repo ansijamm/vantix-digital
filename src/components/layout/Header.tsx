@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/content/site";
 import { scrollState } from "@/lib/scroll";
@@ -15,6 +16,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [section, setSection] = useState("");
+  const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const afterClose = useRef<string | null>(null);
@@ -41,6 +44,22 @@ export function Header() {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
+
+  // Follow which section of the home page is in the middle of the screen.
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"));
+    if (sections.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   // Mobile menu: lock the page, trap focus, close on Escape or when the screen gets wide.
   useEffect(() => {
@@ -135,16 +154,23 @@ export function Header() {
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-9">
-              {site.nav.map((item) => (
-                <li key={item.href}>
-                  <TransitionLink
-                    href={item.href}
-                    className="link-line text-[0.8125rem] tracking-wide text-ash transition-colors hover:text-snow"
-                  >
-                    {item.label}
-                  </TransitionLink>
-                </li>
-              ))}
+              {site.nav.map((item) => {
+                // A link is "current" while its section is on screen, or while one of its pages is open.
+                const current = item.href.startsWith("/#") ? pathname === "/" && item.href === `/#${section}` : pathname.startsWith(item.href);
+                return (
+                  <li key={item.href}>
+                    <TransitionLink
+                      href={item.href}
+                      aria-current={current ? "true" : undefined}
+                      className={`link-line text-[0.8125rem] tracking-wide transition-colors hover:text-snow ${
+                        current ? "!bg-[length:100%_1px] text-snow" : "text-ash"
+                      }`}
+                    >
+                      {item.label}
+                    </TransitionLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

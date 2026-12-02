@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },
     { url: `${site.url}/themes`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/start`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     ...availableThemes().map((theme) => ({
       url: `${site.url}/themes/${theme.id}`,
       lastModified,

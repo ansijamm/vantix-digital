@@ -32,6 +32,6 @@ export const processIntro =
 export const whyIntro = "Four standards we hold on every project, whatever its size.";
 
 export const contact = {
-  lead: "Share a few details about what you need. We will reply by email to arrange a conversation.",
+  lead: "Share a few details about what you need. We reply within one business day.",
   privacyNote: "Your details are used only to respond to this inquiry.",
 };

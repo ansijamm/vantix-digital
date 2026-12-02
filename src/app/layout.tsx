@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { founders } from "@/content/studio";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
@@ -74,8 +75,14 @@ const structuredData = {
   email: site.email,
   description: site.description,
   logo: `${site.url}/brand/vantlix-digital-avatar-1024.png`,
-  ...(site.social.length > 0 ? { sameAs: site.social.map((item) => item.href) } : {}),
+  telephone: site.contact.phone.href.replace("tel:", ""),
+  founder: founders.map((person) => ({ "@type": "Person", name: person.name, jobTitle: person.role })),
+  sameAs: [site.contact.instagram.href, ...site.social.map((item) => item.href)],
 };
+
+// Runs before the page is painted. On the first page of a visit it lets the opening curtain play;
+// on later pages of the same visit it switches the curtain off.
+const introScript = `(function(){try{var d=document.documentElement;if(sessionStorage.getItem("vd-intro")){d.classList.add("no-intro")}else{sessionStorage.setItem("vd-intro","1")}}catch(e){}})()`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // The random value set for this request by src/proxy.ts. Reading it also makes sure every page is
@@ -83,8 +90,16 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: introScript }} />
+
+        {/* Opening curtain. Styled and animated in globals.css. */}
+        <div className="intro-curtain" aria-hidden="true">
+          <img src="/brand/vantlix-digital-logo-stacked-silver.svg" alt="" width={240} height={150} />
+          <span />
+        </div>
+
         {/* Without JavaScript, show everything that would otherwise wait for a scroll animation. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>

@@ -7,6 +7,7 @@ import { Marquee } from "@/components/sections/Marquee";
 import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { Studio } from "@/components/sections/Studio";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Themes } from "@/components/sections/Themes";
 import { Why } from "@/components/sections/Why";
 import { Work } from "@/components/sections/Work";
@@ -24,6 +25,7 @@ export default function HomePage() {
       <Work />
       <Process />
       <Why />
+      <Testimonials />
       <Faq />
       <Contact />
     </>

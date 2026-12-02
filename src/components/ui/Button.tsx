@@ -1,4 +1,7 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+"use client";
+
+import type { ButtonHTMLAttributes, PointerEvent, ReactNode } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 
 type Variant = "primary" | "ghost";
@@ -19,6 +22,35 @@ function Arrow() {
   );
 }
 
+const SPRING = { stiffness: 240, damping: 18, mass: 0.4 };
+
+/**
+ * Magnetic label: with a mouse, the text and arrow lean a few pixels toward
+ * the cursor and spring back when it leaves. Touch and reduced motion get a
+ * still button.
+ */
+function useMagnet() {
+  const reduceMotion = useReducedMotion();
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, SPRING);
+  const y = useSpring(rawY, SPRING);
+
+  return {
+    style: { x, y },
+    onPointerMove(event: PointerEvent<HTMLElement>) {
+      if (reduceMotion || event.pointerType !== "mouse") return;
+      const rect = event.currentTarget.getBoundingClientRect();
+      rawX.set(((event.clientX - rect.left) / rect.width - 0.5) * 12);
+      rawY.set(((event.clientY - rect.top) / rect.height - 0.5) * 7);
+    },
+    onPointerLeave() {
+      rawX.set(0);
+      rawY.set(0);
+    },
+  };
+}
+
 type Common = { variant?: Variant; size?: Size; arrow?: boolean; className?: string; children: ReactNode };
 
 /** A link styled as a button. Uses the page transition for internal addresses. */
@@ -31,10 +63,19 @@ export function ButtonLink({
   children,
   ...rest
 }: Common & { href: string; "aria-label"?: string }) {
+  const magnet = useMagnet();
   return (
-    <TransitionLink href={href} className={classes(variant, size, className)} {...rest}>
-      <span className="relative">{children}</span>
-      {arrow && <Arrow />}
+    <TransitionLink
+      href={href}
+      className={classes(variant, size, className)}
+      onPointerMove={magnet.onPointerMove}
+      onPointerLeave={magnet.onPointerLeave}
+      {...rest}
+    >
+      <motion.span className="relative inline-flex items-center gap-3" style={magnet.style}>
+        {children}
+        {arrow && <Arrow />}
+      </motion.span>
     </TransitionLink>
   );
 }
@@ -48,10 +89,13 @@ export function Button({
   children,
   ...rest
 }: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
+  const magnet = useMagnet();
   return (
-    <button className={classes(variant, size, className)} {...rest}>
-      <span className="relative">{children}</span>
-      {arrow && <Arrow />}
+    <button className={classes(variant, size, className)} onPointerMove={magnet.onPointerMove} onPointerLeave={magnet.onPointerLeave} {...rest}>
+      <motion.span className="relative inline-flex items-center gap-3" style={magnet.style}>
+        {children}
+        {arrow && <Arrow />}
+      </motion.span>
     </button>
   );
 }

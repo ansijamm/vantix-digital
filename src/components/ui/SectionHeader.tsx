@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./Reveal";
+import { Reveal, RevealMask } from "./Reveal";
 
 /** Small numbered label, for example "02 — Services". */
 export function SectionLabel({ index, label, className = "" }: { index: string; label: string; className?: string }) {
@@ -30,11 +30,11 @@ export function SectionHeader({ index, label, id, title, intro }: Props) {
         <SectionLabel index={index} label={label} className="md:pt-4" />
       </Reveal>
       <div className="md:col-span-9">
-        <Reveal>
+        <RevealMask>
           <h2 id={id} className="h-section max-w-4xl">
             {title}
           </h2>
-        </Reveal>
+        </RevealMask>
         {intro && (
           <Reveal delay={0.08}>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">{intro}</p>

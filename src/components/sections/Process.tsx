@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { processIntro } from "@/content/home";
 import { processSteps } from "@/content/process";
-import { Reveal } from "@/components/ui/Reveal";
+import { Reveal, RevealMask } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionHeader";
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -64,11 +64,11 @@ export function Process() {
             <Reveal>
               <SectionLabel index="06" label="Process" />
             </Reveal>
-            <Reveal>
-              <h2 id="process-title" className="h-section mt-7">
+            <RevealMask className="mt-7">
+              <h2 id="process-title" className="h-section">
                 From first call to <em className="accent">launch day.</em>
               </h2>
-            </Reveal>
+            </RevealMask>
             <Reveal delay={0.08}>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-ash">{processIntro}</p>
             </Reveal>

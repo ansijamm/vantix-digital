@@ -36,6 +36,55 @@
   /* Brushed-silver gradient used for accent type and primary buttons. */
   --metal: linear-gradient(180deg, #ffffff 0%, #eceef0 22%, #b9bcc2 52%, #8f9299 64%, #d5d7db 84%, #a4a7ad 100%);
   --hairline: rgba(255, 255, 255, 0.08);
+
+  /* How long page content waits for the opening curtain. Set further down. */
+  --intro-delay: 0ms;
+
+  /* Lets the question-and-answer panels open with a smooth height change. */
+  interpolate-size: allow-keywords;
+}
+
+/*
+ * Opening curtain: on the first page of a visit, the logo is presented on black
+ * and the curtain lifts. It is pure CSS, so it always lifts, even if scripts fail.
+ * A visitor who asks for reduced motion never sees it.
+ */
+.intro-curtain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-intro) {
+    --intro-delay: 1150ms;
+  }
+
+  html:not(.no-intro) .intro-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    background: var(--color-ink);
+    pointer-events: none;
+    animation: curtain-out 0.85s var(--ease-cine) 0.95s forwards;
+  }
+
+  .intro-curtain img {
+    width: min(52vw, 15rem);
+    height: auto;
+    animation: curtain-logo 0.9s var(--ease-expo) both;
+  }
+
+  .intro-curtain span {
+    width: min(40vw, 11rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c7c9ce, transparent);
+    transform-origin: center;
+    animation: curtain-line 0.9s var(--ease-expo) 0.15s both;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -211,17 +260,17 @@
   .intro-line > span {
     display: block;
     animation: intro-rise 1.15s var(--ease-expo) both;
-    animation-delay: calc(var(--i, 0) * 95ms + 200ms);
+    animation-delay: calc(var(--i, 0) * 95ms + 200ms + var(--intro-delay));
   }
 
   .intro-fade {
     animation: intro-fade 1.1s var(--ease-expo) both;
-    animation-delay: calc(var(--i, 0) * 95ms + 200ms);
+    animation-delay: calc(var(--i, 0) * 95ms + 200ms + var(--intro-delay));
   }
 
   .intro-emblem {
     animation: intro-emblem 1.6s var(--ease-expo) both;
-    animation-delay: 150ms;
+    animation-delay: calc(150ms + var(--intro-delay));
   }
 
   /*
@@ -258,7 +307,8 @@
   }
 
   .wordmark--intro {
-    animation: wordmark-in 1.5s var(--ease-expo) 0.55s both;
+    animation: wordmark-in 1.5s var(--ease-expo) both;
+    animation-delay: calc(550ms + var(--intro-delay));
   }
 
   .wordmark.wordmark--dim {
@@ -473,6 +523,22 @@
     resize: vertical;
   }
 
+  /* Questions: the answer panel grows open instead of snapping (in browsers that support it). */
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.55s var(--ease-expo),
+      opacity 0.45s ease,
+      content-visibility 0.55s allow-discrete;
+  }
+
+  details.faq[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
   /* Honeypot field: off-screen for people, visible to simple bots. */
   .hp-field {
     position: absolute;
@@ -486,6 +552,35 @@
 /* ------------------------------------------------------------------ */
 /* Keyframes                                                           */
 /* ------------------------------------------------------------------ */
+
+@keyframes curtain-out {
+  to {
+    transform: translate3d(0, -100%, 0);
+    visibility: hidden;
+  }
+}
+
+@keyframes curtain-logo {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain-line {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
 
 @keyframes intro-rise {
   from {

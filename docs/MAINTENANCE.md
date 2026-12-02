@@ -139,12 +139,41 @@ Brand reference: [BRAND.md](BRAND.md).
 
 Open `src/content/studio.ts`.
 
-- Each founder has a `name`, `role`, `summary` and a list of `responsibilities`. Only put confirmed facts in these fields: they are published.
+- Each founder has a `name`, `role`, a short `bio`, a list called `onYourProject` (what they do for a client), `focus` tags and a `talkTo` line. Only put confirmed facts in these fields: they are published.
 - `needsInput` is a to-do list of what is still missing. It is shown on the page in development only, never on the live site. Delete an item once you have filled it in.
 - To add a portrait, save the photo in `public/team/` (square, at least 400 pixels) and set `photo: "/team/your-file.jpg"`. Without a photo the profile shows initials.
-- `studio.story`, `studio.vision` and `studio.approach` are the paragraphs and three points in the same section.
+- `studio.story` and `studio.vision` are the two paragraphs above the profiles. `studio.howWeWork` holds the three promises under them (reply time, working remotely, direct contact). Change a promise only if you will keep it.
 
 Phone, Instagram and Discord are in `src/content/site.ts` under `contact`. They appear in the contact section and the footer.
+
+---
+
+## Testimonials
+
+Open `src/content/testimonials.ts`. The list is empty, and while it is empty no testimonial section appears on the site. When a real client gives you a quote and permission to use it, add it there (the file shows the format) and the section appears on the home page by itself. Never add an invented one.
+
+---
+
+## Privacy page
+
+The page at `/privacy` (file `src/app/privacy/page.tsx`) describes what the website does with information today. It is a plain-language draft. Have it reviewed before launch, and update it whenever you add analytics, another form or a new outside service.
+
+---
+
+## Animation settings
+
+| Effect | Where to change or remove it |
+| --- | --- |
+| Opening curtain with the logo (first page of a visit) | `.intro-curtain` rules near the top of `src/app/globals.css`. To switch it off, delete the `<div className="intro-curtain">` block in `src/app/layout.tsx` |
+| Soft light that follows the cursor | `CursorLight` in `src/components/layout/Ambient.tsx`. Remove it from `Providers.tsx` to switch it off |
+| Progress line at the top of the window | `ScrollProgress` in the same file |
+| Headings that rise from behind an edge | `RevealMask` in `src/components/ui/Reveal.tsx` |
+| Button labels that lean toward the cursor | `useMagnet` in `src/components/ui/Button.tsx` |
+| Theme pictures that scroll on hover | `ThemeThumb` in `src/components/themes/ThemeDemo.tsx` |
+| Moving reflections on the 3D emblem | the `environmentRotation` line in `src/components/three/EmblemScene.tsx` |
+| Builder: steps sliding in, total counting up | `ProjectBuilder.tsx` (`AnimatePresence` and `AnimatedPrice`) |
+
+Every effect is switched off or reduced automatically for visitors whose device asks for reduced motion.
 
 ---
 
