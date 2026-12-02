@@ -1,15 +1,16 @@
 # Environment variables
 
-Environment variables are settings that live outside the code: the public address of the site and the secret key for sending email. They are never committed to Git.
+Environment variables are settings that live outside the code: the public address of the site, where orders are saved and the secret key for sending email. They are never committed to Git.
 
 ## The variables
 
 | Name | Required | Secret | Example | Purpose |
 | --- | --- | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes, in production | No | `https://www.yourdomain.com` | The public address of the site, without a trailing slash. Used for canonical links, the sitemap, `robots.txt` and social sharing previews |
-| `RESEND_API_KEY` | Yes, for the form to send email | **Yes** | `re_...` | API key from your own Resend account |
-| `CONTACT_TO_EMAIL` | Yes, for the form to send email | No | `hello@yourdomain.com` | The inbox that receives inquiries |
-| `CONTACT_FROM_EMAIL` | No | No | `Vantix Digital <website@yourdomain.com>` | The sender shown on inquiry emails. Defaults to Resend's test sender |
+| `DATA_DIR` | No | No | `D:\vantix-data` | The folder where orders and questions are saved. Empty means `.data` inside the project folder. Must be a folder the website can write to, outside `public/` |
+| `RESEND_API_KEY` | For email notifications. Required on Vercel | **Yes** | `re_...` | API key from your own Resend account |
+| `CONTACT_TO_EMAIL` | For email notifications. Required on Vercel | No | `hello@yourdomain.com` | The inbox that receives orders and questions |
+| `CONTACT_FROM_EMAIL` | No | No | `Vantix Digital <website@yourdomain.com>` | The sender shown on those emails. Defaults to Resend's test sender |
 | `STRIPE_SECRET_KEY` | Only for payments | **Yes** | `sk_test_...` | Your Stripe secret key. Use the test key until you decide to go live. Empty means payments are off |
 | `STRIPE_WEBHOOK_SECRET` | Only for payments | **Yes** | `whsec_...` | Lets the site verify that payment messages really come from Stripe |
 | `PAYMENT_LINK_SECRET` | Only for payments | **Yes** | a long random value | Signs the payment links you create. Make one with `npm run pay-link -- --new-secret` |
@@ -22,11 +23,14 @@ Environment variables are settings that live outside the code: the public addres
 | Situation | Behaviour |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` missing | The site works, but SEO links point to `http://localhost:3000`. Set it before going live |
-| Email variables missing, on your computer (`npm run dev`) | The form works and saves each inquiry to `.data/inquiries.jsonl`. The confirmation message says so |
-| Email variables missing, on the live site | The form does **not** pretend to succeed. The visitor sees a message asking them to email you directly, and the server log records the reason |
-| Email variables set but Resend rejects the message | The visitor is asked to try again or email you directly. The reason is written to the server log |
+| Email variables missing, on a computer or server that can keep files | Both forms work. Each order and question is saved in the data folder, and you read them with `npm run inbox`. No email is sent |
+| Email variables missing, on a host that cannot keep files (Vercel) | The forms do **not** pretend to succeed. The visitor sees "not received" and your email address, and the server log records the reason. Set the email variables to fix it |
+| Email variables set, and the email is sent | The visitor sees "received". The submission is saved too, where the host allows it |
+| Email variables set but Resend rejects the message | If the submission was saved, the visitor still sees "received" and the server log records the email problem. If it could not be saved either, the visitor is asked to try again or email you directly |
 
-The same email variables serve both forms: the contact form and the project builder. Payment setup is explained step by step in [PAYMENTS.md](PAYMENTS.md).
+**The rule behind the table:** every order and question goes down two independent paths, saved on the server and emailed. The customer is told "received" only when at least one of the two really happened.
+
+The same variables serve both forms: "Ask a question" and "Place an order". Payment setup is explained step by step in [PAYMENTS.md](PAYMENTS.md).
 
 ## On your computer
 

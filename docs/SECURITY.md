@@ -15,7 +15,7 @@ Date of this report: 1 December 2026. Tests were run on this computer against th
 | No database | SQL and NoSQL injection, database theft, leaked connection strings |
 | No accounts, no logins, no admin area | Password attacks, session theft, broken access control |
 | No cookies set by the site | Cookie theft, most cross-site request forgery. The only thing kept in the browser is a note, for the length of the visit, that the opening animation has already played |
-| Customer submissions are emailed, not stored on the website | Nothing on the server to steal after delivery |
+| Customer submissions are saved in a private folder outside the public website, and emailed | No web address leads to them. They are files, not a database, so there is nothing to inject into. See "Stored orders and questions" below for what this does **not** protect against |
 | Uploaded pictures are never saved where the site could serve them | Uploaded files being opened or run from the website |
 | Payments happen on Stripe's pages | Card data never reaches this website |
 | Three server routes that accept input, one that accepts Stripe's signed messages | Few places to attack, each written defensively |
@@ -26,7 +26,7 @@ Date of this report: 1 December 2026. Tests were run on this computer against th
 
 - Every form is validated in the browser for convenience and **again on the server**, which is the check that counts (`src/lib/inquiry.ts`, `src/lib/project-request.ts`).
 - Length limits on every field. Control characters stripped. Line breaks removed from single-line fields, which blocks email header injection.
-- Choices in the project builder (theme, features, delivery) are accepted only if they exist in the price list. The price is recalculated on the server; a total sent by the browser is ignored.
+- Choices in the order process (theme, features, delivery) are accepted only if they exist in the price list. The price is recalculated on the server; a total sent by the browser is ignored.
 - Links typed by customers must be ordinary `http` or `https` web addresses.
 - Everything placed into an email is escaped, so a message cannot inject HTML into your inbox.
 - The site never builds HTML from visitor input. React escapes all text it displays.
@@ -48,7 +48,7 @@ Server routes accept form submissions only from this website's own pages (`Origi
 
 ### Abuse and spam
 
-| Layer | Contact form | Project builder | Checkout |
+| Layer | Ask a question | Place an order | Checkout |
 | --- | --- | --- | --- |
 | Rate limit per address, per 10 minutes | 6 | 4 | 10 |
 | Hidden honeypot field | Yes | Yes | n/a |
@@ -61,8 +61,18 @@ Server routes accept form submissions only from this website's own pages (`Origi
 - The visitor's browser shrinks each picture and re-saves it as a JPEG before sending. Other formats never leave the device.
 - The server accepts **JPEG only**, at most 900 KB each, and checks the first and last bytes of every file to confirm it really is a JPEG, whatever its name or label claims.
 - The file name supplied by the visitor is ignored. The server names files `reference-1.jpg` and so on.
-- In production nothing is written to disk. Pictures are attached to the email to you. They are never placed in a public folder and can never be requested from the website.
+- Pictures are saved beside their order in the private data folder and attached to the email to you. They are never placed in a public folder and can never be requested from the website.
 - SVG, PDF, Office documents, archives and anything executable are refused.
+
+### Stored orders and questions
+
+Since 2 December 2026 every order and question is saved on the server (`src/lib/store.ts`), so that nothing is lost if an email goes missing.
+
+- **Where:** the folder named by `DATA_DIR`, or `.data` in the project folder. One folder per submission, named with a reference the server generates. A name sent by a visitor is never used in a file path.
+- **Not reachable from the web:** the folder is outside `public/`. No page or route reads it. The only reader is `npm run inbox`, which you run yourself on the server.
+- **Not in Git:** `.data` is ignored, so customer data cannot be pushed to GitHub by accident.
+- **Honest results:** a visitor is told "received" only if the submission was really saved, really emailed, or both. Tested both ways (section 3).
+- **What this does not do:** the files are plain text, not encrypted. Anyone who can sign in to the server or the hosting account can read them. There is no automatic deletion. See "Unresolved risks".
 
 **Malware scanning:** there is no antivirus scan, because that needs a paid external service. The practical protection is the combination above: only genuine JPEG images are accepted, they are never served or run by the site, and they reach you through your email provider, which scans attachments itself. See "Unresolved risks".
 
@@ -97,7 +107,7 @@ Refused requests are logged with a time and a reason (`[security] …`), without
 
 ## 3. Tests performed
 
-All passed on 1 December 2026.
+All passed. Run on 1 December 2026 unless a later date is shown.
 
 **Content Security Policy (browser, production build)**
 
@@ -125,7 +135,26 @@ All passed on 1 December 2026.
 | More than six attempts in ten minutes | 429 refused |
 | Email not configured, production | 503, visitor shown the email address, nothing stored |
 
-**Project builder route**
+*That last row describes the site as it was on 1 December, before submissions were saved on the server. The current behaviour is in "Saving and honest confirmations" below.*
+
+**Saving and honest confirmations (production build, 2 December 2026)**
+
+| Attempt | Result |
+| --- | --- |
+| Question sent from `/contact` in the browser, email not configured | Saved to `.data/inquiries/<reference>/submission.json`. Visitor shown "We have your question" and the reference. `npm run inbox` listed it |
+| Order placed through all six steps of `/start` with one picture (a PNG, converted to JPEG on the device), email not configured | Saved to `.data/orders/<reference>/` with `submission.json` and `reference-1.jpg` (confirmed to be a valid 900×600 JPEG). Server recalculated the estimate: $2,400 + $250 + $350 = $3,000. Visitor shown "We have your order" and the reference |
+| Empty question form, empty order steps | Field errors shown, nothing sent |
+| Data folder deliberately blocked, email not configured | 503. Visitor shown "Your question was not received… please email us directly", the form and their text kept on screen. **No success message** |
+| Request from another website | 403 refused |
+| Honeypot filled | Answered "ok" and silently ignored. Nothing saved |
+| Submitted too fast | 400 refused |
+| Script tag as a name, invalid email, short message | 422 with field errors, nothing saved |
+
+Not tested, because no account exists yet: real email delivery through Resend, and the case where the email is sent but saving fails (the normal situation on Vercel). The code path is the same one tested above with the roles reversed.
+
+The test submissions were deleted afterwards.
+
+**Order process route (1 December 2026)**
 
 | Attempt | Result |
 | --- | --- |
@@ -160,7 +189,7 @@ All passed on 1 December 2026.
 
 | Risk | Why it remains | What to do |
 | --- | --- | --- |
-| No antivirus scan of uploaded pictures | Needs a paid scanning service | Open attachments only in your mail program's preview. If the builder becomes busy, add a scanning service or move uploads to scanned storage |
+| No antivirus scan of uploaded pictures | Needs a paid scanning service | Open attachments only in your mail program's preview. If orders become frequent, add a scanning service or move uploads to scanned storage |
 | Rate limits are kept in memory | Avoids a database. On serverless hosting each server instance counts separately, so a determined attacker gets more attempts than the limit suggests | Good enough for launch. If spam appears, add Cloudflare Turnstile (free) or a hosted rate limiter |
 | Rate limiting trusts the `X-Forwarded-For` header | Correct on Vercel, which overwrites it. On another host a visitor could fake it | If you leave Vercel, make sure the new host or proxy sets that header itself |
 | Inline styles are allowed by the policy | Required by the animation libraries | Low risk. Revisit if those libraries change |
@@ -169,7 +198,12 @@ All passed on 1 December 2026.
 | Stripe flow tested without a Stripe account | No account exists yet | Complete the test-mode steps in PAYMENTS.md before going live |
 | Reduced-motion and screen-reader behaviour | Built in, checked by code inspection, not with assistive technology | Test with a screen reader before launch |
 | The security of your accounts | Outside the code | Two-factor authentication on GitHub, Vercel, Stripe, Resend, your registrar and your email. This matters more than anything in this document |
-| Email inbox as the store of customer data | By design | Protect that inbox. Decide how long you keep inquiries |
+| Email inbox as a store of customer data | By design | Protect that inbox. Decide how long you keep orders and questions |
+| Saved orders and questions are not encrypted | They are plain files in the private data folder, protected by who can access the server, not by the website | Use full-disk encryption on any computer or server that holds them. Limit who can sign in. Never copy the folder into a shared or public place |
+| No automatic deletion of saved submissions | Not built | Decide a retention period and delete old folders by hand. Delete a customer's folder when they ask (the privacy page promises this) |
+| Saved submissions are not backed up by GitHub | On purpose: customer data must not go into a code repository | Back up the data folder separately, somewhere private |
+| On Vercel nothing can be saved | Vercel does not let a website keep files | Email (Resend) is required there and is the only record. See DEPLOYMENT.md for the alternatives |
+| The four theme examples use stock photographs | Free Unsplash License, checked by eye for faces, logos and artworks, not by a lawyer | Sources are recorded in LICENSES.md. Replace any picture you have doubts about |
 
 ## 5. Maintenance
 

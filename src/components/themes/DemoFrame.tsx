@@ -43,10 +43,11 @@ export function DemoFrame({ address, children }: { address: string; children: Re
       <div className="bg-[#0c0c0e] sm:p-4">
         <div
           data-lenis-prevent
+          data-demo-scroll
           tabIndex={0}
           role="region"
           aria-label="Live theme example. Scroll inside to explore it."
-          className={`@container mx-auto h-[min(74vh,760px)] overflow-y-auto overscroll-contain transition-[max-width] duration-700 ease-expo sm:rounded-lg ${
+          className={`@container mx-auto h-[min(74vh,760px)] overflow-y-auto overflow-x-hidden overscroll-contain transition-[max-width] duration-700 ease-expo sm:rounded-lg ${
             device === "phone" ? "max-w-[390px]" : "max-w-full"
           }`}
         >

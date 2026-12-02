@@ -132,4 +132,5 @@ Confident, plain and specific. Short sentences. Say what will be done and what t
 ## Notes
 
 - No trademark search or registration has been done for the name or the emblem. Winged V shapes are a common motif, so a check matters more for this emblem than for most. If the brand matters commercially, have a professional check it where you trade.
-- The Instagram handle supplied is `@vantix.digitals`, which is spelled differently from "Vantix". It is shown exactly as supplied. If it was a typing slip, correct it in `src/content/site.ts`.
+- The official name was confirmed as "Vantix Digital" on 1 December 2026. An earlier spelling with an "l" was a typing slip and has been removed everywhere, including the logo files.
+- The Instagram handle is `@vantix.digitals` (with an "s"), shown exactly as supplied. It is set in `src/content/site.ts`.

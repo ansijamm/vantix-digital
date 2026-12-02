@@ -100,7 +100,17 @@ export default async function ThemePage({ params }: Props) {
             <h2 id="try-title" className="eyebrow">
               Try the live example
             </h2>
-            <p className="text-sm text-ash">Scroll, click and switch between desktop and phone.</p>
+            <p className="text-sm text-ash">
+              Scroll, click and switch between desktop and phone.
+              {!archived && (
+                <>
+                  {" "}
+                  <TransitionLink href={`/themes/${theme.id}/live`} className="link-line text-platinum hover:text-snow">
+                    Open it full screen
+                  </TransitionLink>
+                </>
+              )}
+            </p>
           </div>
           <DemoFrame address={theme.demoAddress}>
             <ThemeDemo id={theme.id} />

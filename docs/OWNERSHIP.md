@@ -2,7 +2,7 @@
 
 **Everything in this project belongs to Vantix Digital.** This document records what exists, who controls it and what is still to be set up.
 
-Last updated: 1 December 2026.
+Last updated: 2 December 2026.
 
 ## 1. Source code and files
 
@@ -11,6 +11,10 @@ Last updated: 1 December 2026.
 | Complete website source code | This folder: `C:\Users\spect\Projects\vantlix-digital` | Vantix Digital | On your computer |
 | Version history | The `.git` folder inside this project | Vantix Digital | Local Git repository, first commit made |
 | Online copy of the code | GitHub repository in **your** account | Vantix Digital | **Not created yet** (see [DEPLOYMENT.md](DEPLOYMENT.md), step 2) |
+| Customers' orders and questions | The `.data` folder inside this project (private, not in Git) | Vantix Digital, holding customers' personal details | Empty. Filled by the website as orders and questions arrive. Back it up yourself (MAINTENANCE.md) |
+| Photographs in the four example websites | `public/themes/` | Their photographers. Used under the free Unsplash License | 14 pictures, sources recorded in [LICENSES.md](LICENSES.md) |
+
+The folder is still named `vantlix-digital`, from before the spelling of the name was corrected. Renaming it is safe and optional: close any program using it, rename the folder, and nothing inside needs to change.
 
 There is no other copy of this website anywhere. Nothing is stored in an account controlled by Claude, Anthropic or any third party.
 
@@ -23,7 +27,7 @@ All accounts must be registered by you, with your own email address and your own
 | GitHub | Stores the code and its history online | You | Not created yet | Free plan is enough |
 | Vercel | Hosts the website | You | Not created yet | Has a free plan. Check Vercel's current terms: its free plan is intended for personal, non-commercial use, so a business site may need the paid plan |
 | Domain registrar (your choice) | Your web address | You | Domain not purchased yet | Yearly fee, varies by registrar and ending |
-| Resend | Emails inquiry form submissions to you | You | Not created yet | Has a free allowance. Check current limits |
+| Resend | Emails each order and question to you. Required if you host on Vercel | You | Not created yet | Has a free allowance. Check current limits |
 | Stripe | Takes deposits and payments on its own checkout page | You | Not created yet. Payments are switched off | No monthly fee. About 2.9% + 30 cents per card payment (see PAYMENTS.md) |
 | Analytics (optional) | Visitor statistics | You | Not installed, awaiting your decision | Depends on the provider |
 

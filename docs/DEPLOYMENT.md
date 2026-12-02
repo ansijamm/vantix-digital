@@ -65,12 +65,25 @@ Add these in Vercel under **Settings → Environment Variables** (details in [EN
 | Name | Value |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Your public address, for example `https://www.yourdomain.com`. Until you have a domain, use the `.vercel.app` address |
-| `RESEND_API_KEY` | From your Resend account |
-| `CONTACT_TO_EMAIL` | The inbox for inquiries |
+| `RESEND_API_KEY` | From your Resend account. **Required on Vercel** (see below) |
+| `CONTACT_TO_EMAIL` | The inbox for orders and questions. **Required on Vercel** |
 | `CONTACT_FROM_EMAIL` | Optional. See ENVIRONMENT.md |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYMENT_LINK_SECRET` | Only when you switch payments on. See [PAYMENTS.md](PAYMENTS.md) |
 
 After adding or changing a variable: **Deployments → latest → Redeploy**.
+
+### Important: where orders and questions are kept
+
+The website receives every order and question in two ways: it **saves** it in a private folder on the server, and it **emails** it to you.
+
+Vercel, like other "serverless" hosts, does not let a website keep files. So on Vercel the saving step cannot work, and **the email is the only record**. That means:
+
+- On Vercel you must set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Without them the forms show visitors an honest "not received, please email us" message. They never claim success.
+- If you would rather not depend on email alone, there are two ways forward, both real choices for you to make:
+  1. **Host on a server that keeps files** (a VPS, Render or Railway with a persistent disk). Then both paths work, and `npm run inbox` on that server lists everything. Set `DATA_DIR` to the disk's folder.
+  2. **Add a database** to store submissions on Vercel. This is a small development task (one function, `saveSubmission` in `src/lib/store.ts`) and needs a database account of your own.
+
+This was tested on this computer on 2 December 2026: with the folder writable, orders and questions were saved and confirmed; with the folder blocked and no email set up, the form reported "not received".
 
 ## Step 5 — Connect your domain
 
@@ -94,10 +107,10 @@ Go through this list on the real address:
 - [ ] The home page loads on a phone and on a computer
 - [ ] Every menu link scrolls to its section; the mobile menu opens and closes
 - [ ] Each portfolio card opens its page
-- [ ] Send a test inquiry. The confirmation appears **and** the email arrives in your inbox
-- [ ] Send a test request from the project builder with one picture. The email arrives with the picture attached and the estimate inside
-- [ ] Open each of the four theme examples and switch between desktop and phone
+- [ ] **Ask a question:** send a test question. The confirmation shows a reference **and** the email arrives in your inbox
+- [ ] **Place an order:** go through the six steps with one picture. The confirmation shows a reference, and the email arrives with the picture attached and the estimate inside
 - [ ] Reply to that email. The reply is addressed to the person who filled in the form
+- [ ] Open each of the four theme examples, switch between desktop and phone, and open one full screen
 - [ ] `https://yourdomain.com/sitemap.xml` and `/robots.txt` show your real domain, not `localhost`
 - [ ] Share the address in a messaging app. The preview shows the Vantix Digital image
 - [ ] The browser shows the padlock (HTTPS)
@@ -172,10 +185,11 @@ npm run start
 | --- | --- |
 | DNS | Point the domain's records at the new host |
 | Environment variables | Re-enter them at the new host |
+| Saved orders and questions | On a host that keeps files, set `DATA_DIR` to a folder on its persistent disk and copy the old `.data` folder there. On a host that does not keep files, email is the record |
 | Rate limiting | The built-in limiter uses memory on each server. Behaviour is the same on any host |
 | Email | Nothing. Resend is independent of the host |
 | Vercel-only features | None are used. No Vercel Analytics, storage, cron or edge config |
 
 ### If you want to drop the server entirely
 
-This is possible but it is real development work, not a setting: the forms would move to a form service, the project builder's upload and price check would need another home, the payment routes would be removed, and the per-request security policy in `src/proxy.ts` would be replaced by headers set at the host. Keep the server unless there is a strong reason not to.
+This is possible but it is real development work, not a setting: the forms would move to a form service, the order process's upload and price check would need another home, the payment routes would be removed, and the per-request security policy in `src/proxy.ts` would be replaced by headers set at the host. Keep the server unless there is a strong reason not to.

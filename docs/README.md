@@ -9,21 +9,34 @@ This is the complete source code of the Vantix Digital website. It is a standard
 | [OWNERSHIP.md](OWNERSHIP.md) | Who owns what: accounts, assets, dependencies, what is still to set up |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub, Vercel, domain, moving to another host |
 | [ENVIRONMENT.md](ENVIRONMENT.md) | Environment variables |
-| [MAINTENANCE.md](MAINTENANCE.md) | Editing content, themes, prices, founders, branding, inquiries, backups |
+| [MAINTENANCE.md](MAINTENANCE.md) | Editing content, themes, prices, founders, branding, reading orders and questions, backups |
 | [PRICING.md](PRICING.md) | Market research with sources, recommended prices, growth ideas |
 | [PAYMENTS.md](PAYMENTS.md) | Provider comparison, recommendation, test-mode setup |
 | [SECURITY.md](SECURITY.md) | Protections, tests performed, unresolved risks, maintenance |
 | [BRAND.md](BRAND.md) | Logo system, colors, typography, usage rules |
-| [LICENSES.md](LICENSES.md) | Third-party software and font licenses |
+| [LICENSES.md](LICENSES.md) | Third-party software, fonts and photographs: sources and licenses |
+
+## The two main actions
+
+Every page offers the same two buttons. Their labels and addresses are set once, in `src/content/site.ts` (`cta` and `ask`).
+
+| Button | Opens | What happens |
+| --- | --- | --- |
+| **Place an order** | `/start` | Six steps: website type, package and theme, size and design, options, description and references, contact details. The estimate updates as the customer chooses. Sending it saves the order on the server and emails it to you |
+| **Ask a question** | `/contact` | A short form: name, email, question. Sending it saves the question on the server and emails it to you |
+
+A customer is told "received" only when the server has really saved the submission, really emailed it, or both. Read saved submissions with `npm run inbox` (see MAINTENANCE.md).
 
 ## Pages
 
 | Address | What it is |
 | --- | --- |
-| `/` | Home: hero, about, the studio and its two founders, services, themes, portfolio, process, standards, questions, contact |
+| `/` | Home: hero, about, the studio and its two founders, services, themes, portfolio, process, standards, questions, ask a question |
 | `/themes` | The store: the four themes, with a comparison table and starting prices |
-| `/themes/<name>` | One theme, with a live example visitors can scroll and use |
-| `/start` | The project builder: six steps and a live price estimate |
+| `/themes/<name>` | One theme, with a live example website visitors can scroll and use |
+| `/themes/<name>/live` | The same example at the full size of the screen |
+| `/start` | Place an order: six steps and a live price estimate |
+| `/contact` | Ask a question. `/contact?about=<theme>` starts the message with that theme's name |
 | `/work/<name>` | Portfolio pages (currently demonstration concepts, labelled as such) |
 | `/privacy` | Privacy notice. A plain-language draft to review before launch |
 | `/brand` | The logo system for review. Not in the menu, hidden from search engines |
@@ -61,7 +74,7 @@ npm run dev
 
 Open http://localhost:3000. The page reloads by itself when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-While developing, form submissions are saved in the `.data/` folder instead of being emailed, so no email account is needed to test. Notes marked "Needs your input" appear on the founder profiles in development only.
+Orders and questions are always saved in the `.data/` folder (and emailed too, once email is set up), so no email account is needed to test. Read them with `npm run inbox`. Notes marked "Needs your input" appear on the founder profiles in development only.
 
 ## Commands
 
@@ -72,6 +85,7 @@ While developing, form submissions are saved in the `.data/` folder instead of b
 | `npm run start` | Run the production build (run `npm run build` first) |
 | `npm run lint` | Check the code for mistakes |
 | `npm run typecheck` | Check TypeScript types |
+| `npm run inbox` | List the orders and questions saved by the website. `npm run inbox -- <reference>` shows one in full |
 | `npm run test:payments` | Self-check of the payment security code |
 | `npm run brand` | Regenerate the logo SVG files in `public/brand/` |
 | `npm run brand:png` | Regenerate the PNG icons and transparent PNG logos |
@@ -84,24 +98,27 @@ Before publishing a change, run `npm run lint`, `npm run typecheck` and `npm run
 ```
 vantix-digital/
 ├─ docs/                      Documentation (you are here)
+├─ .data/                     Orders and questions saved by the website (private, never in Git)
 ├─ public/brand/              Logo files, icons, PNG exports
-├─ scripts/                   Logo generator, PNG export, payment link, payment self-check
+├─ public/themes/             Photographs used in the four example websites (see LICENSES.md)
+├─ scripts/                   Logo generator, PNG export, photo optimizer, inbox reader, payment link, payment self-check
 ├─ src/
 │  ├─ app/                    Pages and routes
 │  │  ├─ layout.tsx           Shared page shell, fonts, SEO metadata
 │  │  ├─ page.tsx             Home page (order of the sections)
 │  │  ├─ globals.css          Colors, fonts and shared styles
-│  │  ├─ themes/, start/, work/, brand/, pay/
+│  │  ├─ themes/, start/, contact/, work/, brand/, pay/
 │  │  └─ api/                 Server routes: contact, project-request, checkout, stripe/webhook
 │  ├─ components/
 │  │  ├─ layout/              Header, footer, smooth scroll, page transitions
 │  │  ├─ sections/            One file per home page section
-│  │  ├─ themes/              Theme cards, preview frame, the four live examples
-│  │  ├─ builder/             The project builder
+│  │  ├─ themes/              Theme cards, preview frame, full-screen view
+│  │  │  └─ demos/            The four example websites, their fonts and shared parts
+│  │  ├─ builder/             The order process
 │  │  ├─ three/               3D emblem
 │  │  ├─ work/, contact/, ui/
 │  ├─ content/                ALL TEXT, LISTS AND PRICES — edit these to change the site
-│  ├─ lib/                    Estimate calculator, form rules, email, payments, security helpers
+│  ├─ lib/                    Estimate calculator, form rules, saving (store.ts), email (mailer.ts), payments, security helpers
 │  └─ proxy.ts                Content Security Policy for every page
 ├─ .env.example               Template for environment variables
 ├─ next.config.ts             Next.js settings and security headers
@@ -112,9 +129,10 @@ vantix-digital/
 
 | To change | Edit |
 | --- | --- |
-| Business name, email, phone, Instagram, Discord, menu | `src/content/site.ts` |
+| Business name, email, phone, Instagram, Discord, menu, the two main buttons | `src/content/site.ts` |
 | **Prices, add-ons, payment terms** | `src/content/pricing.ts` (the only place prices live) |
-| The four themes | `src/content/themes.ts` |
+| The four themes (names, descriptions, what is included) | `src/content/themes.ts` |
+| The four example websites | `src/components/themes/demos/` (see MAINTENANCE.md) |
 | Founders, story, approach | `src/content/studio.ts` |
 | Hero, About and Contact wording | `src/content/home.ts` |
 | Services | `src/content/services.ts` |
@@ -130,8 +148,8 @@ Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 
 - Payment terms are still a recommendation ([PAYMENTS.md](PAYMENTS.md)). Theme prices were chosen on 1 December 2026.
 - Optional: founder portrait photos and a line in each founder's own words.
-- Confirm the Instagram handle spelling (`@vantix.digitals`).
 - Review the logo system at `/brand`.
+- Set up email notifications (Resend, see ENVIRONMENT.md). Until then orders and questions are saved on the server only, and you read them with `npm run inbox`. On Vercel, email is required: see DEPLOYMENT.md.
 - Create the accounts in [OWNERSHIP.md](OWNERSHIP.md) when ready to launch.
 - Decide on analytics. None is installed.
 - Have the privacy page (`/privacy`) reviewed before launch.

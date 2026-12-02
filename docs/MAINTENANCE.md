@@ -171,7 +171,7 @@ The page at `/privacy` (file `src/app/privacy/page.tsx`) describes what the webs
 | Button labels that lean toward the cursor | `useMagnet` in `src/components/ui/Button.tsx` |
 | Theme pictures that scroll on hover | `ThemeThumb` in `src/components/themes/ThemeDemo.tsx` |
 | Moving reflections on the 3D emblem | the `environmentRotation` line in `src/components/three/EmblemScene.tsx` |
-| Builder: steps sliding in, total counting up | `ProjectBuilder.tsx` (`AnimatePresence` and `AnimatedPrice`) |
+| Order process: steps sliding in, total counting up | `ProjectBuilder.tsx` (`AnimatePresence` and `AnimatedPrice`) |
 
 Every effect is switched off or reduced automatically for visitors whose device asks for reduced motion.
 
@@ -182,8 +182,37 @@ Every effect is switched off or reduced automatically for visitors whose device 
 Open `src/content/themes.ts`. There are exactly four themes. Adding a fifth is a business decision, not a routine edit.
 
 - Change a theme's name, tagline, summary, "best for" list, included items or comparison text there.
-- **Retiring the Christmas theme after the season:** change its `status` from `"available"` to `"archived"`. It disappears from the store, the home page, the builder and the sitemap, and its page shows "This seasonal edition has ended". Change it back to bring it out again next year.
-- The live examples are in `src/components/themes/demos/`, one file per theme. Their sample text is at the top of each file.
+- **Retiring the Christmas theme after the season:** change its `status` from `"available"` to `"archived"`. It disappears from the store, the home page, the order process and the sitemap, and its page shows "This seasonal edition has ended". Change it back to bring it out again next year.
+### The four example websites
+
+Each theme has a working example website that visitors can use in a frame on the theme's page, or full screen at `/themes/<name>/live`. They are in `src/components/themes/demos/`, one file per theme. Their sample text is at the top of each file.
+
+| Theme | Example business (fictional) | What the example shows, matching the package |
+| --- | --- | --- |
+| Essential Studio | Maple Street Bakery | 4 pages (Home, Menu, Our story, Visit), gentle effects, a contact form |
+| Modern Professional | Northpeak, a strength studio | 6 pages, interactive sections, a journal and timetable the owner edits, a contact form, one integration (newsletter sign-up) |
+| Luxury Signature | Maison Verre, interior architecture | 8 pages, scroll-driven storytelling, a full-screen menu, a project index, a materials library, an enquiry form |
+| Christmas Limited Edition | The Winter Atelier, a gift studio | 1 campaign page, snowfall and festive lighting, a countdown, an order inquiry form |
+
+**Rule to keep:** an example must not show a feature its package does not include. For example, the Essential and Christmas examples have no online ordering or basket, because those packages do not include a shop. If you change what a package includes in `themes.ts` or `pricing.ts`, check its example still matches.
+
+The forms inside the examples check what is typed but send nothing. They say so on screen ("This is an example, so nothing was sent"). That is deliberate: never make them show a fake confirmation.
+
+### Photographs in the examples
+
+The pictures are in `public/themes/`. Each has two files: `name.jpg` (up to 1600 pixels wide) and `name-sm.jpg` (640 pixels, used by the small pictures in the store). Their sources, photographers and license are recorded in [LICENSES.md](LICENSES.md).
+
+To replace or add a picture:
+
+1. Choose a picture you have the right to use. Avoid recognizable people, other companies' logos and artworks.
+2. Make a folder anywhere, with one sub-folder per picture named after the file you want, and put the picture inside as `source.jpg`. Example: `my-photos\essential-hero\source.jpg`.
+3. Run the optimizer. It writes both sizes into `public/themes/` and removes camera details:
+
+```powershell
+node scripts/optimize-theme-photos.mjs my-photos
+```
+
+4. Add a line for the picture to the table in `docs/LICENSES.md`.
 
 ---
 
@@ -198,22 +227,56 @@ Open `src/content/pricing.ts`. **It is the only place prices live.**
 - `paymentTerms`: deposit share and the staged schedule.
 - `customQuoteAbove`: estimates above this show "custom quote".
 
-Change a number, run `npm run build`, deploy. The store, the comparison table, the questions section, the builder and the estimate in your email all follow. How the current prices were chosen is in [PRICING.md](PRICING.md).
+Change a number, run `npm run build`, deploy. The store, the comparison table, the questions section, the order process and the estimate in your email all follow. How the current prices were chosen is in [PRICING.md](PRICING.md).
 
 ---
 
-## Project requests from the builder
+## Reading orders and questions
 
-A request from `/start` arrives as an email titled "New project request VD-…", with:
+Every order ("Place an order") and every question ("Ask a question") is saved on the server the moment it is received, each in its own folder, and is also emailed to you once email is set up.
 
-- the customer's details and a reference number
+```powershell
+npm run inbox
+```
+
+lists everything, newest first, with a reference such as `VD-261202-7CA443`. To read one in full:
+
+```powershell
+npm run inbox -- VD-261202-7CA443
+```
+
+Where the files are:
+
+```
+.data/
+├─ orders/VD-261202-7CA443/submission.json      the order
+├─ orders/VD-261202-7CA443/reference-1.jpg      the customer's reference pictures
+└─ inquiries/VD-261202-09E3E3/submission.json   a question
+```
+
+- The `.data` folder is private. It is not part of the public website, visitors cannot open it, and Git ignores it. **Never commit it or share it:** it holds customers' names, email addresses and messages.
+- It is **not** included in a GitHub backup, on purpose. Back it up yourself (see "Backing up and restoring").
+- Times are shown in UTC (world time), not your local time.
+- To delete a customer's data when they ask, delete their folder.
+- To keep the files somewhere else, set `DATA_DIR` ([ENVIRONMENT.md](ENVIRONMENT.md)).
+- **On Vercel nothing can be saved**, so there the emails are the record. See "Where orders and questions are kept" in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+The customer sees a confirmation with the same reference, so they can quote it to you. They see it only if the order or question was really saved or really emailed. If neither worked, they see "not received" and your email address.
+
+---
+
+## Orders ("Place an order")
+
+An order from `/start` is saved under `.data/orders/` and arrives as an email titled "New order VD-…", with:
+
+- the customer's details and the reference
 - every choice they made and the estimate the server calculated
 - their description, liked examples and links
-- their reference pictures as attachments
+- their reference pictures (attached to the email, and saved beside the order)
 
-Reply to the email to answer the customer. **The estimate is not a quote.** Read the request, ask what you need to, then send a written quote.
+Reply to the email to answer the customer. **The estimate is not a quote, and nothing has been charged.** Read the order, ask what you need to, then send a written quote.
 
-Links in the email were typed by the customer. Look at the address before opening one.
+Links were typed by the customer. Look at the address before opening one.
 
 To change the questions or steps, edit `src/components/builder/ProjectBuilder.tsx`. The rules for what is accepted are in `src/lib/project-request.ts`, and the upload limits are the `uploadRules` block at the top of that file.
 
@@ -231,22 +294,23 @@ Send them the printed link. Setup, test mode and going live are explained in [PA
 
 ---
 
-## Managing inquiry submissions
+## Questions ("Ask a question")
 
-### Where inquiries go
+### Where questions go
 
-Each valid submission is emailed to the address in `CONTACT_TO_EMAIL`. Press **Reply** in your mail program to answer the person directly: their address is set as the reply-to.
+The form is on its own page, `/contact`, and at the bottom of the home page. Each valid question is saved under `.data/inquiries/` and emailed to the address in `CONTACT_TO_EMAIL` with the subject "New question VD-…". Press **Reply** in your mail program to answer the person directly: their address is set as the reply-to.
 
-The website does not store inquiries. Your inbox is the record. If you want a second copy, add a forwarding rule in your mail program, or see "Keeping a log" below.
+A link such as `/contact?about=luxury-signature` opens the form with the message already started ("About the Luxury Signature theme: "). The theme pages use this.
 
 ### Checking that it works
 
-Send yourself a test from the live site after every deployment that touches the form. If an email does not arrive:
+Send yourself a test after every deployment that touches a form. Then:
 
-1. Check the spam folder.
-2. Vercel → your project → **Logs**. Lines starting with `[contact]` explain what happened.
-3. Resend → **Emails** shows every message and its delivery status.
-4. Confirm the environment variables ([ENVIRONMENT.md](ENVIRONMENT.md)).
+1. Run `npm run inbox` on the server. The test should be listed. (Not on Vercel, which cannot keep files.)
+2. If email is set up and nothing arrives: check the spam folder.
+3. Look at the server log (on Vercel: your project → **Logs**). Lines starting with `[inbox]` say whether each submission was saved and emailed. Lines starting with `[mail]` or `[store]` explain a failure.
+4. Resend → **Emails** shows every message and its delivery status.
+5. Confirm the environment variables ([ENVIRONMENT.md](ENVIRONMENT.md)).
 
 ### Spam protection that is built in
 
@@ -264,9 +328,9 @@ Settings are at the top of `src/app/api/contact/route.ts` and in `src/lib/rate-l
 
 Add a challenge such as Cloudflare Turnstile (free, your own account): show its widget in `InquiryForm.tsx`, send its token with the form and verify the token in `route.ts` before `deliverInquiry`. This needs a developer for about an hour.
 
-### Keeping a log
+### Keeping records in a database instead
 
-To keep a permanent record outside your inbox, extend `deliverInquiry` in `src/lib/mailer.ts` to also write to a database or spreadsheet service you own. Personal data is involved, so decide first how long you will keep it.
+The built-in record is the `.data` folder. To keep submissions in a database or spreadsheet service you own (needed if you host on Vercel and do not want to rely on email alone), replace `saveSubmission` in `src/lib/store.ts`. Personal data is involved, so decide first how long you will keep it.
 
 ### Changing the form fields
 
@@ -276,7 +340,7 @@ To keep a permanent record outside your inbox, extend `deliverInquiry` in `src/l
 
 ### Changing email provider
 
-Only `sendWithResend` in `src/lib/mailer.ts` talks to Resend. Replace that one function to use another provider.
+Only `sendEmail` in `src/lib/mailer.ts` talks to Resend. Replace that one function to use another provider.
 
 ---
 
@@ -300,7 +364,7 @@ Vercel publishes each push to `main` automatically. Full details and rollback: [
 
 ## Backing up and restoring
 
-You have three layers. Use all three.
+You have three layers for the website itself, and a fourth for customers' orders. Use all four.
 
 ### 1. Git history (every change, on your computer)
 
@@ -346,7 +410,17 @@ git archive --format=zip --output="..\vantix-digital-backup.zip" HEAD
 
 Store the zip somewhere other than this computer. To restore: unzip it, then run `npm install`.
 
-**What is not in any backup:** `node_modules/` and `.next/` (both are recreated by `npm install` and `npm run build`), and `.env.local` (keep your keys in a password manager).
+### 4. Customers' orders and questions (separately, and privately)
+
+The `.data` folder is deliberately left out of Git, GitHub and the archive above, because it contains customers' personal details. Back it up on its own, to a private place:
+
+```powershell
+Compress-Archive -Path .data -DestinationPath "..\vantix-orders-backup.zip" -Force
+```
+
+Keep that zip somewhere only you can reach. To restore, unzip it into the project folder.
+
+**What is not in any backup unless you do it yourself:** `.data/` (step 4), and `.env.local` (keep your keys in a password manager). `node_modules/` and `.next/` are not backed up either, but both are recreated by `npm install` and `npm run build`.
 
 ---
 

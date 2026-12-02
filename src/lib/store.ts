@@ -22,7 +22,8 @@ import { join } from "node:path";
 
 export type SubmissionKind = "orders" | "inquiries" | "payments";
 
-export const dataFolder = () => process.env.DATA_DIR?.trim() || join(process.cwd(), ".data");
+// The comments inside join() tell the build tool that this folder is not part of the website's code.
+export const dataFolder = () => process.env.DATA_DIR?.trim() || join(/*turbopackIgnore: true*/ process.cwd(), ".data");
 
 /** A short reference a customer can quote, for example VD-261201-AB12CD. */
 export function newReference(): string {
@@ -41,7 +42,7 @@ export async function saveSubmission(
   if (!/^[A-Za-z0-9_-]{4,60}$/.test(reference)) return false;
 
   try {
-    const folder = join(dataFolder(), kind, reference);
+    const folder = join(/*turbopackIgnore: true*/ dataFolder(), kind, reference);
     await mkdir(folder, { recursive: true });
     for (const file of files) {
       if (!/^reference-\d+\.jpg$/.test(file.filename)) continue;

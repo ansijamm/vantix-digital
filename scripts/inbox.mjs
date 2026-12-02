@@ -38,7 +38,8 @@ function load() {
 }
 
 function summary({ kind, record }) {
-  const when = String(record.receivedAt ?? "").replace("T", " ").slice(0, 16);
+  // Times are stored in UTC (world time).
+  const when = `${String(record.receivedAt ?? "").replace("T", " ").slice(0, 16)} UTC`;
   if (kind === "orders") {
     const total = record.estimate?.customQuote ? "custom quote" : money(record.estimate?.total ?? 0);
     return `ORDER     ${record.reference}  ${when}  ${record.contact?.name} <${record.contact?.email}>  ${record.config?.theme}, ${total}`;

@@ -6,6 +6,7 @@ import { ChristmasDemo } from "./demos/ChristmasDemo";
 import { EssentialDemo } from "./demos/EssentialDemo";
 import { LuxuryDemo } from "./demos/LuxuryDemo";
 import { ModernDemo } from "./demos/ModernDemo";
+import { DemoStill } from "./demos/shared";
 
 const demos: Record<ThemeId, ComponentType> = {
   "essential-studio": EssentialDemo,
@@ -40,7 +41,7 @@ export function ThemeThumb({ id }: { id: ThemeId }) {
   }, []);
 
   return (
-    <div ref={wrap} aria-hidden="true" className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
+    <div ref={wrap} aria-hidden="true" data-demo-still className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
       <div
         inert
         className="@container pointer-events-none absolute left-0 top-0 origin-top-left select-none"
@@ -48,7 +49,9 @@ export function ThemeThumb({ id }: { id: ThemeId }) {
       >
         {/* On hover the example glides upward, as if someone were scrolling it. */}
         <div className="transition-transform duration-1000 ease-in-out group-hover:-translate-y-[40%] group-hover:duration-[5500ms] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-          <Demo />
+          <DemoStill.Provider value={true}>
+            <Demo />
+          </DemoStill.Provider>
         </div>
       </div>
     </div>
