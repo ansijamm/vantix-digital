@@ -6,6 +6,7 @@ import { contact } from "@/content/home";
 import { serviceOptions } from "@/content/services";
 import { site } from "@/content/site";
 import { emptyInquiry, limits, timelineOptions, validateInquiry, type FieldErrors, type Inquiry, type InquiryField } from "@/lib/inquiry";
+import { formBackend, newBrowserReference, sendQuestionToNetlify } from "@/lib/netlify-forms";
 import { Button } from "@/components/ui/Button";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -124,6 +125,22 @@ export function InquiryForm({ about }: { about?: string }) {
     setErrors({});
     setProblem(NO_PROBLEM);
     setStatus("submitting");
+
+    // Hosted on Netlify: the question goes to Netlify Forms, which keeps it and emails it to us.
+    if (formBackend === "netlify") {
+      const questionReference = newBrowserReference();
+      const received = await sendQuestionToNetlify(questionReference, checked.data, trap);
+      if (received) {
+        setSentTo(checked.data.email);
+        setReference(questionReference);
+        setValues(emptyInquiry);
+        setStatus("success");
+      } else {
+        setProblem(problemFor("delivery_failed"));
+        setStatus("error");
+      }
+      return;
+    }
 
     try {
       const response = await fetch("/api/contact", {

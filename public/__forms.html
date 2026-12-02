@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Form definitions</title>
+  </head>
+  <body>
+    <!--
+      Vantix Digital: form definitions for Netlify Forms.
+
+      Visitors never see this page. Netlify reads it each time the site is
+      published, to learn which forms exist and which fields each one has.
+      Netlify only keeps fields that are listed here, so:
+
+        IF YOU ADD, REMOVE OR RENAME A FIELD in src/lib/netlify-forms.ts,
+        make the same change here, or Netlify will silently drop that field.
+
+      "subject" is the subject line of the email Netlify sends you.
+      "email" is what makes Reply in your mail program answer the customer.
+      "bot-field" is a trap: people never see it, and Netlify discards any
+      submission that fills it in.
+
+      The website fills these in and sends them from "Place an order" and
+      "Ask a question". Details: docs/DEPLOYMENT.md and docs/MAINTENANCE.md.
+    -->
+
+    <form name="order" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="subject" data-remove-prefix value="New Vantix Digital Order" />
+      <input type="text" name="bot-field" />
+
+      <input type="text" name="reference" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="business" />
+      <input type="text" name="phone" />
+
+      <input type="text" name="website_type" />
+      <input type="text" name="package_and_theme" />
+      <input type="text" name="pages" />
+      <input type="text" name="design_level" />
+      <input type="text" name="delivery" />
+      <textarea name="price_breakdown"></textarea>
+      <input type="text" name="estimated_total" />
+      <textarea name="monthly_costs"></textarea>
+      <textarea name="notes_on_the_estimate"></textarea>
+
+      <textarea name="business_and_goals"></textarea>
+      <textarea name="look_and_feel"></textarea>
+      <input type="text" name="liked_examples" />
+      <textarea name="websites_they_like"></textarea>
+      <textarea name="likes_and_dislikes"></textarea>
+      <textarea name="other_requests"></textarea>
+
+      <input type="file" name="reference_picture_1" />
+      <input type="file" name="reference_picture_2" />
+      <input type="file" name="reference_picture_3" />
+      <input type="file" name="reference_picture_4" />
+    </form>
+
+    <form name="question" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="subject" data-remove-prefix value="New Customer Inquiry" />
+      <input type="text" name="bot-field" />
+
+      <input type="text" name="reference" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="company" />
+      <input type="text" name="needs" />
+      <input type="text" name="timeline" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

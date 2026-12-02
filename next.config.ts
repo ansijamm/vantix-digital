@@ -17,9 +17,23 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/**
+ * Where "Place an order" and "Ask a question" send what a visitor typed.
+ *
+ *   "netlify"  The site is hosted on Netlify. The browser sends each form to
+ *              Netlify Forms, which keeps it in your Netlify dashboard and
+ *              emails you. Chosen automatically during a Netlify build.
+ *   "server"   Any other host, and your own computer. The site's own server
+ *              routes save the form to a folder and email it (Resend).
+ *
+ * To force one, set NEXT_PUBLIC_FORM_BACKEND to "netlify" or "server".
+ */
+const formBackend = process.env.NEXT_PUBLIC_FORM_BACKEND ?? (process.env.NETLIFY === "true" ? "netlify" : "server");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_FORM_BACKEND: formBackend },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

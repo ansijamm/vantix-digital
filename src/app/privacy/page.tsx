@@ -33,7 +33,7 @@ const sections: { title: string; paragraphs: string[]; items?: string[] }[] = [
   {
     title: "Where it goes",
     paragraphs: [
-      "When you send a form, its contents are saved in a private folder on the server that runs this website, so that no order or question is lost, and are emailed to us through an email delivery service. That folder is not part of the public website and cannot be opened by visitors. Reference pictures are kept with your order and attached to that email. They are never published.",
+      "When you send a form, its contents are stored by the company that hosts this website (Netlify), in a private inbox that only we can open, so that no order or question is lost. We are also sent an email telling us it has arrived. That inbox is not part of the public website and cannot be opened by visitors. Reference pictures are kept with your order. They are never published.",
       "The company that hosts this website processes technical information needed to deliver pages, such as your network address, as any web host does.",
     ],
   },

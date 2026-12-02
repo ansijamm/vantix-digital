@@ -6,6 +6,7 @@ import { addOns, designLevels, formatPrice, themePricing, timelines, websiteType
 import { site } from "@/content/site";
 import { availableThemes, type ThemeId } from "@/content/themes";
 import { addOnState, defaultConfig, estimate, normalizeConfig, type Estimate, type ProjectConfig } from "@/lib/estimate";
+import { formBackend, newBrowserReference, sendOrderToNetlify } from "@/lib/netlify-forms";
 import {
   briefLimits,
   emptyBrief,
@@ -417,6 +418,25 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
     setErrors({});
     setProblem("");
     setStatus("submitting");
+
+    // Hosted on Netlify: the order goes to Netlify Forms, which keeps it and emails it to us.
+    if (formBackend === "netlify") {
+      const orderReference = newBrowserReference();
+      const received = await sendOrderToNetlify(
+        { reference: orderReference, config, estimate: result, brief: checkedBrief.data, contact: checkedContact.data },
+        pictures.map((picture) => picture.blob),
+        trap,
+      );
+      if (received) {
+        setReference(orderReference);
+        setStatus("success");
+        window.requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "auto", block: "start" }));
+      } else {
+        setProblem(`Your order was not received. Please try again, or email us at ${site.email}.`);
+        setStatus("error");
+      }
+      return;
+    }
 
     const form = new FormData();
     form.append(
