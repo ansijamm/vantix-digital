@@ -10,6 +10,10 @@ Environment variables are settings that live outside the code: the public addres
 | `RESEND_API_KEY` | Yes, for the form to send email | **Yes** | `re_...` | API key from your own Resend account |
 | `CONTACT_TO_EMAIL` | Yes, for the form to send email | No | `hello@yourdomain.com` | The inbox that receives inquiries |
 | `CONTACT_FROM_EMAIL` | No | No | `Vantlix Digital <website@yourdomain.com>` | The sender shown on inquiry emails. Defaults to Resend's test sender |
+| `STRIPE_SECRET_KEY` | Only for payments | **Yes** | `sk_test_...` | Your Stripe secret key. Use the test key until you decide to go live. Empty means payments are off |
+| `STRIPE_WEBHOOK_SECRET` | Only for payments | **Yes** | `whsec_...` | Lets the site verify that payment messages really come from Stripe |
+| `PAYMENT_LINK_SECRET` | Only for payments | **Yes** | a long random value | Signs the payment links you create. Make one with `npm run pay-link -- --new-secret` |
+| `PAYMENTS_ALLOW_LIVE` | No | No | `yes` | A live Stripe key is refused unless this is exactly `yes` |
 
 `NEXT_PUBLIC_SITE_URL` is read when the site is **built**. After changing it, redeploy.
 
@@ -22,10 +26,14 @@ Environment variables are settings that live outside the code: the public addres
 | Email variables missing, on the live site | The form does **not** pretend to succeed. The visitor sees a message asking them to email you directly, and the server log records the reason |
 | Email variables set but Resend rejects the message | The visitor is asked to try again or email you directly. The reason is written to the server log |
 
+The same email variables serve both forms: the contact form and the project builder. Payment setup is explained step by step in [PAYMENTS.md](PAYMENTS.md).
+
 ## On your computer
 
-1. Copy `.env.example` to a new file named `.env.local` in the project folder.
-2. Fill in the values.
+A `.env.local` file already exists on this computer. It holds a locally generated `PAYMENT_LINK_SECRET` and a placeholder webhook secret that were used to test the payment code. It contains no account keys. Add your own values to it as you create accounts.
+
+1. Open `.env.local` in the project folder. If it is missing, copy `.env.example` to that name.
+2. Fill in the values you need. The names are listed in `.env.example`.
 3. Restart `npm run dev`.
 
 `.env.local` is ignored by Git. Never rename it to something that is not ignored, and never paste its contents into a chat, an email or a screenshot.

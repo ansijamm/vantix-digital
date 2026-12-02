@@ -2,20 +2,31 @@
 
 This is the complete source code of the Vantlix Digital website. It is a standard Next.js project. Nothing in it depends on Claude Code, on a particular developer or on a proprietary website builder: anyone who knows React can open this folder and continue the work.
 
-## What is in the site
+## Documents
 
-| Section | Where it lives | Notes |
-| --- | --- | --- |
-| Hero | `src/components/sections/Hero.tsx` | Headline, 3D metallic V emblem, oversized VANTLIX type |
-| About | `src/components/sections/About.tsx` | Statement that lights up as you scroll |
-| Services | `src/components/sections/Services.tsx` | Six services in an expanding list |
-| Work | `src/components/sections/Work.tsx` | Portfolio cards, each opens `/work/<name>` |
-| Process | `src/components/sections/Process.tsx` | Five stages driven by scroll |
-| Why Vantlix | `src/components/sections/Why.tsx` | Four standards |
-| Contact | `src/components/sections/Contact.tsx` | Project inquiry form |
-| Footer | `src/components/layout/Footer.tsx` | Logo, navigation, email, social links |
+| Document | What it covers |
+| --- | --- |
+| [OWNERSHIP.md](OWNERSHIP.md) | Who owns what: accounts, assets, dependencies, what is still to set up |
+| [DEPLOYMENT.md](DEPLOYMENT.md) | GitHub, Vercel, domain, moving to another host |
+| [ENVIRONMENT.md](ENVIRONMENT.md) | Environment variables |
+| [MAINTENANCE.md](MAINTENANCE.md) | Editing content, themes, prices, founders, branding, inquiries, backups |
+| [PRICING.md](PRICING.md) | Market research with sources, recommended prices, growth ideas |
+| [PAYMENTS.md](PAYMENTS.md) | Provider comparison, recommendation, test-mode setup |
+| [SECURITY.md](SECURITY.md) | Protections, tests performed, unresolved risks, maintenance |
+| [BRAND.md](BRAND.md) | Logo system, colors, typography, usage rules |
+| [LICENSES.md](LICENSES.md) | Third-party software and font licenses |
 
-The four portfolio entries are **demonstration concepts**, labelled as such on the site. Replace them with real projects when you have them (see [MAINTENANCE.md](MAINTENANCE.md)).
+## Pages
+
+| Address | What it is |
+| --- | --- |
+| `/` | Home: hero, about, the studio and its two founders, services, themes, portfolio, process, standards, questions, contact |
+| `/themes` | The store: the four themes, with a comparison table and starting prices |
+| `/themes/<name>` | One theme, with a live example visitors can scroll and use |
+| `/start` | The project builder: six steps and a live price estimate |
+| `/work/<name>` | Portfolio pages (currently demonstration concepts, labelled as such) |
+| `/brand` | The logo system for review. Not in the menu, hidden from search engines |
+| `/pay/<link>` | Payment page for a signed link. Switched off until Stripe keys are added |
 
 ## Technology
 
@@ -30,7 +41,7 @@ The four portfolio entries are **demonstration concepts**, labelled as such on t
 | Smooth scrolling | Lenis | 1.3 |
 | 3D | three.js + React Three Fiber | 0.187 / 9.8 |
 
-Exact versions are recorded in `package.json` and locked in `package-lock.json`.
+Exact versions are recorded in `package.json` and locked in `package-lock.json`. Email (Resend) and payments (Stripe) are called directly over HTTPS, without adding their software packages.
 
 ## Requirements
 
@@ -38,8 +49,6 @@ Exact versions are recorded in `package.json` and locked in `package-lock.json`.
 - **Git** (installed on this PC: 2.56). Download: https://git-scm.com
 
 ## Run the website on your computer
-
-Open a terminal in the project folder and run:
 
 ```powershell
 npm install
@@ -51,19 +60,21 @@ npm run dev
 
 Open http://localhost:3000. The page reloads by itself when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-To test the inquiry form locally you do not need an email account: while developing, submissions are saved to `.data/inquiries.jsonl`. To send real emails locally, copy `.env.example` to `.env.local` and fill it in (see [ENVIRONMENT.md](ENVIRONMENT.md)).
+While developing, form submissions are saved in the `.data/` folder instead of being emailed, so no email account is needed to test. Notes marked "Needs your input" appear on the founder profiles in development only.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Create the production build in `.next/` |
+| `npm run build` | Create the production build |
 | `npm run start` | Run the production build (run `npm run build` first) |
 | `npm run lint` | Check the code for mistakes |
 | `npm run typecheck` | Check TypeScript types |
+| `npm run test:payments` | Self-check of the payment security code |
 | `npm run brand` | Regenerate the logo SVG files in `public/brand/` |
-| `npm run brand:png` | Regenerate the PNG icons from the SVG files |
+| `npm run brand:png` | Regenerate the PNG icons and transparent PNG logos |
+| `npm run pay-link -- --ref … --amount … --label "…"` | Create a signed payment link (see PAYMENTS.md) |
 
 Before publishing a change, run `npm run lint`, `npm run typecheck` and `npm run build`. All three should finish without errors.
 
@@ -71,67 +82,55 @@ Before publishing a change, run `npm run lint`, `npm run typecheck` and `npm run
 
 ```
 vantlix-digital/
-├─ docs/                    Documentation (you are here)
-├─ public/
-│  └─ brand/                Logo, emblem, favicon and social images
-├─ scripts/
-│  ├─ generate-brand.mjs    Draws the logo SVG files
-│  └─ export-brand-png.mjs  Exports PNG icons from the SVG files
+├─ docs/                      Documentation (you are here)
+├─ public/brand/              Logo files, icons, PNG exports
+├─ scripts/                   Logo generator, PNG export, payment link, payment self-check
 ├─ src/
-│  ├─ app/                  Pages and routes
-│  │  ├─ layout.tsx         Shared page shell, fonts, SEO metadata
-│  │  ├─ page.tsx           Home page (order of the sections)
-│  │  ├─ globals.css        Colors, fonts and shared styles
-│  │  ├─ work/[slug]/       Portfolio detail pages
-│  │  ├─ api/contact/       Server route that receives the inquiry form
-│  │  ├─ sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx
-│  │  └─ not-found.tsx      404 page
+│  ├─ app/                    Pages and routes
+│  │  ├─ layout.tsx           Shared page shell, fonts, SEO metadata
+│  │  ├─ page.tsx             Home page (order of the sections)
+│  │  ├─ globals.css          Colors, fonts and shared styles
+│  │  ├─ themes/, start/, work/, brand/, pay/
+│  │  └─ api/                 Server routes: contact, project-request, checkout, stripe/webhook
 │  ├─ components/
-│  │  ├─ layout/            Header, footer, smooth scroll, page transitions
-│  │  ├─ sections/          One file per home page section
-│  │  ├─ three/             3D emblem
-│  │  ├─ work/              Portfolio cards and artwork
-│  │  ├─ contact/           Inquiry form
-│  │  └─ ui/                Buttons, headings, reveal animation
-│  ├─ content/              ALL TEXT AND LISTS — edit these to change the site
-│  └─ lib/                  Form rules, email delivery, rate limit, helpers
-├─ .env.example             Template for environment variables
-├─ next.config.ts           Next.js settings and security headers
-└─ package.json             Dependencies and commands
+│  │  ├─ layout/              Header, footer, smooth scroll, page transitions
+│  │  ├─ sections/            One file per home page section
+│  │  ├─ themes/              Theme cards, preview frame, the four live examples
+│  │  ├─ builder/             The project builder
+│  │  ├─ three/               3D emblem
+│  │  ├─ work/, contact/, ui/
+│  ├─ content/                ALL TEXT, LISTS AND PRICES — edit these to change the site
+│  ├─ lib/                    Estimate calculator, form rules, email, payments, security helpers
+│  └─ proxy.ts                Content Security Policy for every page
+├─ .env.example               Template for environment variables
+├─ next.config.ts             Next.js settings and security headers
+└─ package.json               Dependencies and commands
 ```
 
 ## Where to change things
 
-Almost every routine change is made in `src/content/`:
-
 | To change | Edit |
 | --- | --- |
-| Business name, email, navigation, social links | `src/content/site.ts` |
+| Business name, email, phone, Instagram, Discord, menu | `src/content/site.ts` |
+| **Prices, add-ons, payment terms** | `src/content/pricing.ts` (the only place prices live) |
+| The four themes | `src/content/themes.ts` |
+| Founders, story, approach | `src/content/studio.ts` |
 | Hero, About and Contact wording | `src/content/home.ts` |
 | Services | `src/content/services.ts` |
 | Portfolio projects | `src/content/projects.ts` |
-| Process stages | `src/content/process.ts` |
-| "Why Vantlix" points | `src/content/values.ts` |
-| Colors and fonts | `src/app/globals.css` (top of the file) and `src/app/layout.tsx` (fonts) |
-| Logo and icons | `public/brand/` |
+| Process stages, standards | `src/content/process.ts`, `src/content/values.ts` |
+| Questions and answers | `src/components/sections/Faq.tsx` |
+| Colors and fonts | `src/app/globals.css` (top of the file), `src/app/layout.tsx` (fonts) |
+| Logo and icons | `public/brand/` (see BRAND.md) |
 
 Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 
-## What has been built in, and what has not
+## Waiting on the owners
 
-Built in:
-
-- Responsive layouts for mobile, tablet and desktop
-- Mobile navigation with keyboard support
-- Working inquiry form with validation in the browser and on the server
-- Spam protection: hidden honeypot field, minimum fill time, rate limit, same-origin check
-- SEO: page titles, descriptions, canonical addresses, Open Graph image, `sitemap.xml`, `robots.txt`, structured data
-- Accessibility: skip link, labelled form fields, visible focus styles, landmarks, reduced-motion support
-- Security headers (see `next.config.ts`)
-
-Deliberately not included (each needs your decision first):
-
-- **Analytics.** None is installed. See "Adding analytics" in [MAINTENANCE.md](MAINTENANCE.md).
-- **Cookie banner.** Not needed: the site sets no cookies and loads nothing from third parties.
-- **Privacy policy page.** Recommended once the form is live. The wording is a legal decision for the business.
-- **Social links.** The footer shows them automatically once you add them to `src/content/site.ts`.
+- Approve or change the recommended prices and payment terms ([PRICING.md](PRICING.md), [PAYMENTS.md](PAYMENTS.md)).
+- Supply the missing founder details (shown as "Needs your input" in development).
+- Confirm the Instagram handle spelling (`@vantix.digitals`).
+- Review the logo system at `/brand`.
+- Create the accounts in [OWNERSHIP.md](OWNERSHIP.md) when ready to launch.
+- Decide on analytics. None is installed.
+- A privacy policy page is recommended once forms are live. The wording is a legal decision for the business.

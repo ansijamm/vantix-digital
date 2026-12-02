@@ -24,6 +24,7 @@ All accounts must be registered by you, with your own email address and your own
 | Vercel | Hosts the website | You | Not created yet | Has a free plan. Check Vercel's current terms: its free plan is intended for personal, non-commercial use, so a business site may need the paid plan |
 | Domain registrar (your choice) | Your web address | You | Domain not purchased yet | Yearly fee, varies by registrar and ending |
 | Resend | Emails inquiry form submissions to you | You | Not created yet | Has a free allowance. Check current limits |
+| Stripe | Takes deposits and payments on its own checkout page | You | Not created yet. Payments are switched off | No monthly fee. About 2.9% + 30 cents per card payment (see PAYMENTS.md) |
 | Analytics (optional) | Visitor statistics | You | Not installed, awaiting your decision | Depends on the provider |
 
 Prices and plan limits change. Confirm them on each provider's website before you sign up.
@@ -40,6 +41,8 @@ Prices and plan limits change. Confirm them on each provider's website before yo
 | Secret | Where it must live | Where it must never be |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Vercel environment variables, and `.env.local` on your computer | In Git, in chat messages, in screenshots |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | The same two places | The same |
+| `PAYMENT_LINK_SECRET` | The same two places | The same |
 
 `.env.local` is listed in `.gitignore`, so Git ignores it. Only `.env.example` (which contains no secrets) is committed.
 
@@ -57,9 +60,10 @@ No stock photos, purchased templates, icon packs or third-party illustrations ar
 
 Notes you should know:
 
-- **The logo reference.** The brief mentioned a supplied logo for visual direction. No logo file was received during the build, so the identity was designed from the written direction only (black, charcoal, metallic silver, geometric V). If you have an earlier logo you want reflected, the files in `public/brand/` can be replaced without touching the rest of the site.
+- **The logo is original.** There was no earlier official logo. The emblem and wordmark were designed for this project from the written direction (black, charcoal, metallic silver, geometric V). Review them at `/brand`; the full system is described in [BRAND.md](BRAND.md).
 - **Trademark.** No trademark search or registration has been done for the name or the emblem. If the brand matters commercially, have a trademark professional check it in the countries where you trade.
-- **Portfolio names.** Aurelle, Stratum, Solace and Kiln are invented names for demonstration concepts. They were not checked against existing businesses. They are labelled as fictional on the site and should be replaced by real work.
+- **Sample names.** The portfolio concepts (Aurelle, Stratum, Solace, Kiln) and the businesses in the four theme examples (Maple Street Bakery, Northpeak, Maison Verre, The Winter Atelier) are invented. They were not checked against existing businesses. Each is labelled as a concept or as sample content on the site.
+- **Business facts on the site.** Only what the owners confirmed is published: the two names, Abdullah Adel's role as Website Creator responsible for design and development, Gioanni Stanly as business partner, and the contact details. Missing details are listed in `src/content/studio.ts` and shown only in development.
 
 ## 5. Third-party software
 

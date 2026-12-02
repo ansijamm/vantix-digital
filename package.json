@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "brand": "node scripts/generate-brand.mjs",
-    "brand:png": "node scripts/export-brand-png.mjs"
+    "brand:png": "node scripts/export-brand-png.mjs",
+    "pay-link": "node scripts/create-payment-link.mjs",
+    "test:payments": "node scripts/test-payments.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

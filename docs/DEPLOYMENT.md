@@ -68,6 +68,7 @@ Add these in Vercel under **Settings → Environment Variables** (details in [EN
 | `RESEND_API_KEY` | From your Resend account |
 | `CONTACT_TO_EMAIL` | The inbox for inquiries |
 | `CONTACT_FROM_EMAIL` | Optional. See ENVIRONMENT.md |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PAYMENT_LINK_SECRET` | Only when you switch payments on. See [PAYMENTS.md](PAYMENTS.md) |
 
 After adding or changing a variable: **Deployments → latest → Redeploy**.
 
@@ -94,6 +95,8 @@ Go through this list on the real address:
 - [ ] Every menu link scrolls to its section; the mobile menu opens and closes
 - [ ] Each portfolio card opens its page
 - [ ] Send a test inquiry. The confirmation appears **and** the email arrives in your inbox
+- [ ] Send a test request from the project builder with one picture. The email arrives with the picture attached and the estimate inside
+- [ ] Open each of the four theme examples and switch between desktop and phone
 - [ ] Reply to that email. The reply is addressed to the person who filled in the form
 - [ ] `https://yourdomain.com/sitemap.xml` and `/robots.txt` show your real domain, not `localhost`
 - [ ] Share the address in a messaging app. The preview shows the Vantlix Digital image
@@ -136,7 +139,7 @@ The site is a standard Next.js application. It is not tied to Vercel.
 ### What any host needs
 
 - Node.js 20.9 or newer
-- The ability to run a Node server (the inquiry form needs a server route, so plain static file hosting is not enough)
+- The ability to run a Node server. Pages are rendered per request (the security policy needs that) and the forms and payments use server routes, so plain static file hosting is not enough
 - The environment variables from Step 4
 
 ### The universal recipe
@@ -175,4 +178,4 @@ npm run start
 
 ### If you want to drop the server entirely
 
-Replace the form's server route with a form service, then set `output: "export"` in `next.config.ts` to produce plain static files that any web host can serve. That is a code change in `src/components/contact/InquiryForm.tsx` and removal of `src/app/api/contact/`.
+This is possible but it is real development work, not a setting: the forms would move to a form service, the project builder's upload and price check would need another home, the payment routes would be removed, and the per-request security policy in `src/proxy.ts` would be replaced by headers set at the host. Keep the server unless there is a strong reason not to.

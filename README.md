@@ -20,7 +20,10 @@ Everything you need to run, edit, deploy and hand over this project is in the [`
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | GitHub, Vercel, domain, moving to another host |
 | [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | Environment variables |
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Editing content, portfolio, branding, inquiries, backups |
+| [docs/PRICING.md](docs/PRICING.md) | Market research with sources and recommended prices |
+| [docs/PAYMENTS.md](docs/PAYMENTS.md) | Payment provider recommendation and test-mode setup |
+| [docs/SECURITY.md](docs/SECURITY.md) | Security report: protections, tests, open risks |
+| [docs/BRAND.md](docs/BRAND.md) | Logo system, colors and typography |
 | [docs/LICENSES.md](docs/LICENSES.md) | Third-party software and font licenses |
-| [docs/BRAND.md](docs/BRAND.md) | Logo files, colors and typography |
 
 © Vantlix Digital. All rights reserved.

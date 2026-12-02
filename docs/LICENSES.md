@@ -26,6 +26,8 @@ Your own code, text, logo and artwork are **not** covered by any of these licens
 | `@types/node`, `@types/react`, `@types/react-dom`, `@types/three` | see `package.json` | MIT | Type definitions |
 | `sharp` (installed with Next.js) | 0.35.6 | Apache-2.0 | Image processing, PNG icon export |
 
+No package was added for the theme store, the project builder, uploads, payments or the security policy. Those features use what Node.js and Next.js already provide and call Resend and Stripe directly over HTTPS.
+
 ## The one license that is not standard open source: GSAP
 
 GSAP is free to use, including on commercial websites like this one, under GreenSock's **Standard "no charge" license**:
@@ -74,7 +76,8 @@ These are services, not software in this project. Each has its own terms that yo
 | --- | --- | --- |
 | GitHub | Code hosting | Recommended |
 | Vercel | Website hosting | Recommended, replaceable (see DEPLOYMENT.md) |
-| Resend | Sends inquiry emails | Needed for the form, replaceable (one function in `src/lib/mailer.ts`) |
+| Resend | Sends inquiry and project request emails | Needed for the forms, replaceable (one function in `src/lib/mailer.ts`) |
+| Stripe | Hosted checkout for deposits and payments | Optional. Switched off until you add keys |
 | Your domain registrar | Your web address | Yes |
 
 ## Keeping this file current

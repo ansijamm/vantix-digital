@@ -18,7 +18,10 @@ All wording lives in `src/content/`. Text is written between quotation marks. Ke
 
 | What | File |
 | --- | --- |
-| Business name, public email, menu links, social links | `src/content/site.ts` |
+| Business name, public email, phone, Instagram, Discord, menu links | `src/content/site.ts` |
+| Prices, add-ons, payment terms | `src/content/pricing.ts` |
+| The four themes | `src/content/themes.ts` |
+| Founders and studio story | `src/content/studio.ts` |
 | Hero headline and buttons, About statement, intro lines, contact text | `src/content/home.ts` |
 | Services | `src/content/services.ts` |
 | Portfolio | `src/content/projects.ts` |
@@ -90,29 +93,28 @@ The list also feeds the "What do you need?" choices in the inquiry form and the 
 
 ### Logo files
 
-Every logo on the site is a file in `public/brand/`. Replace a file with a new one **of the same name** and the site uses it.
+Every logo on the site is a file in `public/brand/`. Replace a file with a new one **of the same name** and the site uses it. The full list, the naming pattern and the usage rules are in [BRAND.md](BRAND.md). The files the website itself loads are:
 
 | File | Used for |
 | --- | --- |
-| `vantlix-logo-horizontal.svg` | Header (tablet and desktop), footer |
-| `vantlix-logo-compact.svg` | Header on phones |
-| `vantlix-logo-stacked.svg` | Social sharing image |
-| `vantlix-emblem.svg` | Hero (before the 3D version loads), page transition |
-| `vantlix-emblem-mono.svg` | **Shape of the 3D emblem** |
-| `vantlix-wordmark.svg` | The oversized VANTLIX type in the hero and footer |
-| `vantlix-favicon.svg`, `favicon-48.png` | Browser tab icon |
+| `vantlix-digital-logo-horizontal-silver.svg` | Header and footer |
+| `vantlix-digital-logo-stacked-silver.svg` | Page transition, social sharing image |
+| `vantlix-digital-emblem-silver.svg` | Hero, before the 3D version loads |
+| `vantlix-digital-emblem-white.svg` | **Shape of the 3D emblem** |
+| `vantlix-digital-wordmark-white.svg` | The oversized type in the hero and footer (wide screens) |
+| `vantlix-digital-wordmark-stacked-white.svg` | The same, on phones |
+| `vantlix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home-screen icons |
-| `vantlix-avatar.svg`, `vantlix-avatar-1024.png` | Social profile picture |
 
 Things to know when replacing them:
 
-- **3D emblem.** It is built from `vantlix-emblem-mono.svg`. A replacement must be drawn with filled shapes (paths), not strokes, text or embedded images.
-- **Oversized type.** `vantlix-wordmark.svg` is used as a stencil, so only its shape matters, not its colors. If the new wordmark has different proportions, update `--wordmark-ratio` near the top of `src/app/globals.css` to its width divided by its height.
-- **PNG icons.** After changing `vantlix-avatar.svg` or `vantlix-favicon.svg`, run `npm run brand:png` to regenerate the PNG files.
+- **3D emblem.** It is built from `vantlix-digital-emblem-white.svg`. A replacement must be drawn with filled shapes (paths), not strokes, text or embedded images.
+- **Oversized type.** The two wordmark files are used as stencils, so only their shape matters, not their colors. If a new wordmark has different proportions, update `--wordmark-ratio` and `--wordmark-stacked-ratio` near the top of `src/app/globals.css` to each file's width divided by its height.
+- **PNG files.** After changing any SVG, run `npm run brand:png` to regenerate the icons and the transparent PNG copies in `public/brand/png/`.
 
 ### Adjusting the current logo
 
-The current logo is drawn by `scripts/generate-brand.mjs`. The numbers near the top of the `emblem` function control its proportions (blade thickness, stroke thickness, width of the cut, angle). After editing, run:
+The current logo is drawn by `scripts/generate-brand.mjs`. The numbers near the top of the `emblem` function control its proportions (blade thickness, stroke thickness, width of the cut, angle), and the `FINISHES` block controls the four color finishes. After editing, run:
 
 ```powershell
 npm run brand
@@ -130,6 +132,73 @@ If a designer supplies finished files instead, put them in `public/brand/` and d
 - **Fonts:** the three font lines near the top of `src/app/layout.tsx`. Any Google Font can be used the same way.
 
 Brand reference: [BRAND.md](BRAND.md).
+
+---
+
+## Founder profiles and the studio text
+
+Open `src/content/studio.ts`.
+
+- Each founder has a `name`, `role`, `summary` and a list of `responsibilities`. Only put confirmed facts in these fields: they are published.
+- `needsInput` is a to-do list of what is still missing. It is shown on the page in development only, never on the live site. Delete an item once you have filled it in.
+- To add a portrait, save the photo in `public/team/` (square, at least 400 pixels) and set `photo: "/team/your-file.jpg"`. Without a photo the profile shows initials.
+- `studio.story`, `studio.vision` and `studio.approach` are the paragraphs and three points in the same section.
+
+Phone, Instagram and Discord are in `src/content/site.ts` under `contact`. They appear in the contact section and the footer.
+
+---
+
+## The four themes
+
+Open `src/content/themes.ts`. There are exactly four themes. Adding a fifth is a business decision, not a routine edit.
+
+- Change a theme's name, tagline, summary, "best for" list, included items or comparison text there.
+- **Retiring the Christmas theme after the season:** change its `status` from `"available"` to `"archived"`. It disappears from the store, the home page, the builder and the sitemap, and its page shows "This seasonal edition has ended". Change it back to bring it out again next year.
+- The live examples are in `src/components/themes/demos/`, one file per theme. Their sample text is at the top of each file.
+
+---
+
+## Prices
+
+Open `src/content/pricing.ts`. **It is the only place prices live.**
+
+- `themePricing`: starting price, pages included, price per extra page, page limit, rounds of changes and delivery time for each theme.
+- `addOns`: every feature and extra service, its price, which themes include it and which cannot have it.
+- `designLevels`, `timelines`: the percentage added or taken off.
+- `landingPageDiscountPercent`: the reduction for a one-page site.
+- `paymentTerms`: deposit share and the staged schedule.
+- `customQuoteAbove`: estimates above this show "custom quote".
+
+Change a number, run `npm run build`, deploy. The store, the comparison table, the questions section, the builder and the estimate in your email all follow. How the current prices were chosen is in [PRICING.md](PRICING.md).
+
+---
+
+## Project requests from the builder
+
+A request from `/start` arrives as an email titled "New project request VD-…", with:
+
+- the customer's details and a reference number
+- every choice they made and the estimate the server calculated
+- their description, liked examples and links
+- their reference pictures as attachments
+
+Reply to the email to answer the customer. **The estimate is not a quote.** Read the request, ask what you need to, then send a written quote.
+
+Links in the email were typed by the customer. Look at the address before opening one.
+
+To change the questions or steps, edit `src/components/builder/ProjectBuilder.tsx`. The rules for what is accepted are in `src/lib/project-request.ts`, and the upload limits are the `uploadRules` block at the top of that file.
+
+---
+
+## Payment links
+
+After a customer accepts your written quote:
+
+```powershell
+npm run pay-link -- --ref VD-261201-ABC123 --amount 600 --label "Deposit"
+```
+
+Send them the printed link. Setup, test mode and going live are explained in [PAYMENTS.md](PAYMENTS.md). Until Stripe keys are added, the link opens a page saying online payment is not switched on.
 
 ---
 

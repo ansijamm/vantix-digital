@@ -127,6 +127,36 @@ export async function deliverInquiry(inquiry: Inquiry, meta: Meta): Promise<Deli
 }
 
 /* ------------------------------------------------------------------ */
+/* Payments                                                            */
+/* ------------------------------------------------------------------ */
+
+/** Tells you a payment arrived. Sent after Stripe's signed message has been verified. */
+export async function deliverPaymentNotice(payment: {
+  reference: string;
+  amountCents: number;
+  currency: string;
+  live: boolean;
+  eventId: string;
+}): Promise<Delivery> {
+  const amount = `${(payment.amountCents / 100).toFixed(2)} ${payment.currency.toUpperCase()}`;
+  const rows: [string, string][] = [
+    ["Project reference", payment.reference],
+    ["Amount", amount],
+    ["Mode", payment.live ? "LIVE" : "TEST (no real money)"],
+    ["Stripe event", payment.eventId],
+  ];
+  return deliver(
+    {
+      subject: `${payment.live ? "Payment received" : "TEST payment"}: ${payment.reference} (${amount})`,
+      replyTo: emailSettings().to ?? site.email,
+      text: [`A payment was completed through the ${site.name} website.`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Check your Stripe dashboard before starting work."].join("\n"),
+      html: wrap("Payment completed", table(rows) + `<p style="margin:24px 0 0;font-size:12px;color:#888">Check your Stripe dashboard before starting work.</p>`),
+    },
+    { file: "payments.jsonl", record: { receivedAt: new Date().toISOString(), ...payment } },
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Project builder                                                     */
 /* ------------------------------------------------------------------ */
 

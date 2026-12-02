@@ -1,0 +1,201 @@
+# Security report
+
+An honest account of how the Vantlix Digital website is protected, what was tested, what is not covered and what to keep doing.
+
+Date of this report: 1 December 2026. Tests were run on this computer against the production build (`npm run build`, `npm run start`).
+
+**No website is immune to attack.** This one is built to current good practice (Next.js security guidance and the OWASP Top 10 as a checklist) and its attack surface is deliberately small. It has not had an independent professional security test.
+
+---
+
+## 1. What makes the attack surface small
+
+| Design choice | What it removes |
+| --- | --- |
+| No database | SQL and NoSQL injection, database theft, leaked connection strings |
+| No accounts, no logins, no admin area | Password attacks, session theft, broken access control |
+| No cookies set by the site | Cookie theft, most cross-site request forgery |
+| Customer submissions are emailed, not stored on the website | Nothing on the server to steal after delivery |
+| Uploaded pictures are never saved where the site could serve them | Uploaded files being opened or run from the website |
+| Payments happen on Stripe's pages | Card data never reaches this website |
+| Three server routes that accept input, one that accepts Stripe's signed messages | Few places to attack, each written defensively |
+
+## 2. Protections in place
+
+### Input and injection
+
+- Every form is validated in the browser for convenience and **again on the server**, which is the check that counts (`src/lib/inquiry.ts`, `src/lib/project-request.ts`).
+- Length limits on every field. Control characters stripped. Line breaks removed from single-line fields, which blocks email header injection.
+- Choices in the project builder (theme, features, delivery) are accepted only if they exist in the price list. The price is recalculated on the server; a total sent by the browser is ignored.
+- Links typed by customers must be ordinary `http` or `https` web addresses.
+- Everything placed into an email is escaped, so a message cannot inject HTML into your inbox.
+- The site never builds HTML from visitor input. React escapes all text it displays.
+
+### Cross-site scripting (XSS) and content injection
+
+A **Content Security Policy** is sent with every page (`src/proxy.ts`):
+
+- Scripts run only if they carry a random value generated for that single request.
+- Inline event handlers, `javascript:` links and code built from text (`eval`) are blocked.
+- Images, fonts, styles and connections are limited to this website's own address.
+- The site cannot be placed inside a frame on another website (clickjacking).
+
+One relaxation: inline `style` attributes are allowed, because the animation libraries position elements that way. This does not allow script execution.
+
+### Cross-site request forgery (CSRF)
+
+Server routes accept form submissions only from this website's own pages (`Origin` and `Sec-Fetch-Site` are checked in `src/lib/request-guard.ts`). There are no cookies or logged-in sessions for a forged request to abuse.
+
+### Abuse and spam
+
+| Layer | Contact form | Project builder | Checkout |
+| --- | --- | --- | --- |
+| Rate limit per address, per 10 minutes | 6 | 4 | 10 |
+| Hidden honeypot field | Yes | Yes | n/a |
+| Minimum time to fill | 1.5 s | 4 s | n/a |
+| Size limit on the request | 16,000 characters | 4.2 MB | 4,000 characters |
+
+### File uploads (reference pictures)
+
+- At most 4 pictures.
+- The visitor's browser shrinks each picture and re-saves it as a JPEG before sending. Other formats never leave the device.
+- The server accepts **JPEG only**, at most 900 KB each, and checks the first and last bytes of every file to confirm it really is a JPEG, whatever its name or label claims.
+- The file name supplied by the visitor is ignored. The server names files `reference-1.jpg` and so on.
+- In production nothing is written to disk. Pictures are attached to the email to you. They are never placed in a public folder and can never be requested from the website.
+- SVG, PDF, Office documents, archives and anything executable are refused.
+
+**Malware scanning:** there is no antivirus scan, because that needs a paid external service. The practical protection is the combination above: only genuine JPEG images are accepted, they are never served or run by the site, and they reach you through your email provider, which scans attachments itself. See "Unresolved risks".
+
+### Payments
+
+- Hosted checkout on stripe.com. No card data on this site.
+- Payment links are signed. The amount cannot be altered.
+- Stripe's messages are accepted only with a valid signature and only if less than five minutes old.
+- Repeat deliveries of the same event are acted on once. Checkout creation uses an idempotency key, so a double click cannot create two checkouts.
+- Live keys are refused unless `PAYMENTS_ALLOW_LIVE=yes` is set on purpose.
+
+### Secrets
+
+- All keys are read from environment variables on the server. None is sent to the browser. Only `NEXT_PUBLIC_SITE_URL` is public, and it is not a secret.
+- `.env.local` is ignored by Git. `.env.example` contains names only.
+- Error messages shown to visitors are generic. Details go to the server log, without customer text.
+
+### Transport and headers
+
+Sent on every response (`next.config.ts`): `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` (camera, microphone, location and payment APIs off), `Cross-Origin-Opener-Policy`. HTTPS itself is provided by the host (Vercel issues and renews certificates automatically).
+
+### Dependencies
+
+- Eight runtime packages, all mainstream. No package was added for phase two: uploads, payments and the security policy use what Node.js and Next.js already provide.
+- `npm audit` reported **0 known vulnerabilities** on 1 December 2026.
+
+### Logging
+
+Refused requests are logged with a time and a reason (`[security] …`), without names, emails or message text.
+
+---
+
+## 3. Tests performed
+
+All passed on 1 December 2026.
+
+**Content Security Policy (browser, production build)**
+
+| Attempt | Result |
+| --- | --- |
+| Inline event handler injected into the page | Blocked |
+| `javascript:` link | Blocked |
+| Running code from a text string | Blocked |
+| Script inside an injected frame | Blocked |
+| Loading an image from another website | Blocked |
+| Sending data to another website | Blocked |
+| The site's own pages: home, themes, each theme example, builder, brand, portfolio | No policy violations |
+
+**Contact form route**
+
+| Attempt | Result |
+| --- | --- |
+| Wrong content type | 415 refused |
+| Request from another website | 403 refused |
+| Honeypot filled | Silently ignored, nothing delivered |
+| Submitted too fast | 400 refused |
+| Invalid name, email, service, message | 422 with field errors |
+| Malformed JSON | 400 refused |
+| Line breaks in the name (header injection) | Flattened to one line |
+| More than six attempts in ten minutes | 429 refused |
+| Email not configured, production | 503, visitor shown the email address, nothing stored |
+
+**Project builder route**
+
+| Attempt | Result |
+| --- | --- |
+| Valid request with two pictures, hostile file names (`../../evil.jpg`, `photo.php.jpg`) | Accepted, saved as `reference-1.jpg`, `reference-2.jpg` |
+| Browser sends its own total of $1 | Ignored. Server calculated $3,450 |
+| PNG file labelled as JPEG | Refused |
+| HTML file | Refused |
+| HTML file labelled as JPEG | Refused |
+| SVG with a script | Refused |
+| Five pictures | Refused |
+| Picture over the size limit | Refused |
+| Theme or feature that does not exist | Refused |
+| `javascript:` in a link field | Refused |
+| Too fast, honeypot, too short | Refused or silently ignored |
+| Request from another website | 403 refused |
+| Five rapid requests from one address | Fifth refused (429) |
+
+**Payments:** see the table in [PAYMENTS.md](PAYMENTS.md), section 7. Twenty-one automated checks, run with `npm run test:payments`.
+
+**Other**
+
+| Check | Result |
+| --- | --- |
+| `npm audit` | 0 vulnerabilities |
+| Files staged for Git checked for `.env`, `.data`, keys | None present |
+| Unknown addresses | 404 |
+| Founder "needs input" notes | Not present in the production pages |
+
+---
+
+## 4. Unresolved risks and honest limits
+
+| Risk | Why it remains | What to do |
+| --- | --- | --- |
+| No antivirus scan of uploaded pictures | Needs a paid scanning service | Open attachments only in your mail program's preview. If the builder becomes busy, add a scanning service or move uploads to scanned storage |
+| Rate limits are kept in memory | Avoids a database. On serverless hosting each server instance counts separately, so a determined attacker gets more attempts than the limit suggests | Good enough for launch. If spam appears, add Cloudflare Turnstile (free) or a hosted rate limiter |
+| Rate limiting trusts the `X-Forwarded-For` header | Correct on Vercel, which overwrites it. On another host a visitor could fake it | If you leave Vercel, make sure the new host or proxy sets that header itself |
+| Inline styles are allowed by the policy | Required by the animation libraries | Low risk. Revisit if those libraries change |
+| No independent penetration test | Not in scope | Worth doing before handling larger payments |
+| Denial-of-service attacks | Handled by the host, not by this code | Vercel provides basic protection. Add Cloudflare in front if it becomes a problem |
+| Stripe flow tested without a Stripe account | No account exists yet | Complete the test-mode steps in PAYMENTS.md before going live |
+| Reduced-motion and screen-reader behaviour | Built in, checked by code inspection, not with assistive technology | Test with a screen reader before launch |
+| The security of your accounts | Outside the code | Two-factor authentication on GitHub, Vercel, Stripe, Resend, your registrar and your email. This matters more than anything in this document |
+| Email inbox as the store of customer data | By design | Protect that inbox. Decide how long you keep inquiries |
+
+## 5. Maintenance
+
+**Every month**
+
+```powershell
+npm audit
+```
+
+```powershell
+npm outdated
+```
+
+Apply updates with `npm update`, then run `npm run lint`, `npm run typecheck`, `npm run test:payments` and `npm run build` before deploying.
+
+**When a security update for Next.js or React is announced:** update that package the same week.
+
+**Every few months:** review who has access to GitHub, Vercel, Stripe and Resend. Remove anyone who no longer needs it. Rotate the Resend key and `PAYMENT_LINK_SECRET` once a year, or immediately if one may have been exposed.
+
+**If something looks wrong** (unexpected emails, unknown deployments, payments you did not expect):
+
+1. Change the passwords of the affected accounts and check two-factor settings.
+2. Rotate every key: create new ones, update them in Vercel, delete the old ones.
+3. In Vercel, roll back to the last deployment you trust.
+4. Check `git log` for commits you do not recognise.
+5. In Stripe, review recent payments and payouts and contact Stripe support if anything is unfamiliar.
+6. Write down what happened and when, while it is fresh.
+
+**Backups and recovery:** the website holds no customer data, so recovery means restoring code. Git history plus the GitHub copy plus an occasional offline archive cover it. The steps are in [MAINTENANCE.md](MAINTENANCE.md), "Backing up and restoring".
