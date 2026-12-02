@@ -204,7 +204,7 @@ The test submissions were deleted afterwards.
 | The same test before the workaround: real submission right after an unknown post | Refused with a remembered 404. Visitor shown "Your question was not received… email us directly". **No success message** |
 | Real submission to a freshly spelled address after the plain address was refused | Accepted (200) |
 | Three near-identical test posts sent within one second | Netlify filed them under Spam: stored, not emailed |
-| Email alert | Recipient `abduladelmailman@gmail.com` shown as confirmed in Netlify. **Arrival in the inbox was not verified by me:** only the owner can see that inbox |
+| Email alert | Recipient `abduladelmailman@gmail.com` shown as confirmed in Netlify. **The owner confirmed on 2 December 2026 that both test emails (the question and the order) arrived in the inbox** |
 | Home page at phone width | No sideways scrolling |
 
 The test submissions are labelled "TEST" and were left in Netlify Forms for the owner to see and delete.

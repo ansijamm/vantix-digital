@@ -151,7 +151,7 @@ Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 - Payment terms are still a recommendation ([PAYMENTS.md](PAYMENTS.md)). Theme prices were chosen on 1 December 2026.
 - Optional: founder portrait photos and a line in each founder's own words.
 - Review the logo system at `/brand`.
-- Confirm that Netlify's notification emails really arrive in your inbox, and check its Spam list in Forms now and then.
+- Check the Spam list in Netlify Forms now and then. (Email alerts are proven: both test emails arrived on 2 December 2026.)
 - Turn on two-factor sign-in for your Netlify and GitHub accounts.
 - Decide about the "Powered by Netlify" badge (SECURITY.md, "The Netlify badge").
 - Delete the submissions labelled "TEST" from Netlify Forms when you have seen them.

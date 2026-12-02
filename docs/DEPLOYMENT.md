@@ -78,7 +78,7 @@ Reading and managing submissions is described in [MAINTENANCE.md](MAINTENANCE.md
 - The site opens from outside without any sign-in. 25 pages and files all load. Unknown addresses give "not found".
 - A real question sent through `/contact`: accepted by Netlify, thank-you shown with a reference, visible in the dashboard.
 - A real order sent through all six steps of `/start` with a picture: accepted, visible in the dashboard with every field and the picture.
-- The email alert shows as confirmed in Netlify. **Whether the emails actually arrive in the inbox can only be confirmed by you.**
+- The email alert shows as confirmed in Netlify, and **you confirmed that both test emails arrived in your inbox.** The whole path is proven: form → Netlify → your email.
 - Phone width: the home page does not scroll sideways.
 
 ---
