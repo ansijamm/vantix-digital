@@ -29,6 +29,10 @@ The project already contains a local Git repository with the first commit.
 
 ## Step 2 — Put the code on GitHub
 
+> **Done on 2 December 2026.** The code is in the private repository https://github.com/ansijamm/vantix-digital, in the `ansijamm` GitHub account. Git on this computer is signed in to that account, so `git push` now uploads new commits without asking again. Still to do yourself: turn on two-factor authentication for the account if it is not on yet (GitHub → Settings → Password and authentication).
+>
+> The steps below are kept in case you ever need to repeat this on another computer or with another account.
+
 1. Create your account at https://github.com (free). Turn on two-factor authentication.
 2. Click **New repository**.
    - Name: `vantix-digital`

@@ -9,14 +9,14 @@ Last updated: 2 December 2026.
 | Item | Location | Owner | Status |
 | --- | --- | --- | --- |
 | Complete website source code | This folder: `C:\Users\spect\Projects\vantlix-digital` | Vantix Digital | On your computer |
-| Version history | The `.git` folder inside this project | Vantix Digital | Local Git repository, first commit made |
-| Online copy of the code | GitHub repository in **your** account | Vantix Digital | **Not created yet** (see [DEPLOYMENT.md](DEPLOYMENT.md), step 2) |
+| Version history | The `.git` folder inside this project | Vantix Digital | Local Git repository, every change committed |
+| Online copy of the code | Private GitHub repository `ansijamm/vantix-digital`: https://github.com/ansijamm/vantix-digital | Vantix Digital, in **your** GitHub account | Created and uploaded 2 December 2026. Private: only you can see it. Customer data (`.data`) and keys (`.env.local`) are not in it, on purpose |
 | Customers' orders and questions | The `.data` folder inside this project (private, not in Git) | Vantix Digital, holding customers' personal details | Empty. Filled by the website as orders and questions arrive. Back it up yourself (MAINTENANCE.md) |
 | Photographs in the four example websites | `public/themes/` | Their photographers. Used under the free Unsplash License | 14 pictures, sources recorded in [LICENSES.md](LICENSES.md) |
 
 The folder is still named `vantlix-digital`, from before the spelling of the name was corrected. Renaming it is safe and optional: close any program using it, rename the folder, and nothing inside needs to change.
 
-There is no other copy of this website anywhere. Nothing is stored in an account controlled by Claude, Anthropic or any third party.
+Besides this folder and that GitHub repository, there is no other copy of this website anywhere. Nothing is stored in an account controlled by Claude, Anthropic or any third party.
 
 ## 2. Accounts
 
@@ -24,7 +24,7 @@ All accounts must be registered by you, with your own email address and your own
 
 | Service | Purpose | Must be owned by | Status | Cost to expect |
 | --- | --- | --- | --- | --- |
-| GitHub | Stores the code and its history online | You | Not created yet | Free plan is enough |
+| GitHub | Stores the code and its history online | You | **In use.** Account `ansijamm`, which you signed in to yourself. Turn on two-factor authentication if it is not on yet | Free plan is enough |
 | Vercel | Hosts the website | You | Not created yet | Has a free plan. Check Vercel's current terms: its free plan is intended for personal, non-commercial use, so a business site may need the paid plan |
 | Domain registrar (your choice) | Your web address | You | Domain not purchased yet | Yearly fee, varies by registrar and ending |
 | Resend | Emails each order and question to you. Required if you host on Vercel | You | Not created yet | Has a free allowance. Check current limits |
@@ -94,7 +94,7 @@ You can do all of the following without Claude Code or any particular developer:
 - [x] Run the site locally: `npm install`, then `npm run dev`
 - [x] Build it: `npm run build`
 - [x] Track and undo changes with Git
-- [ ] Push to your own GitHub repository (after DEPLOYMENT.md step 2)
+- [x] Push to your own GitHub repository (done 2 December 2026; from now on: `git push`)
 - [ ] Deploy from your own Vercel account (after step 3)
 - [ ] Move to another host at any time (DEPLOYMENT.md, "Moving to another host")
 - [x] Hire any React / Next.js developer to continue: the stack is mainstream and documented

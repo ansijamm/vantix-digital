@@ -153,5 +153,5 @@ Step-by-step instructions are in [MAINTENANCE.md](MAINTENANCE.md).
 - Create the accounts in [OWNERSHIP.md](OWNERSHIP.md) when ready to launch.
 - Decide on analytics. None is installed.
 - Have the privacy page (`/privacy`) reviewed before launch.
-- Put the code on GitHub: create the private repository and send its address (see DEPLOYMENT.md, step 2).
+- GitHub: done on 2 December 2026 (private repository `ansijamm/vantix-digital`). Remaining: turn on two-factor authentication for that account.
 - Testimonials appear on the site only when real ones are added to `src/content/testimonials.ts`.
