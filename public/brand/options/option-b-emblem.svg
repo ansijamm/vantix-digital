@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Vantlix Digital">
+  <title>Vantlix Digital</title>
+  <defs>
+    <linearGradient id="b-bright" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf7"/><stop offset="1" stop-color="#ddd6c8"/></linearGradient>
+    <linearGradient id="b-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9de"/><stop offset="1" stop-color="#b9b1a2"/></linearGradient>
+    <linearGradient id="b-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc7b8"/><stop offset="1" stop-color="#8f8778"/></linearGradient>
+    <linearGradient id="b-word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#f6f1e8"/><stop offset="1" stop-color="#b9b1a2"/></linearGradient>
+  </defs>
+  <path d="M18 56L30.92 41.23L60 80L60 112Z" fill="url(#b-light)"/>
+  <path d="M102 56L89.08 41.23L60 80L60 112Z" fill="url(#b-mid)"/>
+  <path d="M60 8L34.15 37.54L60 72Z" fill="url(#b-bright)"/>
+  <path d="M60 8L85.85 37.54L60 72Z" fill="url(#b-light)"/>
+</svg>

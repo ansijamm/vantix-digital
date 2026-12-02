@@ -29,6 +29,34 @@ const lockups = [
   { id: "wordmark", name: "Wordmark", use: "Where the emblem already appears nearby", width: "w-[min(100%,30rem)]" },
 ];
 
+/** Alternative directions shown for review. Files are in public/brand/options/. */
+const options = [
+  {
+    id: "a",
+    name: "Wing",
+    mood: "Bold, confident, automotive",
+    emblem: "One solid V whose arms open into two blades. A single strong shape that reads from a distance.",
+    lettering: "Heavy capitals leaning forward, with DIGITAL drawn lighter beside them.",
+    finish: "Polished chrome with a dark horizon line, like a car badge.",
+  },
+  {
+    id: "b",
+    name: "Diamond",
+    mood: "Calm, jewel-like, luxurious",
+    emblem: "A chevron cradling a cut stone. Together the two pieces form one jewel.",
+    lettering: "Fine capitals with generous spacing, in the manner of a jewelry house.",
+    finish: "Warm platinum satin. Softer and warmer than chrome.",
+  },
+  {
+    id: "c",
+    name: "Pixel",
+    mood: "Modern, sharp, digital",
+    emblem: "A chiselled V whose right arm breaks away into rising pixels.",
+    lettering: "Even, medium-weight capitals. Both words carry the same weight, with a thin divider.",
+    finish: "Flat white with no gradient. Clean on any dark background.",
+  },
+];
+
 const palette = [
   ["Ink", "#050506"],
   ["Carbon", "#0a0a0c"],
@@ -66,6 +94,69 @@ export default function BrandPage() {
           An original identity drawn for Vantlix Digital. Every file below is a scalable SVG with a transparent background, and
           each has a matching PNG export.
         </p>
+
+        {/* ---------- New directions, awaiting a choice ---------- */}
+        <section aria-labelledby="options" className="mt-20">
+          <h2 id="options" className="eyebrow !text-[#e5c07b]">
+            New directions — choose one
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ash">
+            Three different directions for the emblem, the lettering and the finish. None of them is on the website yet. The
+            current logo is further down this page for comparison.
+          </p>
+
+          <div className="mt-10 space-y-8">
+            {options.map((option) => {
+              const base = `/brand/options/option-${option.id}`;
+              return (
+                <article key={option.id} className="rounded-3xl border border-white/10 bg-carbon p-5 md:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <h3 className="text-3xl font-light tracking-[-0.02em] text-snow">
+                      <span className="text-ash">Option {option.id.toUpperCase()}</span> — {option.name}
+                    </h3>
+                    <p className="text-sm text-ash">{option.mood}</p>
+                  </div>
+
+                  <div className="mt-6 grid gap-4 lg:grid-cols-3">
+                    <Tile dark className="aspect-square">
+                      <img src={`${base}-emblem.svg`} alt={`Option ${option.id.toUpperCase()} emblem`} className="w-4/5" />
+                    </Tile>
+                    <div className="grid gap-4 lg:col-span-2">
+                      <Tile dark className="min-h-40">
+                        <img src={`${base}-logo-horizontal.svg`} alt={`Option ${option.id.toUpperCase()} horizontal logo`} className="w-[min(100%,36rem)]" />
+                      </Tile>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <Tile dark={false} className="min-h-32">
+                          <img src={`${base}-logo-horizontal-black.svg`} alt={`Option ${option.id.toUpperCase()} in black`} className="w-full max-w-72" />
+                        </Tile>
+                        <Tile dark className="min-h-32 items-end gap-5">
+                          {[64, 40, 24, 16].map((size) => (
+                            <img key={size} src={`${base}-emblem.svg`} alt={`Option ${option.id.toUpperCase()} at ${size} pixels`} width={size} height={size} />
+                          ))}
+                        </Tile>
+                      </div>
+                    </div>
+                  </div>
+
+                  <dl className="mt-6 grid gap-5 text-sm sm:grid-cols-3">
+                    {[
+                      ["Emblem", option.emblem],
+                      ["Lettering", option.lettering],
+                      ["Finish", option.finish],
+                    ].map(([label, text]) => (
+                      <div key={label} className="border-t border-white/10 pt-4">
+                        <dt className="eyebrow">{label}</dt>
+                        <dd className="mt-2 leading-relaxed text-platinum">{text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="eyebrow mt-16">Current logo, for comparison</p>
+        </section>
 
         {/* ---------- Concept ---------- */}
         <section aria-labelledby="concept" className="mt-20 grid gap-10 lg:grid-cols-12">
