@@ -13,7 +13,7 @@ export function Footer() {
             <img
               src="/brand/vantlix-digital-logo-horizontal-silver.svg"
               alt="Vantlix Digital"
-              width={312}
+              width={322}
               height={32}
               className="h-8 w-auto max-w-full"
             />

@@ -30,8 +30,8 @@
   --header-h: 4.5rem;
 
   /* Width / height of the two wordmark files in public/brand/. Update if those files change shape. */
-  --wordmark-ratio: 1268.3 / 100; /* vantlix-digital-wordmark-white.svg (one line) */
-  --wordmark-stacked-ratio: 586.3 / 180; /* vantlix-digital-wordmark-stacked-white.svg */
+  --wordmark-ratio: 1265.04 / 100; /* vantlix-digital-wordmark-white.svg (one line) */
+  --wordmark-stacked-ratio: 621.54 / 180; /* vantlix-digital-wordmark-stacked-white.svg */
 
   /* Brushed-silver gradient used for accent type and primary buttons. */
   --metal: linear-gradient(180deg, #ffffff 0%, #eceef0 22%, #b9bcc2 52%, #8f9299 64%, #d5d7db 84%, #a4a7ad 100%);
@@ -235,7 +235,8 @@
     aspect-ratio: var(--wordmark-stacked-ratio);
     -webkit-mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
     mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
-    background: linear-gradient(180deg, #f6f7f8 0%, #c6c9ce 40%, #8d9097 100%);
+    /* Chrome: the dark horizon line crosses the middle of the VANTLIX row. */
+    background: linear-gradient(180deg, #ffffff 0%, #b4b7bd 25%, #5d6067 28%, #e2e3e6 32%, #9da0a7 56%, #c7c9ce 100%);
   }
 
   @media (min-width: 768px) {
@@ -243,7 +244,7 @@
       aspect-ratio: var(--wordmark-ratio);
       -webkit-mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
       mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
-      background: linear-gradient(180deg, #f6f7f8 0%, #c6c9ce 38%, #7b7d84 78%, #3a3a40 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #b4b7bd 46%, #5d6067 50%, #e2e3e6 56%, #9da0a7 100%);
     }
   }
 

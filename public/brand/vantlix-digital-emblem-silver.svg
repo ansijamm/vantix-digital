@@ -1,21 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Vantlix Digital emblem">
   <title>Vantlix Digital emblem</title>
   <defs>
-    <linearGradient id="s-blade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.42" stop-color="#dcdee2"/>
-      <stop offset="1" stop-color="#9da0a7"/>
-    </linearGradient>
-    <linearGradient id="s-shade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9a9da4"/>
-      <stop offset="1" stop-color="#5d6067"/>
-    </linearGradient>
-    <linearGradient id="s-light" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6f7f8"/>
-      <stop offset="1" stop-color="#a8abb1"/>
-    </linearGradient>
+    <linearGradient id="s-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#aeb1b8"/><stop offset="0.5" stop-color="#55575e"/><stop offset="0.56" stop-color="#dcdee2"/><stop offset="1" stop-color="#8f9299"/></linearGradient>
+    <linearGradient id="s-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7c9ce"/><stop offset="0.46" stop-color="#7c7e85"/><stop offset="0.5" stop-color="#2b2b30"/><stop offset="0.56" stop-color="#a4a7ad"/><stop offset="1" stop-color="#5d6067"/></linearGradient>
+    <linearGradient id="s-word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#b4b7bd"/><stop offset="0.5" stop-color="#5d6067"/><stop offset="0.56" stop-color="#e2e3e6"/><stop offset="1" stop-color="#9da0a7"/></linearGradient>
   </defs>
-  <path d="M18.6 14L38.6 14L70 83.78L60 106Z" fill="url(#s-blade)"/>
-  <path d="M43.1 14L52.1 14L72.25 58.78L72.25 78.78Z" fill="url(#s-shade)"/>
-  <path d="M72.25 58.78L92.4 14L101.4 14L72.25 78.78Z" fill="url(#s-light)"/>
+  <path d="M6 24L46.86 24L60 55.29L60 96L35.05 36.6Z" fill="url(#s-light)"/>
+  <path d="M114 24L73.14 24L60 55.29L60 96L84.95 36.6Z" fill="url(#s-mid)"/>
 </svg>

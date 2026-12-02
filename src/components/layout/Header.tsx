@@ -127,7 +127,7 @@ export function Header() {
             <img
               src="/brand/vantlix-digital-logo-horizontal-silver.svg"
               alt=""
-              width={253}
+              width={261}
               height={26}
               className="h-[19px] w-auto min-[400px]:h-[22px] sm:h-[26px]"
             />

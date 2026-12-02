@@ -10,22 +10,19 @@ The official name is **Vantlix Digital**. Always write it in full. In the logo i
 
 Do not shorten it to "Vantlix", do not abbreviate it, and do not change the spelling.
 
-## The emblem: "the Vantage Cut"
+## The emblem: "the Wing"
 
-A bold blade on the left and a fine V nested against it, separated by one precise hairline cut.
+One solid V whose arms open into two blades.
 
-- The outer silhouette is a symmetric V.
-- The weight contrast, heavy left stroke and fine right stroke, comes from classical high-contrast lettering.
-- The cut is what makes it specific to Vantlix Digital: one clean, deliberate incision. It stands for precision.
+- It is a single shape, so it reads from a distance and survives at the size of a browser tab.
+- The flat top edge and sharp wing tips give it the stance of a badge: confident and precise.
+- In chrome, a dark horizon line runs across it, the way polished metal reflects a room.
 
-In metal the three faces are lit differently (bright blade, shaded inner stroke, lit outer stroke), which gives the mark its folded-steel depth. In one color it is simply two shapes.
-
-Three weights were compared (fine, standard, bold). Standard is the logo. Bold is used only for the browser icon.
+The owner chose it on 1 December 2026 from three directions (Wing, Diamond, Pixel). It replaced an earlier emblem called "the Vantage Cut".
 
 ## The wordmark
 
-**VANTLIX** is custom-drawn: wide, geometric capitals built only from straight strokes. **DIGITAL** is drawn lighter and more widely spaced. Neither uses a font, so the logo carries no font license and looks identical everywhere.
-
+**VANTLIX** is custom-drawn in heavy capitals built from straight strokes. **DIGITAL** is drawn lighter and more widely spaced. Both lean forward by 12 degrees. Neither uses a font, so the logo carries no font license and looks identical everywhere.
 ## Logo files
 
 Everything is in `public/brand/`. File names follow one pattern:
@@ -44,9 +41,9 @@ vantlix-digital-<lockup>-<finish>.svg
 
 | Finish | Background | Notes |
 | --- | --- | --- |
-| `silver` | Black and dark | **Primary.** Metallic silver gradient |
+| `silver` | Black and dark | **Primary.** Polished chrome: a silver gradient with a dark horizon line |
 | `white` | Dark, or over photographs | One flat color. Also used as the shape for the 3D emblem and the oversized type on the site |
-| `graphite` | White and light | Dark metal gradient |
+| `graphite` | White and light | Dark chrome |
 | `black` | Light, and one-color print | One flat color |
 
 Also in the folder:
@@ -55,10 +52,9 @@ Also in the folder:
 | --- | --- |
 | `vantlix-digital-avatar.svg`, `vantlix-digital-avatar-1024.png` | Social profile picture, dark. The emblem sits inside the area a circular crop keeps |
 | `vantlix-digital-avatar-light.svg`, `vantlix-digital-avatar-light-1024.png` | Social profile picture, light |
-| `vantlix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon. Bolder cut so it stays clear at 16 pixels |
+| `vantlix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon. Drawn heavier so it stays clear at 16 pixels |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home-screen icons |
 | `png/` | A transparent-background PNG of every logo, for places that do not accept SVG |
-| `studies/` | The three weight studies of the emblem |
 
 SVG files are vector: sharp at any size, and editable in Figma, Illustrator, Inkscape or Affinity.
 
@@ -104,7 +100,12 @@ SVG files are vector: sharp at any size, and editable in Figma, Illustrator, Ink
 #ffffff → #eceef0 → #b9bcc2 → #8f9299 → #d5d7db → #a4a7ad   (top to bottom)
 ```
 
-Use it sparingly: the logo, one accent word per headline and the primary button. Everything else stays matte.
+Use it sparingly: one accent word per headline and the primary button. Everything else stays matte.
+
+**Polished chrome** is the logo's own finish, also used for the oversized name on the site:
+
+```n#ffffff → #b4b7bd → #5d6067 (the horizon line, at the middle) → #e2e3e6 → #9da0a7   (top to bottom)
+```
 
 There is no accent color. Contrast comes from black against silver and from light against shadow. The four theme examples in the store use their own palettes on purpose: they show customers' possible websites, not the Vantlix Digital brand.
 
@@ -130,5 +131,5 @@ Confident, plain and specific. Short sentences. Say what will be done and what t
 
 ## Notes
 
-- No trademark search or registration has been done for the name or the emblem. If the brand matters commercially, have a professional check it where you trade.
+- No trademark search or registration has been done for the name or the emblem. Winged V shapes are a common motif, so a check matters more for this emblem than for most. If the brand matters commercially, have a professional check it where you trade.
 - The Instagram handle supplied is `@vantix.digitals`, which is spelled differently from "Vantlix". It is shown exactly as supplied. If it was a typing slip, correct it in `src/content/site.ts`.

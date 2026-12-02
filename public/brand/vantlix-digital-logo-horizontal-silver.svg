@@ -1,28 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1461.3 150" width="1461.3" height="150" role="img" aria-label="Vantlix Digital">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1508.04 150" width="1508.04" height="150" role="img" aria-label="Vantlix Digital">
   <title>Vantlix Digital</title>
   <defs>
-    <linearGradient id="s-blade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.42" stop-color="#dcdee2"/>
-      <stop offset="1" stop-color="#9da0a7"/>
-    </linearGradient>
-    <linearGradient id="s-shade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9a9da4"/>
-      <stop offset="1" stop-color="#5d6067"/>
-    </linearGradient>
-    <linearGradient id="s-light" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6f7f8"/>
-      <stop offset="1" stop-color="#a8abb1"/>
-    </linearGradient>
-    <linearGradient id="s-word" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="125">
-      <stop offset="0" stop-color="#fcfcfd"/>
-      <stop offset="0.5" stop-color="#d3d5d9"/>
-      <stop offset="1" stop-color="#9b9ea5"/>
-    </linearGradient>
+    <linearGradient id="s-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#aeb1b8"/><stop offset="0.5" stop-color="#55575e"/><stop offset="0.56" stop-color="#dcdee2"/><stop offset="1" stop-color="#8f9299"/></linearGradient>
+    <linearGradient id="s-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7c9ce"/><stop offset="0.46" stop-color="#7c7e85"/><stop offset="0.5" stop-color="#2b2b30"/><stop offset="0.56" stop-color="#a4a7ad"/><stop offset="1" stop-color="#5d6067"/></linearGradient>
+    <linearGradient id="s-word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#b4b7bd"/><stop offset="0.5" stop-color="#5d6067"/><stop offset="0.56" stop-color="#e2e3e6"/><stop offset="1" stop-color="#9da0a7"/></linearGradient>
   </defs>
-  <path d="M0 0L32.61 0L83.8 113.77L67.5 150Z" fill="url(#s-blade)"/>
-  <path d="M39.95 0L54.62 0L87.47 73.01L87.47 105.62Z" fill="url(#s-shade)"/>
-  <path d="M87.47 73.01L120.33 0L135 0L87.47 105.62Z" fill="url(#s-light)"/>
-  <path fill-rule="evenodd" fill="url(#s-word)" d="M193 25L212.8 25L243 90.65L273.2 25L293 25L247 125L239 125ZM307.3 25L315.3 25L361.3 125L341.5 125L332.3 105L290.3 105L281.1 125L261.3 125ZM311.3 59.35L325.86 91L296.74 91ZM371.3 125L371.3 25L393.3 25L445.3 99.29L445.3 25L463.3 25L463.3 125L441.3 125L389.3 50.71L389.3 125ZM475.3 25L563.3 25L563.3 41L528.3 41L528.3 125L510.3 125L510.3 41L475.3 41ZM571.3 25L589.3 25L589.3 109L643.3 109L643.3 125L571.3 125ZM653.3 25L671.3 25L671.3 125L653.3 125ZM683.3 25L705.7 25L731.3 59.78L756.9 25L779.3 25L742.5 75L779.3 125L756.9 125L731.3 90.22L705.7 125L683.3 125L720.1 75Z"/>
-  <path fill-rule="evenodd" fill="#a9acb2" d="M841.3 25H881.3A50 50 0 0 1 881.3 125H841.3ZM851.3 35H881.3A40 40 0 0 1 881.3 115H851.3ZM961.3 25L971.3 25L971.3 125L961.3 125ZM1095.75 45.61A50 50 0 1 0 1105.05 70H1061.3V80H1094.99A40 40 0 1 1 1087.66 51.49ZM1135.3 25L1145.3 25L1145.3 125L1135.3 125ZM1179.3 25L1263.3 25L1263.3 35L1226.3 35L1226.3 125L1216.3 125L1216.3 35L1179.3 35ZM1326.3 25L1334.3 25L1375.3 125L1364.49 125L1352.19 95L1308.41 95L1296.11 125L1285.3 125ZM1330.3 41.61L1348.09 85L1312.51 85ZM1395.3 25L1405.3 25L1405.3 115L1461.3 115L1461.3 125L1395.3 125Z"/>
+  <path d="M0 12L71.51 12L94.5 66.75L94.5 138L50.84 34.05Z" fill="url(#s-light)"/>
+  <path d="M189 12L117.49 12L94.5 66.75L94.5 138L138.16 34.05Z" fill="url(#s-mid)"/>
+  <g transform="translate(264.26 25) skewX(-12)"><path fill-rule="evenodd" fill="url(#s-word)" d="M0 0L20.9 0L50 63.51L79.1 0L100 0L54.18 100L45.82 100ZM113 0L121.36 0L167.18 100L146.28 100L137.12 80L97.24 80L88.08 100L67.18 100ZM117.18 36.49L130.33 65.18L104.03 65.18ZM176.28 100L176.28 0L199.45 0L250.28 72.79L250.28 0L269.28 0L269.28 100L246.11 100L195.28 27.21L195.28 100ZM280.33 0L368.33 0L368.33 16.72L333.83 16.72L333.83 100L314.83 100L314.83 16.72L280.33 16.72ZM376.13 0L395.13 0L395.13 83.28L448.13 83.28L448.13 100L376.13 100ZM457.23 0L476.23 0L476.23 100L457.23 100ZM487.28 0L510.75 0L535.28 33.82L559.81 0L583.28 0L547.02 50L583.28 100L559.81 100L535.28 66.18L510.75 100L487.28 100L523.54 50Z"/><path fill-rule="evenodd" fill="#b4b7bd" d="M641.28 0H681.28A50 50 0 0 1 681.28 100H641.28ZM649.28 7.04H681.28A42 42.96 0 0 1 681.28 92.96H649.28ZM757.28 0L765.28 0L765.28 100L757.28 100ZM881.73 20.61A50 50 0 1 0 891.16 46.48H845.28V53.52H883.13A42 42 0 1 1 875.26 25.31ZM917.28 0L925.28 0L925.28 100L917.28 100ZM951.28 0L1039.28 0L1039.28 7.04L999.28 7.04L999.28 100L991.28 100L991.28 7.04L951.28 7.04ZM1104.42 0L1107.94 0L1156.18 100L1147.3 100L1137.65 80L1074.71 80L1065.06 100L1056.18 100ZM1106.18 14.76L1134.64 73.76L1077.72 73.76ZM1171.78 0L1179.78 0L1179.78 92.96L1243.78 92.96L1243.78 100L1171.78 100Z"/></g>
 </svg>

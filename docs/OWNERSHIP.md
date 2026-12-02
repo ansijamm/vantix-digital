@@ -60,7 +60,7 @@ No stock photos, purchased templates, icon packs or third-party illustrations ar
 
 Notes you should know:
 
-- **The logo is original.** There was no earlier official logo. The emblem and wordmark were designed for this project from the written direction (black, charcoal, metallic silver, geometric V). Review them at `/brand`; the full system is described in [BRAND.md](BRAND.md).
+- **The logo is original.** There was no earlier official logo. The emblem ("the Wing") and wordmark were designed for this project and chosen by the owner from three directions on 1 December 2026. Review them at `/brand`; the full system is described in [BRAND.md](BRAND.md).
 - **Trademark.** No trademark search or registration has been done for the name or the emblem. If the brand matters commercially, have a trademark professional check it in the countries where you trade.
 - **Sample names.** The portfolio concepts (Aurelle, Stratum, Solace, Kiln) and the businesses in the four theme examples (Maple Street Bakery, Northpeak, Maison Verre, The Winter Atelier) are invented. They were not checked against existing businesses. Each is labelled as a concept or as sample content on the site.
 - **Business facts on the site.** Only what the owners confirmed is published: the two names, Abdullah Adel's role as Website Creator responsible for design and development, Gioanni Stanly as business partner, and the contact details. Missing details are listed in `src/content/studio.ts` and shown only in development.

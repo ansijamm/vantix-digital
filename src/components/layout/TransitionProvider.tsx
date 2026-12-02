@@ -106,7 +106,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           src="/brand/vantlix-digital-logo-stacked-silver.svg"
           alt=""
           width={176}
-          height={130}
+          height={110}
           className="h-auto w-36 md:w-44"
         />
       </motion.div>

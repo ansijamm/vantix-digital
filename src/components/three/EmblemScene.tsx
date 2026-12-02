@@ -13,7 +13,7 @@ import { heroState } from "@/lib/scroll";
 const EMBLEM_URL = "/brand/vantlix-digital-emblem-white.svg";
 
 /** Size of the emblem in scene units (the camera sees about 4.6 units of height). */
-const EMBLEM_SIZE = 3.4;
+const EMBLEM_SIZE = 3.8;
 
 /* ---------- Fine dust drifting behind the emblem ---------- */
 

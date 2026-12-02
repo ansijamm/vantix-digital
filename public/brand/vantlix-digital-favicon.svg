@@ -1,22 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Vantlix Digital">
   <title>Vantlix Digital</title>
   <defs>
-    <linearGradient id="f-blade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.42" stop-color="#dcdee2"/>
-      <stop offset="1" stop-color="#9da0a7"/>
-    </linearGradient>
-    <linearGradient id="f-shade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9a9da4"/>
-      <stop offset="1" stop-color="#5d6067"/>
-    </linearGradient>
-    <linearGradient id="f-light" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6f7f8"/>
-      <stop offset="1" stop-color="#a8abb1"/>
-    </linearGradient>
+    <linearGradient id="f-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#aeb1b8"/><stop offset="0.5" stop-color="#55575e"/><stop offset="0.56" stop-color="#dcdee2"/><stop offset="1" stop-color="#8f9299"/></linearGradient>
+    <linearGradient id="f-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7c9ce"/><stop offset="0.46" stop-color="#7c7e85"/><stop offset="0.5" stop-color="#2b2b30"/><stop offset="0.56" stop-color="#a4a7ad"/><stop offset="1" stop-color="#5d6067"/></linearGradient>
+    <linearGradient id="f-word" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#ffffff"/><stop offset="0.46" stop-color="#b4b7bd"/><stop offset="0.5" stop-color="#5d6067"/><stop offset="0.56" stop-color="#e2e3e6"/><stop offset="1" stop-color="#9da0a7"/></linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0a0a0c"/>
-  <path d="M12.2 10L22.72 10L37.26 42.31L32 54Z" fill="url(#f-blade)"/>
-  <path d="M25.83 10L31.57 10L38.82 26.1L38.82 38.86Z" fill="url(#f-shade)"/>
-  <path d="M38.82 26.1L46.06 10L51.8 10L38.82 38.86Z" fill="url(#f-light)"/>
+  <path d="M7 15.33L27.58 15.33L32 25.85L32 48.67L21.15 22.83Z" fill="url(#f-light)"/>
+  <path d="M57 15.33L36.42 15.33L32 25.85L32 48.67L42.85 22.83Z" fill="url(#f-mid)"/>
 </svg>

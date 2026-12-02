@@ -114,7 +114,7 @@ Things to know when replacing them:
 
 ### Adjusting the current logo
 
-The current logo is drawn by `scripts/generate-brand.mjs`. The numbers near the top of the `emblem` function control its proportions (blade thickness, stroke thickness, width of the cut, angle), and the `FINISHES` block controls the four color finishes. After editing, run:
+The current logo is drawn by `scripts/generate-brand.mjs`. The numbers in the `wing` function control the emblem (arm thickness, slope, how thick the wings are). `SLANT` and the three `glyphs(...)` weights control the lettering, and the `FINISHES` block controls the four color finishes. After editing, run:
 
 ```powershell
 npm run brand
