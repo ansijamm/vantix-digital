@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "ecommerce websites",
     "business websites",
     "website optimization",
-    "Vantlix Digital",
+    "Vantix Digital",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   appleWebApp: { title: site.name },
   icons: {
     icon: [
-      { url: "/brand/vantlix-digital-favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/vantix-digital-favicon.svg", type: "image/svg+xml" },
       { url: "/brand/favicon-48.png", type: "image/png", sizes: "48x48" },
     ],
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
@@ -74,7 +74,7 @@ const structuredData = {
   url: site.url,
   email: site.email,
   description: site.description,
-  logo: `${site.url}/brand/vantlix-digital-avatar-1024.png`,
+  logo: `${site.url}/brand/vantix-digital-avatar-1024.png`,
   telephone: site.contact.phone.href.replace("tel:", ""),
   founder: founders.map((person) => ({ "@type": "Person", name: person.name, jobTitle: person.role })),
   sameAs: [site.contact.instagram.href, ...site.social.map((item) => item.href)],
@@ -96,7 +96,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
         {/* Opening curtain. Styled and animated in globals.css. */}
         <div className="intro-curtain" aria-hidden="true">
-          <img src="/brand/vantlix-digital-logo-stacked-silver.svg" alt="" width={240} height={150} />
+          <img src="/brand/vantix-digital-logo-stacked-silver.svg" alt="" width={240} height={150} />
           <span />
         </div>
 

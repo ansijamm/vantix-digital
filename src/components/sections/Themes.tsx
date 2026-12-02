@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { regularThemes, seasonalThemes } from "@/content/themes";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -41,7 +42,7 @@ export function Themes() {
         ))}
 
         <Reveal className="mt-12 flex flex-wrap items-center gap-4">
-          <ButtonLink href="/start">Build your website</ButtonLink>
+          <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
           <ButtonLink href="/themes" variant="ghost" arrow={false}>
             Compare the four themes
           </ButtonLink>

@@ -1,5 +1,5 @@
 /**
- * The studio: who is behind Vantlix Digital and how the two of them work.
+ * The studio: who is behind Vantix Digital and how the two of them work.
  *
  * ONLY FACTS CONFIRMED BY THE OWNERS GO IN THE PUBLIC FIELDS.
  * Everything below was confirmed by the owner on 1 December 2026.
@@ -33,7 +33,7 @@ export const founders: Founder[] = [
     name: "Abdullah Adel",
     role: "Co-Founder and Website Creator",
     initials: "AA",
-    bio: "Abdullah designs and builds every Vantlix Digital website, including this one. He takes a project from the first layout to the finished code, so the person who designs your site is the person who makes it work.",
+    bio: "Abdullah designs and builds every Vantix Digital website, including this one. He takes a project from the first layout to the finished code, so the person who designs your site is the person who makes it work.",
     onYourProject: [
       "Designs the look and layout of every page",
       "Builds the site by hand and tests it on phones, tablets and computers",
@@ -50,12 +50,12 @@ export const founders: Founder[] = [
     name: "Giovanni Stanley",
     role: "Co-Founder and Business Partner",
     initials: "GS",
-    bio: "Giovanni looks after the people side of Vantlix Digital. He is the one who answers when you first get in touch and who keeps you informed while your website is being built. He also runs our marketing and social media.",
+    bio: "Giovanni looks after the people side of Vantix Digital. He is the one who answers when you first get in touch and who keeps you informed while your website is being built. He also runs our marketing and social media.",
     onYourProject: [
       "Answers your first message and learns what you need",
       "Keeps you updated from the first conversation to launch day",
       "Makes sure your questions reach the right person quickly",
-      "Runs Vantlix Digital's marketing and social media",
+      "Runs Vantix Digital's marketing and social media",
     ],
     focus: ["Client communication", "Project updates", "Marketing", "Social media"],
     talkTo: "Talk to Giovanni about getting started, timing and how your project is going.",
@@ -65,11 +65,11 @@ export const founders: Founder[] = [
 
 export const studio = {
   story:
-    "Vantlix Digital is run by its two co-founders, Abdullah Adel and Giovanni Stanley. There are no account managers and no hand-offs to strangers: when you start a project, you deal with the two of us from the first message to launch day.",
+    "Vantix Digital is run by its two co-founders, Abdullah Adel and Giovanni Stanley. There are no account managers and no hand-offs to strangers: when you start a project, you deal with the two of us from the first message to launch day.",
   vision:
     "Our aim is to make a premium website reachable for businesses of every size, with a clear price before any work starts and nothing that locks you in afterwards.",
   /** Shown in development only. */
-  needsInput: ["How Vantlix Digital started, in 2 to 3 sentences (optional)", "Where you are based, if you want it shown"],
+  needsInput: ["How Vantix Digital started, in 2 to 3 sentences (optional)", "Where you are based, if you want it shown"],
   /** How the two work with clients. Each line was confirmed by the owner. */
   howWeWork: [
     {

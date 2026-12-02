@@ -17,14 +17,14 @@ import {
   type ProjectContact,
   type RequestErrors,
 } from "@/lib/project-request";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 
 /**
- * The project builder: six short steps and a live estimate.
+ * The order process: six short steps and a live estimate.
  * Every price comes from src/content/pricing.ts through src/lib/estimate.ts.
  */
 
-const STEPS = ["Project", "Theme", "Size and design", "Features", "Your vision", "Your details"];
+const STEPS = ["Website type", "Package and theme", "Size and design", "Options", "Description and references", "Your details"];
 
 type Picture = { id: string; name: string; blob: Blob; url: string };
 type Status = "idle" | "submitting" | "success" | "error";
@@ -314,7 +314,6 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState("");
   const [reference, setReference] = useState("");
-  const [savedLocally, setSavedLocally] = useState(false);
   const [trap, setTrap] = useState("");
 
   const top = useRef<HTMLDivElement>(null);
@@ -439,13 +438,12 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
         ok?: boolean;
         error?: string;
         reference?: string;
-        delivery?: string;
         fieldErrors?: RequestErrors;
       } | null;
 
+      // The server answers "ok" only after the order has really been saved or emailed.
       if (response.ok && body?.ok) {
         setReference(body.reference ?? "");
-        setSavedLocally(body.delivery === "logged");
         setStatus("success");
         window.requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "auto", block: "start" }));
         return;
@@ -456,15 +454,16 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
         validation: "Please check the highlighted fields.",
         invalid_upload: "One of the pictures could not be accepted. Please remove it and try again.",
         rate_limited: "Too many attempts in a short time. Please wait a few minutes and try again.",
-        too_fast: "Please take a moment to review your request, then send it again.",
+        too_fast: "Please take a moment to review your order, then send it again.",
         payload_too_large: "The pictures are too large together. Please remove one and try again.",
-        not_configured: `Our form cannot send requests at the moment. Please email us at ${site.email}.`,
-        delivery_failed: `Your request could not be delivered. Please try again, or email us at ${site.email}.`,
+        forbidden: `Your order was not received. Please reload this page and try again, or email us at ${site.email}.`,
+        not_configured: `Your order was not received: our form cannot take orders at the moment. Please email us at ${site.email}.`,
+        delivery_failed: `Your order was not received. Please try again, or email us at ${site.email}.`,
       };
-      setProblem(messages[body?.error ?? ""] ?? `Something went wrong. Please try again, or email us at ${site.email}.`);
+      setProblem(messages[body?.error ?? ""] ?? `Your order was not received: something went wrong. Please try again, or email us at ${site.email}.`);
       setStatus("error");
     } catch {
-      setProblem(`We could not reach the server. Please check your connection, or email us at ${site.email}.`);
+      setProblem(`Your order was not sent: we could not reach the server. Please check your connection, or email us at ${site.email}.`);
       setStatus("error");
     }
   }
@@ -483,26 +482,42 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
             <circle cx="22" cy="22" r="21" stroke="#c7c9ce" strokeOpacity="0.5" />
             <path d="m14 22.5 5.5 5.5L30.5 17" stroke="#f5f5f6" strokeWidth="1.6" />
           </svg>
-          <h2 className="mt-7 text-3xl font-light tracking-[-0.02em] text-snow md:text-4xl">Your request is with us.</h2>
+          <h2 className="mt-7 text-3xl font-light tracking-[-0.02em] text-snow md:text-4xl">We have your order.</h2>
           <p className="mt-4 max-w-lg leading-relaxed text-ash">
             Thank you, {contact.name.split(" ")[0]}. We will read it carefully and reply to{" "}
-            <span className="break-all text-platinum">{contact.email}</span> with questions or a confirmed quote.
+            <span className="break-all text-platinum">{contact.email}</span> within one business day, with questions or a
+            confirmed quote.
           </p>
           {reference && (
             <p className="mt-5 text-sm text-ash">
-              Reference: <span className="font-mono text-platinum">{reference}</span>
+              Your order reference: <span className="font-mono text-platinum">{reference}</span>. Keep it, and quote it if you
+              contact us.
             </p>
           )}
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-ash">
+          <ol className="mt-7 max-w-lg space-y-3 border-t border-white/10 pt-6 text-sm leading-relaxed text-ash">
+            {[
+              "We review your choices, description and references.",
+              "We reply with any questions and a written quote.",
+              "Work starts only after you accept the quote and pay the deposit.",
+            ].map((item, index) => (
+              <li key={item} className="flex gap-4">
+                <span className="font-mono text-xs leading-6 text-smoke">{String(index + 1).padStart(2, "0")}</span>
+                {item}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 max-w-lg text-sm leading-relaxed text-ash">
             Nothing has been charged. The figure shown is a preliminary estimate; the price is only final once we send you a
             written quote and you accept it.
           </p>
-          {savedLocally && (
-            <p className="mt-5 max-w-lg rounded-lg border border-white/10 px-4 py-3 text-sm leading-relaxed text-ash">
-              Development mode: email is not configured, so this request was saved to{" "}
-              <code className="font-mono text-platinum">.data/project-requests.jsonl</code> and no email was sent.
-            </p>
-          )}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/" variant="ghost" arrow={false}>
+              Back to the home page
+            </ButtonLink>
+            <ButtonLink href={site.ask.href} variant="ghost" arrow={false}>
+              {site.ask.label}
+            </ButtonLink>
+          </div>
         </div>
         <div className="lg:col-span-5">
           <EstimatePanel result={result} />
@@ -565,16 +580,16 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
         ))}
       </ol>
 
-      <form noValidate onSubmit={submit} aria-label="Project builder" className="mt-10 grid gap-10 lg:grid-cols-12">
+      <form noValidate onSubmit={submit} aria-label="Place an order" aria-busy={status === "submitting"} className="mt-10 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h2 ref={heading} tabIndex={-1} className="text-3xl font-light tracking-[-0.02em] text-snow md:text-4xl">
             {
               [
                 "What are we building?",
-                "Choose a theme",
+                "Choose your package and theme",
                 "How big, and how custom?",
-                "Which features do you need?",
-                "Tell us what you have in mind",
+                "Which options do you need?",
+                "Describe what you have in mind",
                 "Where should we send your quote?",
               ][step]
             }
@@ -606,7 +621,7 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
             )}
 
             {step === 1 && (
-              <Group legend="Theme" hint="Each one is a starting point that we shape around your brand.">
+              <Group legend="Package and theme" hint="Each theme is a package with its own starting price. We shape it around your brand.">
                 {themes.map((item) => (
                   <div key={item.id}>
                     <Option
@@ -925,8 +940,8 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
                   />
                 </TextField>
                 <p className="text-sm leading-relaxed text-ash sm:col-span-2">
-                  Sending this request does not commit you to anything and nothing is charged. Your details are used only to reply
-                  to this request.
+                  Placing this order does not charge you anything. It becomes binding only when you accept our written quote. Your
+                  details are used only to reply to this order.
                 </p>
               </div>
             )}
@@ -959,8 +974,15 @@ export function ProjectBuilder({ initialTheme }: { initialTheme?: ThemeId }) {
                 Continue
               </Button>
             ) : (
-              <Button type="submit" disabled={status === "submitting"}>
-                {status === "submitting" ? "Sending…" : "Send request"}
+              <Button type="submit" disabled={status === "submitting"} arrow={status !== "submitting"}>
+                {status === "submitting" ? (
+                  <>
+                    <span className="spinner" aria-hidden="true" />
+                    Sending your order…
+                  </>
+                ) : (
+                  "Place order"
+                )}
               </Button>
             )}
           </div>

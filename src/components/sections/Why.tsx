@@ -46,7 +46,7 @@ export function Why() {
       <div className="shell">
         <SectionHeader
           index="07"
-          label="Why Vantlix Digital"
+          label="Why Vantix Digital"
           id="why-title"
           title={
             <>

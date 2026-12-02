@@ -45,7 +45,7 @@ export function About() {
 
           <div className="md:col-span-9">
             <h2 id="about-title" className="sr-only">
-              About Vantlix Digital
+              About Vantix Digital
             </h2>
             <p
               data-statement

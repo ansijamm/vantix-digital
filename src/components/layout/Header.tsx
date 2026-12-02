@@ -141,10 +141,10 @@ export function Header() {
           }`}
         />
         <div className="shell flex h-(--header-h) items-center justify-between gap-6">
-          <TransitionLink href="/" aria-label="Vantlix Digital, home" className="flex shrink-0 items-center">
+          <TransitionLink href="/" aria-label="Vantix Digital, home" className="flex shrink-0 items-center">
             {/* The full name at every screen size. It is scaled down on phones, never shortened. */}
             <img
-              src="/brand/vantlix-digital-logo-horizontal-silver.svg"
+              src="/brand/vantix-digital-logo-horizontal-silver.svg"
               alt=""
               width={261}
               height={26}
@@ -153,7 +153,7 @@ export function Header() {
           </TransitionLink>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-9">
+            <ul className="flex items-center gap-6 xl:gap-9">
               {site.nav.map((item) => {
                 // A link is "current" while its section is on screen, or while one of its pages is open.
                 const current = item.href.startsWith("/#") ? pathname === "/" && item.href === `/#${section}` : pathname.startsWith(item.href);
@@ -175,6 +175,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <ButtonLink href={site.ask.href} size="sm" variant="ghost" arrow={false} className="hidden lg:inline-flex">
+              {site.ask.label}
+            </ButtonLink>
             <ButtonLink href={site.cta.href} size="sm" className="hidden lg:inline-flex">
               {site.cta.label}
             </ButtonLink>
@@ -221,7 +224,7 @@ export function Header() {
             <div className="hero-light" aria-hidden="true" />
             <nav aria-label="Mobile" className="shell flex flex-1 flex-col justify-center pb-8 pt-28">
               <ul className="space-y-1">
-                {[...site.nav, site.cta].map((item, index) => (
+                {site.nav.map((item, index) => (
                   <li key={item.href} className="overflow-hidden">
                     <motion.div
                       initial={{ y: "105%" }}
@@ -232,7 +235,7 @@ export function Header() {
                       <a
                         href={item.href}
                         onClick={(event) => onMenuLink(event, item.href)}
-                        className="flex items-baseline gap-4 py-2.5 text-[2.5rem] font-light leading-tight tracking-[-0.03em] text-snow"
+                        className="flex items-baseline gap-4 py-2 text-[2.25rem] font-light leading-tight tracking-[-0.03em] text-snow"
                       >
                         <span className="eyebrow w-6 text-smoke">{String(index + 1).padStart(2, "0")}</span>
                         {item.label}
@@ -241,6 +244,20 @@ export function Header() {
                   </li>
                 ))}
               </ul>
+              <motion.div
+                className="mt-9 flex flex-col gap-3 min-[420px]:flex-row"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+              >
+                <a href={site.cta.href} onClick={(event) => onMenuLink(event, site.cta.href)} className="btn btn--primary px-7 py-3.5 text-[0.9375rem]">
+                  {site.cta.label}
+                </a>
+                <a href={site.ask.href} onClick={(event) => onMenuLink(event, site.ask.href)} className="btn btn--ghost px-7 py-3.5 text-[0.9375rem]">
+                  {site.ask.label}
+                </a>
+              </motion.div>
             </nav>
             <motion.div
               className="shell border-t border-white/[0.08] py-7"

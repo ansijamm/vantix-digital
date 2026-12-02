@@ -1,6 +1,6 @@
 # Security report
 
-An honest account of how the Vantlix Digital website is protected, what was tested, what is not covered and what to keep doing.
+An honest account of how the Vantix Digital website is protected, what was tested, what is not covered and what to keep doing.
 
 Date of this report: 1 December 2026. Tests were run on this computer against the production build (`npm run build`, `npm run start`).
 

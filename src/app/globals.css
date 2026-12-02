@@ -30,8 +30,8 @@
   --header-h: 4.5rem;
 
   /* Width / height of the two wordmark files in public/brand/. Update if those files change shape. */
-  --wordmark-ratio: 1265.04 / 100; /* vantlix-digital-wordmark-white.svg (one line) */
-  --wordmark-stacked-ratio: 621.54 / 180; /* vantlix-digital-wordmark-stacked-white.svg */
+  --wordmark-ratio: 1185.24 / 100; /* vantix-digital-wordmark-white.svg (one line) */
+  --wordmark-stacked-ratio: 541.74 / 180; /* vantix-digital-wordmark-stacked-white.svg */
 
   /* Brushed-silver gradient used for accent type and primary buttons. */
   --metal: linear-gradient(180deg, #ffffff 0%, #eceef0 22%, #b9bcc2 52%, #8f9299 64%, #d5d7db 84%, #a4a7ad 100%);
@@ -274,7 +274,7 @@
   }
 
   /*
-   * Oversized VANTLIX DIGITAL type. The shape comes from the SVG file, the silver from CSS.
+   * Oversized VANTIX DIGITAL type. The shape comes from the SVG file, the silver from CSS.
    * Phones use the stacked wordmark so the letters stay large; wider screens use one line.
    */
   .wordmark {
@@ -282,17 +282,17 @@
     width: 100%;
     overflow: hidden;
     aspect-ratio: var(--wordmark-stacked-ratio);
-    -webkit-mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
-    mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
-    /* Chrome: the dark horizon line crosses the middle of the VANTLIX row. */
+    -webkit-mask: url("/brand/vantix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
+    mask: url("/brand/vantix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
+    /* Chrome: the dark horizon line crosses the middle of the VANTIX row. */
     background: linear-gradient(180deg, #ffffff 0%, #b4b7bd 25%, #5d6067 28%, #e2e3e6 32%, #9da0a7 56%, #c7c9ce 100%);
   }
 
   @media (min-width: 768px) {
     .wordmark {
       aspect-ratio: var(--wordmark-ratio);
-      -webkit-mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
-      mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
+      -webkit-mask-image: url("/brand/vantix-digital-wordmark-white.svg");
+      mask-image: url("/brand/vantix-digital-wordmark-white.svg");
       background: linear-gradient(180deg, #ffffff 0%, #b4b7bd 46%, #5d6067 50%, #e2e3e6 56%, #9da0a7 100%);
     }
   }
@@ -471,6 +471,16 @@
   .btn:hover .btn__arrow,
   .btn:focus-visible .btn__arrow {
     transform: translateX(4px);
+  }
+
+  /* Shown inside a button while a form is being sent. */
+  .spinner {
+    width: 0.95em;
+    height: 0.95em;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    border-right-color: transparent;
+    animation: spin 0.7s linear infinite;
   }
 
   /* ---------------- Form ---------------- */
@@ -701,6 +711,12 @@
   }
   50% {
     rotate: 4deg;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
   }
 }
 

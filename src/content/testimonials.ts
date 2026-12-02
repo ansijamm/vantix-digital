@@ -1,7 +1,7 @@
 /**
  * Client testimonials.
  *
- * THE LIST IS EMPTY ON PURPOSE. Vantlix Digital has no client testimonials yet,
+ * THE LIST IS EMPTY ON PURPOSE. Vantix Digital has no client testimonials yet,
  * and invented ones are never used. While the list is empty the testimonial
  * section does not appear on the website at all.
  *

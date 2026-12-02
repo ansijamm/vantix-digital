@@ -2,7 +2,7 @@
  * Portfolio entries shown in the Work section and on /work/[slug].
  *
  * IMPORTANT: the four entries below are DEMONSTRATION CONCEPTS. The brands are
- * fictional and were invented by Vantlix Digital to show its approach. Replace
+ * fictional and were invented by Vantix Digital to show its approach. Replace
  * them with real projects as they are completed (see docs/MAINTENANCE.md) and
  * set `concept: false` for real client work.
  */

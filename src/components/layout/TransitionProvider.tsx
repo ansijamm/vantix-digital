@@ -103,7 +103,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         onAnimationComplete={onAnimationComplete}
       >
         <img
-          src="/brand/vantlix-digital-logo-stacked-silver.svg"
+          src="/brand/vantix-digital-logo-stacked-silver.svg"
           alt=""
           width={176}
           height={110}

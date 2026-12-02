@@ -1,10 +1,10 @@
 # Pricing
 
-How the Vantlix Digital prices were set, what the market charges, and where to change a price.
+How the Vantix Digital prices were set, what the market charges, and where to change a price.
 
 **Status (1 December 2026): the four theme starting prices were chosen by the owner.** They are lower than first recommended (previously $1,200, $2,900, $6,500 and $950). Add-on prices and payment terms were kept as recommended. Nothing has been published.
 
-Internal cost and margin working is deliberately **not** in this file. It is kept in the private vault note "Vantlix Digital - Pricing (internal)".
+Internal cost and margin working is deliberately **not** in this file. It is kept in the private vault note "Vantix Digital - Pricing (internal)".
 
 ---
 
@@ -50,7 +50,7 @@ Payment terms seen in the market: deposits of 25% to 50%, with 50% common under 
 
 ---
 
-## 3. Vantlix Digital prices
+## 3. Vantix Digital prices
 
 These are **our own prices**, not market data. Each sits inside the market range for comparable work.
 
@@ -86,7 +86,7 @@ Payment structure used in the estimate (also awaiting approval): 50% deposit and
 
 **Why not cheaper.** Entry offers of $399 to $900 exist, but most are template installs with almost no tailoring. Essential Studio now sits at the top of that band and includes tailoring to the brand, two rounds of changes and a launch. Going lower would leave little paid time per project.
 
-**Why not higher.** Vantlix Digital is new and its portfolio is demonstration work. Until there are real client projects and testimonials, prices near the bottom of each comparable range are easier to win. The owner chose the lower set for that reason. Review them after the first few projects: these prices leave less per hour than the first recommendation, so they are a launch position, not a permanent one.
+**Why not higher.** Vantix Digital is new and its portfolio is demonstration work. Until there are real client projects and testimonials, prices near the bottom of each comparable range are easier to win. The owner chose the lower set for that reason. Review them after the first few projects: these prices leave less per hour than the first recommendation, so they are a launch position, not a permanent one.
 
 ---
 

@@ -135,8 +135,11 @@ export default async function ProjectPage({ params }: Props) {
             </TransitionLink>
             <p className="mt-3 text-ash">{next.category}</p>
           </div>
-          <div className="md:justify-self-end">
-            <ButtonLink href="/#contact">Start a project</ButtonLink>
+          <div className="flex flex-wrap gap-3 md:justify-self-end">
+            <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
+            <ButtonLink href={site.ask.href} variant="ghost" arrow={false}>
+              {site.ask.label}
+            </ButtonLink>
           </div>
         </div>
       </div>

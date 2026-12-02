@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToTarget } from "@/lib/scroll";
 
-/** The oversized VANTLIX type at the bottom of the page. It rises as the footer scrolls in. */
+/** The oversized VANTIX type at the bottom of the page. It rises as the footer scrolls in. */
 export function FooterWordmark() {
   const ref = useRef<HTMLDivElement>(null);
 

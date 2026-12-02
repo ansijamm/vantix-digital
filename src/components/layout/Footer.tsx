@@ -11,8 +11,8 @@ export function Footer() {
         <div className="grid gap-14 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-5">
             <img
-              src="/brand/vantlix-digital-logo-horizontal-silver.svg"
-              alt="Vantlix Digital"
+              src="/brand/vantix-digital-logo-horizontal-silver.svg"
+              alt="Vantix Digital"
               width={322}
               height={32}
               className="h-8 w-auto max-w-full"
@@ -20,15 +20,18 @@ export function Footer() {
             <p className="mt-7 max-w-sm leading-relaxed text-ash">
               Premium website design and development for businesses that want to be remembered.
             </p>
-            <ButtonLink href={site.cta.href} className="mt-9">
-              {site.cta.label}
-            </ButtonLink>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
+              <ButtonLink href={site.ask.href} variant="ghost" arrow={false}>
+                {site.ask.label}
+              </ButtonLink>
+            </div>
           </div>
 
           <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
             <h2 className="eyebrow">Navigate</h2>
             <ul className="mt-6 space-y-3.5">
-              {[...site.nav, { label: "Contact", href: "/#contact" }].map((item) => (
+              {[...site.nav, site.cta, site.ask].map((item) => (
                 <li key={item.href}>
                   <TransitionLink href={item.href} className="link-line text-platinum hover:text-snow">
                     {item.label}

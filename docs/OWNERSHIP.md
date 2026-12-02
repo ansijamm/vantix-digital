@@ -1,6 +1,6 @@
 # Ownership
 
-**Everything in this project belongs to Vantlix Digital.** This document records what exists, who controls it and what is still to be set up.
+**Everything in this project belongs to Vantix Digital.** This document records what exists, who controls it and what is still to be set up.
 
 Last updated: 1 December 2026.
 
@@ -8,9 +8,9 @@ Last updated: 1 December 2026.
 
 | Item | Location | Owner | Status |
 | --- | --- | --- | --- |
-| Complete website source code | This folder: `C:\Users\spect\Projects\vantlix-digital` | Vantlix Digital | On your computer |
-| Version history | The `.git` folder inside this project | Vantlix Digital | Local Git repository, first commit made |
-| Online copy of the code | GitHub repository in **your** account | Vantlix Digital | **Not created yet** (see [DEPLOYMENT.md](DEPLOYMENT.md), step 2) |
+| Complete website source code | This folder: `C:\Users\spect\Projects\vantlix-digital` | Vantix Digital | On your computer |
+| Version history | The `.git` folder inside this project | Vantix Digital | Local Git repository, first commit made |
+| Online copy of the code | GitHub repository in **your** account | Vantix Digital | **Not created yet** (see [DEPLOYMENT.md](DEPLOYMENT.md), step 2) |
 
 There is no other copy of this website anywhere. Nothing is stored in an account controlled by Claude, Anthropic or any third party.
 
@@ -50,11 +50,11 @@ Prices and plan limits change. Confirm them on each provider's website before yo
 
 | Asset | Location | Origin | Owner |
 | --- | --- | --- | --- |
-| V emblem, VANTLIX DIGITAL wordmark, logo lockups, favicon, avatar | `public/brand/` | Original work, drawn for this project from geometry in `scripts/generate-brand.mjs` | Vantlix Digital |
-| Portfolio illustrations | Drawn in code: `src/components/work/ConceptArt.tsx` | Original work | Vantlix Digital |
-| Icons in "Why Vantlix" | Drawn in code: `src/components/sections/Why.tsx` | Original work | Vantlix Digital |
-| Social sharing image | Generated at build time: `src/app/opengraph-image.tsx` | Original work | Vantlix Digital |
-| All website text | `src/content/` | Written for this project | Vantlix Digital |
+| V emblem, VANTIX DIGITAL wordmark, logo lockups, favicon, avatar | `public/brand/` | Original work, drawn for this project from geometry in `scripts/generate-brand.mjs` | Vantix Digital |
+| Portfolio illustrations | Drawn in code: `src/components/work/ConceptArt.tsx` | Original work | Vantix Digital |
+| Icons in "Why Vantix" | Drawn in code: `src/components/sections/Why.tsx` | Original work | Vantix Digital |
+| Social sharing image | Generated at build time: `src/app/opengraph-image.tsx` | Original work | Vantix Digital |
+| All website text | `src/content/` | Written for this project | Vantix Digital |
 
 No stock photos, purchased templates, icon packs or third-party illustrations are used.
 
@@ -99,8 +99,8 @@ You can do all of the following without Claude Code or any particular developer:
 
 | Question | Answer |
 | --- | --- |
-| Who owns the code? | Vantlix Digital |
-| Who owns the design and logo? | Vantlix Digital |
+| Who owns the code? | Vantix Digital |
+| Who owns the design and logo? | Vantix Digital |
 | Does anyone else hold a copy? | No |
 | Does anything stop working if Claude Code is never used again? | No |
 | Are there recurring costs today? | None yet. Hosting, domain and email delivery start when you create those accounts |

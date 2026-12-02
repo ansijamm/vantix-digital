@@ -11,7 +11,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What information the Vantlix Digital website collects, why, and how to ask for it to be removed.",
+  description: "What information the Vantix Digital website collects, why, and how to ask for it to be removed.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -20,8 +20,8 @@ const sections: { title: string; paragraphs: string[]; items?: string[] }[] = [
     title: "What we collect",
     paragraphs: ["We only collect what you choose to send us through the forms on this website."],
     items: [
-      "Contact form: your name, email address, and your message. Company, the service you need and your timeline are optional.",
-      "Project builder: your name and email address, the options you chose, your description of the project, and anything optional you add: business name, phone number, links to websites you like and reference pictures.",
+      "Ask a question: your name, email address, and your message. Company, the service you need and your timeline are optional.",
+      "Place an order: your name and email address, the options you chose, your description of the project, and anything optional you add: business name, phone number, links to websites you like and reference pictures.",
     ],
   },
   {
@@ -33,7 +33,7 @@ const sections: { title: string; paragraphs: string[]; items?: string[] }[] = [
   {
     title: "Where it goes",
     paragraphs: [
-      "When you send a form, its contents are emailed to us through an email delivery service and arrive in our inbox. The website itself does not keep a copy. Reference pictures travel as attachments to that email and are never published.",
+      "When you send a form, its contents are saved in a private folder on the server that runs this website, so that no order or question is lost, and are emailed to us through an email delivery service. That folder is not part of the public website and cannot be opened by visitors. Reference pictures are kept with your order and attached to that email. They are never published.",
       "The company that hosts this website processes technical information needed to deliver pages, such as your network address, as any web host does.",
     ],
   },

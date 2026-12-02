@@ -33,7 +33,7 @@ Worked example, a $1,500 card deposit: Stripe $43.80, Square $49.80, PayPal Chec
 
 - Lowest card fee of the four, and bank payments capped at $5, which matters on larger balances.
 - Cards, Apple Pay and Google Pay on one checkout page without extra work.
-- Card details are typed on stripe.com. The website never sees, handles or stores them, which keeps Vantlix Digital out of the heaviest card-security obligations.
+- Card details are typed on stripe.com. The website never sees, handles or stores them, which keeps Vantix Digital out of the heaviest card-security obligations.
 - Works with the test mode this project needs.
 
 PayPal is worth adding later only if customers ask for it. It costs more per payment and, for US accounts, cannot be offered through Stripe.

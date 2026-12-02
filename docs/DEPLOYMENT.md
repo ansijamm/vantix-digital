@@ -31,13 +31,13 @@ The project already contains a local Git repository with the first commit.
 
 1. Create your account at https://github.com (free). Turn on two-factor authentication.
 2. Click **New repository**.
-   - Name: `vantlix-digital`
+   - Name: `vantix-digital`
    - Visibility: **Private** (recommended: the code is your business asset)
    - Do **not** add a README, .gitignore or license. The project already has them.
 3. GitHub shows a page with commands. In a terminal in the project folder, run the two it lists under "push an existing repository". They look like this, with your username:
 
 ```powershell
-git remote add origin https://github.com/YOUR-USERNAME/vantlix-digital.git
+git remote add origin https://github.com/YOUR-USERNAME/vantix-digital.git
 ```
 
 ```powershell
@@ -53,10 +53,10 @@ From now on, `git push` uploads every new commit.
 
 1. Go to https://vercel.com and choose **Continue with GitHub**, so the Vercel account is tied to your GitHub account.
 2. Read the plan terms. Vercel's free plan is meant for personal, non-commercial projects, so a business website may need the paid plan. Choose yourself.
-3. **Add New → Project**, then **Import** the `vantlix-digital` repository. If it is not listed, click **Adjust GitHub App Permissions** and give Vercel access to that one repository.
+3. **Add New → Project**, then **Import** the `vantix-digital` repository. If it is not listed, click **Adjust GitHub App Permissions** and give Vercel access to that one repository.
 4. Vercel detects Next.js. Leave the build settings as they are.
 5. Open **Environment Variables** and add the values described in Step 4.
-6. Click **Deploy**. After about a minute you get an address like `vantlix-digital.vercel.app`.
+6. Click **Deploy**. After about a minute you get an address like `vantix-digital.vercel.app`.
 
 ## Step 4 — Environment variables
 
@@ -99,7 +99,7 @@ Go through this list on the real address:
 - [ ] Open each of the four theme examples and switch between desktop and phone
 - [ ] Reply to that email. The reply is addressed to the person who filled in the form
 - [ ] `https://yourdomain.com/sitemap.xml` and `/robots.txt` show your real domain, not `localhost`
-- [ ] Share the address in a messaging app. The preview shows the Vantlix Digital image
+- [ ] Share the address in a messaging app. The preview shows the Vantix Digital image
 - [ ] The browser shows the padlock (HTTPS)
 - [ ] Optional: run a speed test at https://pagespeed.web.dev
 

@@ -1,5 +1,5 @@
 /**
- * Vantlix Digital — self-check for the payment security code.
+ * Vantix Digital — self-check for the payment security code.
  *
  *   npm run test:payments
  *

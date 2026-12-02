@@ -3,9 +3,10 @@ import { validateInquiry } from "@/lib/inquiry";
 import { deliverInquiry } from "@/lib/mailer";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp, isSameOrigin, logSecurityEvent } from "@/lib/request-guard";
+import { newReference } from "@/lib/store";
 
 /**
- * POST /api/contact — receives the inquiry form.
+ * POST /api/contact — receives the "Ask a question" form.
  *
  * Protection, in order:
  *   1. JSON only, small bodies only.
@@ -13,6 +14,8 @@ import { clientIp, isSameOrigin, logSecurityEvent } from "@/lib/request-guard";
  *   3. Rate limit per visitor address.
  *   4. Honeypot field and minimum fill time (stops simple bots).
  *   5. Full server-side validation (never trusts the browser).
+ *
+ * The inquiry is then saved on the server and emailed (see lib/mailer.ts).
  */
 
 export const runtime = "nodejs";
@@ -63,17 +66,17 @@ export async function POST(request: Request) {
   const result = validateInquiry(input);
   if (!result.ok) return reply({ ok: false, error: "validation", fieldErrors: result.errors }, 422);
 
-  const delivery = await deliverInquiry(result.data, {
+  const reference = newReference();
+  const delivery = await deliverInquiry(reference, result.data, {
     receivedAt: new Date().toISOString(),
     ip,
     userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300),
   });
 
+  // "ok" is sent only when the inquiry was really saved, really emailed, or both.
   switch (delivery.status) {
-    case "sent":
-      return reply({ ok: true, delivery: "sent" });
-    case "logged":
-      return reply({ ok: true, delivery: "logged" });
+    case "received":
+      return reply({ ok: true, reference });
     case "not_configured":
       return reply({ ok: false, error: "not_configured" }, 503);
     default:

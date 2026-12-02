@@ -1,5 +1,5 @@
 /**
- * The four standards shown in the "Why Vantlix Digital" section.
+ * The four standards shown in the "Why Vantix Digital" section.
  * `icon` must be one of: "quality" | "performance" | "communication" | "detail".
  */
 

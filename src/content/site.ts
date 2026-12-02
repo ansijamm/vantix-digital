@@ -14,7 +14,7 @@ type ContactConfig = {
 };
 
 type SiteConfig = {
-  /** The official name. Always written in full: "Vantlix Digital". */
+  /** The official name. Always written in full: "Vantix Digital". */
   name: string;
   title: string;
   description: string;
@@ -23,15 +23,16 @@ type SiteConfig = {
   contact: ContactConfig;
   nav: NavItem[];
   cta: NavItem;
+  ask: NavItem;
   social: SocialLink[];
 };
 
 export const site: SiteConfig = {
-  name: "Vantlix Digital",
-  title: "Vantlix Digital — Premium Website Design & Development",
+  name: "Vantix Digital",
+  title: "Vantix Digital — Premium Website Design & Development",
   // Shown in search results and link previews. Keep it under about 160 characters.
   description:
-    "Vantlix Digital designs and builds premium websites for businesses that want to look established, load fast and turn visitors into inquiries.",
+    "Vantix Digital designs and builds premium websites for businesses that want to look established, load fast and turn visitors into inquiries.",
 
   // Set NEXT_PUBLIC_SITE_URL in your environment once the domain is live.
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
@@ -56,7 +57,10 @@ export const site: SiteConfig = {
     { label: "Process", href: "/#process" },
   ],
 
-  cta: { label: "Start a project", href: "/start" },
+  // The two main actions, used by the header, footer and every page that offers them.
+  // "Place an order" opens the step-by-step order process; "Ask a question" opens the inquiry form.
+  cta: { label: "Place an order", href: "/start" },
+  ask: { label: "Ask a question", href: "/contact" },
 
   // Add your real profiles here, for example:
   //   { label: "Instagram", href: "https://www.instagram.com/your-handle" },

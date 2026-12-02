@@ -96,6 +96,14 @@ export function Hero() {
               {hero.secondaryCta.label}
             </ButtonLink>
           </div>
+          <p className="intro-fade mt-6 text-sm" style={order(6)}>
+            <TransitionLink href={hero.tertiaryCta.href} className="link-line inline-flex items-center gap-2 text-ash hover:text-snow">
+              {hero.tertiaryCta.label}
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                <path d="M0 5h12M8.5 1.25 12.25 5 8.5 8.75" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </TransitionLink>
+          </p>
         </div>
 
         <TransitionLink

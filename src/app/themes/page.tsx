@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { formatPrice, paymentTerms, themePricing } from "@/content/pricing";
+import { site } from "@/content/site";
 import { availableThemes, regularThemes, seasonalThemes } from "@/content/themes";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,7 +9,7 @@ import { ThemeCard } from "@/components/themes/ThemeCard";
 export const metadata: Metadata = {
   title: "Website themes and prices",
   description:
-    "Four website themes from Vantlix Digital: Essential Studio, Modern Professional, Luxury Signature and the Christmas Limited Edition. Try each one and see starting prices.",
+    "Four website themes from Vantix Digital: Essential Studio, Modern Professional, Luxury Signature and the Christmas Limited Edition. Try each one and see starting prices.",
   alternates: { canonical: "/themes" },
 };
 
@@ -115,9 +116,9 @@ export default function ThemesPage() {
         </section>
 
         <div className="mt-16 flex flex-wrap items-center gap-4">
-          <ButtonLink href="/start">Build your website</ButtonLink>
-          <ButtonLink href="/#contact" variant="ghost" arrow={false}>
-            Ask a question first
+          <ButtonLink href={site.cta.href}>{site.cta.label}</ButtonLink>
+          <ButtonLink href={site.ask.href} variant="ghost" arrow={false}>
+            {site.ask.label}
           </ButtonLink>
         </div>
       </div>

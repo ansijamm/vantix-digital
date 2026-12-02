@@ -72,7 +72,7 @@ export function HeroEmblem() {
         }`}
       >
         <img
-          src="/brand/vantlix-digital-emblem-silver.svg"
+          src="/brand/vantix-digital-emblem-silver.svg"
           alt=""
           width={480}
           height={480}

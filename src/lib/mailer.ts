@@ -1,29 +1,30 @@
-import { appendFile, mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { formatPrice } from "@/content/pricing";
 import { site } from "@/content/site";
 import { getTheme } from "@/content/themes";
 import type { Estimate, ProjectConfig } from "./estimate";
 import type { Inquiry } from "./inquiry";
 import type { ProjectBrief, ProjectContact } from "./project-request";
+import { saveSubmission, type SubmissionKind } from "./store";
 
 /**
- * Delivers validated form submissions. Server-side only.
+ * Receives validated inquiries and orders. Server-side only.
  *
- * - With RESEND_API_KEY and CONTACT_TO_EMAIL set, submissions are emailed
- *   through the Resend HTTP API. No SDK is used, so there is nothing to
- *   uninstall if you move to another email provider: replace `sendEmail`.
- * - Without them, in local development only, submissions are written to the
- *   .data/ folder so the forms can be tested without an email account.
- * - Without them in production, nothing is pretended: the caller is told the
- *   form is not configured and the visitor is shown your email address.
+ * Every submission goes down two independent paths:
+ *   1. It is SAVED on the server (see store.ts).
+ *   2. It is EMAILED to you through Resend, when RESEND_API_KEY and
+ *      CONTACT_TO_EMAIL are set.
  *
- * Nothing a visitor sends is stored by the website in production. Uploaded
- * pictures travel as email attachments and are never written to a public
- * folder, so they can never be opened or run from the website.
+ * The customer is told "received" only if at least one of the two worked.
+ * If neither worked, the customer sees an honest error and your email address.
+ * Nothing is ever reported as received when it was not.
+ *
+ * No email SDK is used: to change provider, replace `sendEmail`.
  */
 
-export type Delivery = { status: "sent" } | { status: "logged" } | { status: "not_configured" } | { status: "failed" };
+export type Delivery =
+  | { status: "received"; saved: boolean; emailed: boolean }
+  | { status: "not_configured" }
+  | { status: "failed" };
 
 type Meta = { receivedAt: string; ip: string; userAgent: string };
 type Attachment = { filename: string; bytes: Buffer };
@@ -51,7 +52,7 @@ function emailSettings() {
   };
 }
 
-async function sendEmail(apiKey: string, to: string, from: string, email: Email): Promise<Delivery> {
+async function sendEmail(apiKey: string, to: string, from: string, email: Email): Promise<boolean> {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -68,44 +69,45 @@ async function sendEmail(apiKey: string, to: string, from: string, email: Email)
       signal: AbortSignal.timeout(15_000),
     });
 
-    if (response.ok) return { status: "sent" };
+    if (response.ok) return true;
 
     const detail = await response.text().catch(() => "");
     console.error(`[mail] Resend rejected the email (HTTP ${response.status}): ${detail.slice(0, 300)}`);
-    return { status: "failed" };
+    return false;
   } catch (error) {
     console.error("[mail] Could not reach Resend:", error instanceof Error ? error.message : error);
-    return { status: "failed" };
+    return false;
   }
 }
 
-async function deliver(email: Email, devLog: { file: string; record: unknown; uploadFolder?: string }): Promise<Delivery> {
+/** Saves the submission and emails it. Reports honestly which of the two worked. */
+async function receive(kind: SubmissionKind, reference: string, record: Record<string, unknown>, email: Email): Promise<Delivery> {
+  const saved = await saveSubmission(kind, reference, record, email.attachments);
+
   const { apiKey, to, from } = emailSettings();
-  if (apiKey && to) return sendEmail(apiKey, to, from, email);
+  const emailConfigured = Boolean(apiKey && to);
+  const emailed = emailConfigured ? await sendEmail(apiKey as string, to as string, from, email) : false;
 
-  if (process.env.NODE_ENV !== "production") {
-    const folder = join(process.cwd(), ".data");
-    await mkdir(folder, { recursive: true });
-    await appendFile(join(folder, devLog.file), JSON.stringify(devLog.record) + "\n", "utf8");
-    if (devLog.uploadFolder && email.attachments?.length) {
-      const uploads = join(folder, "uploads", devLog.uploadFolder);
-      await mkdir(uploads, { recursive: true });
-      for (const file of email.attachments) await writeFile(join(uploads, file.filename), file.bytes);
-    }
-    console.info(`[mail] Email is not configured. Saved to .data/${devLog.file} (development only).`);
-    return { status: "logged" };
+  if (saved || emailed) {
+    console.info(`[inbox] ${kind} ${reference} received (saved: ${saved ? "yes" : "no"}, emailed: ${emailed ? "yes" : "no"})`);
+    return { status: "received", saved, emailed };
   }
 
-  console.error("[mail] RESEND_API_KEY and CONTACT_TO_EMAIL are not set, so the submission could not be delivered.");
-  return { status: "not_configured" };
+  if (!emailConfigured) {
+    console.error(`[inbox] ${kind} ${reference} LOST: it could not be saved on this server and email is not configured.`);
+    return { status: "not_configured" };
+  }
+  console.error(`[inbox] ${kind} ${reference} LOST: it could not be saved and the email could not be sent.`);
+  return { status: "failed" };
 }
 
 /* ------------------------------------------------------------------ */
-/* Contact form                                                        */
+/* Ask a question (contact form)                                       */
 /* ------------------------------------------------------------------ */
 
-export async function deliverInquiry(inquiry: Inquiry, meta: Meta): Promise<Delivery> {
+export async function deliverInquiry(reference: string, inquiry: Inquiry, meta: Meta): Promise<Delivery> {
   const rows: [string, string][] = [
+    ["Reference", reference],
     ["Name", inquiry.name],
     ["Email", inquiry.email],
     ["Company", inquiry.company || "Not given"],
@@ -115,14 +117,16 @@ export async function deliverInquiry(inquiry: Inquiry, meta: Meta): Promise<Deli
     ["Received", meta.receivedAt],
   ];
 
-  return deliver(
+  return receive(
+    "inquiries",
+    reference,
+    { kind: "inquiry", reference, ...meta, inquiry },
     {
-      subject: `New project inquiry: ${inquiry.name}`,
+      subject: `New question ${reference}: ${inquiry.name}`,
       replyTo: inquiry.email,
-      text: [`New project inquiry from the ${site.name} website`, "", ...rows.map(([label, value]) => `${label}: ${value}`)].join("\n"),
-      html: wrap("New project inquiry", table(rows) + `<p style="margin:24px 0 0;font-size:12px;color:#888">Reply to this email to answer ${escapeHtml(inquiry.name)} directly.</p>`),
+      text: [`New question from the ${site.name} website`, "", ...rows.map(([label, value]) => `${label}: ${value}`)].join("\n"),
+      html: wrap("New question", table(rows) + `<p style="margin:24px 0 0;font-size:12px;color:#888">Reply to this email to answer ${escapeHtml(inquiry.name)} directly.</p>`),
     },
-    { file: "inquiries.jsonl", record: { ...meta, ...inquiry } },
   );
 }
 
@@ -130,7 +134,7 @@ export async function deliverInquiry(inquiry: Inquiry, meta: Meta): Promise<Deli
 /* Payments                                                            */
 /* ------------------------------------------------------------------ */
 
-/** Tells you a payment arrived. Sent after Stripe's signed message has been verified. */
+/** Tells you a payment arrived. Called after Stripe's signed message has been verified. */
 export async function deliverPaymentNotice(payment: {
   reference: string;
   amountCents: number;
@@ -145,19 +149,21 @@ export async function deliverPaymentNotice(payment: {
     ["Mode", payment.live ? "LIVE" : "TEST (no real money)"],
     ["Stripe event", payment.eventId],
   ];
-  return deliver(
+  return receive(
+    "payments",
+    payment.eventId.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60) || "event",
+    { kind: "payment", receivedAt: new Date().toISOString(), ...payment },
     {
       subject: `${payment.live ? "Payment received" : "TEST payment"}: ${payment.reference} (${amount})`,
       replyTo: emailSettings().to ?? site.email,
       text: [`A payment was completed through the ${site.name} website.`, "", ...rows.map(([label, value]) => `${label}: ${value}`), "", "Check your Stripe dashboard before starting work."].join("\n"),
       html: wrap("Payment completed", table(rows) + `<p style="margin:24px 0 0;font-size:12px;color:#888">Check your Stripe dashboard before starting work.</p>`),
     },
-    { file: "payments.jsonl", record: { receivedAt: new Date().toISOString(), ...payment } },
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Project builder                                                     */
+/* Place an order (project builder)                                    */
 /* ------------------------------------------------------------------ */
 
 export type ProjectRequest = {
@@ -209,19 +215,21 @@ export async function deliverProjectRequest(request: ProjectRequest, pictures: A
   const section = (title: string, rows: [string, string][]) => [title.toUpperCase(), ...rows.map(([label, value]) => `${label}: ${value}`), ""];
   const html =
     table(who) +
-    `<h3 style="font-size:15px;margin:22px 0 6px">Project</h3>${table(what)}` +
+    `<h3 style="font-size:15px;margin:22px 0 6px">Order</h3>${table(what)}` +
     `<h3 style="font-size:15px;margin:22px 0 6px">Preliminary estimate (calculated by the website, not yet a quote)</h3>${table(price)}` +
     `<h3 style="font-size:15px;margin:22px 0 6px">Their vision</h3>${table(vision)}` +
     `<p style="margin:24px 0 0;font-size:12px;color:#888">Reply to this email to answer ${escapeHtml(contact.name)} directly. Links were typed by the customer: check an address before opening it.</p>`;
 
-  return deliver(
+  return receive(
+    "orders",
+    reference,
+    { kind: "order", ...meta, reference, contact, config, estimate, brief, pictures: pictures.map((file) => file.filename) },
     {
-      subject: `New project request ${reference}: ${contact.name}`,
+      subject: `New order ${reference}: ${contact.name}`,
       replyTo: contact.email,
-      text: [...section("Customer", who), ...section("Project", what), ...section("Preliminary estimate", price), ...section("Their vision", vision)].join("\n"),
-      html: wrap(`New project request ${reference}`, html),
+      text: [...section("Customer", who), ...section("Order", what), ...section("Preliminary estimate", price), ...section("Their vision", vision)].join("\n"),
+      html: wrap(`New order ${reference}`, html),
       attachments: pictures,
     },
-    { file: "project-requests.jsonl", record: { ...meta, reference, contact, config, estimate, brief, pictures: pictures.length }, uploadFolder: reference },
   );
 }

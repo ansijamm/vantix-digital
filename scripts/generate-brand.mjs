@@ -1,7 +1,7 @@
 /**
- * Vantlix Digital — brand asset generator (the editable source of the logo).
+ * Vantix Digital — brand asset generator (the editable source of the logo).
  *
- * Draws the Wing emblem and the VANTLIX DIGITAL wordmark from the numbers in
+ * Draws the Wing emblem and the VANTIX DIGITAL wordmark from the numbers in
  * this file and writes every SVG logo file into public/brand/.
  *
  *   npm run brand        writes the SVG files
@@ -11,7 +11,7 @@
  * this script. If a designer later supplies finished logo files, save them into
  * public/brand/ under the same file names and stop running this script.
  *
- * File names:  vantlix-digital-<lockup>-<finish>.svg
+ * File names:  vantix-digital-<lockup>-<finish>.svg
  *   lockups   logo-horizontal · logo-stacked · emblem · wordmark · wordmark-stacked
  *   finishes  silver   polished chrome, for dark backgrounds (the primary logo)
  *             white    flat, for dark backgrounds
@@ -25,8 +25,8 @@ import { fileURLToPath } from "node:url";
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "brand");
 mkdirSync(OUT, { recursive: true });
 
-const NAME = "Vantlix Digital";
-const FILE = "vantlix-digital";
+const NAME = "Vantix Digital";
+const FILE = "vantix-digital";
 const INK = "#050506";
 const CARBON = "#0a0a0c";
 
@@ -160,7 +160,7 @@ function glyphs(w) {
 const drawGlyph = (glyph, x, y, s) => (glyph.path ? glyph.path(x, y, s) : glyph.shapes.map((shape) => poly(move(shape, x, y, s))).join(""));
 
 /** Optical spacing: how much of the normal gap each pair of letters gets. */
-const PAIRS = { AN: 0.7, NT: 0.85, TL: 0.6, LI: 0.7, IX: 0.85, TA: 0.65, AL: 0.6 };
+const PAIRS = { AN: 0.7, NT: 0.85, TI: 0.7, IX: 0.85, TA: 0.65, AL: 0.6 };
 
 /** Lays out a word and returns its path text and width. `gap` is the space between letters. */
 function word(text, set, gap, x = 0, y = 0, s = 1) {
@@ -192,32 +192,32 @@ function wordJustified(text, set, width, x, y, s) {
     .join("");
 }
 
-/* The wordmark: VANTLIX heavy, DIGITAL light, both leaning forward. */
+/* The wordmark: VANTIX heavy, DIGITAL light, both leaning forward. */
 const SLANT = 12; // degrees
 const TAN = Math.tan((SLANT * Math.PI) / 180);
 const HEAVY = glyphs(19);
 const LIGHT = glyphs(8);
-const SMALL = glyphs(12); // DIGITAL when it sits small under VANTLIX
-const VANTLIX = word("VANTLIX", HEAVY, 13);
+const SMALL = glyphs(12); // DIGITAL when it sits small under VANTIX
+const VANTIX = word("VANTIX", HEAVY, 13);
 const WORD_GAP = 58;
-const DIGITAL = word("DIGITAL", LIGHT, 26, VANTLIX.width + WORD_GAP);
-const LINE_W = VANTLIX.width + WORD_GAP + (DIGITAL.width) + TAN * 100;
+const DIGITAL = word("DIGITAL", LIGHT, 26, VANTIX.width + WORD_GAP);
+const LINE_W = VANTIX.width + WORD_GAP + (DIGITAL.width) + TAN * 100;
 const STACK_GAP = 46;
 const STACK_S = 0.34;
 const STACK_H = 100 + STACK_GAP + 100 * STACK_S;
-const STACK_W = VANTLIX.width + TAN * STACK_H;
+const STACK_W = VANTIX.width + TAN * STACK_H;
 
-/** VANTLIX DIGITAL on one line. The slant moves the baseline left, so the group is pushed right to compensate. */
+/** VANTIX DIGITAL on one line. The slant moves the baseline left, so the group is pushed right to compensate. */
 const line = (f, id, x, y) =>
   `\n  <g transform="translate(${n(x + TAN * 100)} ${n(y)}) skewX(${-SLANT})">` +
-  `<path fill-rule="evenodd" fill="${f.word(id)}" d="${VANTLIX.d}"/>` +
+  `<path fill-rule="evenodd" fill="${f.word(id)}" d="${VANTIX.d}"/>` +
   `<path fill-rule="evenodd" fill="${f.descriptor}" d="${DIGITAL.d}"/></g>`;
 
-/** VANTLIX above DIGITAL. */
+/** VANTIX above DIGITAL. */
 const stack = (f, id, x, y) =>
   `\n  <g transform="translate(${n(x + TAN * STACK_H)} ${n(y)}) skewX(${-SLANT})">` +
-  `<path fill-rule="evenodd" fill="${f.word(id)}" d="${VANTLIX.d}"/>` +
-  `<path fill-rule="evenodd" fill="${f.descriptor}" d="${wordJustified("DIGITAL", SMALL, VANTLIX.width, 0, 100 + STACK_GAP, STACK_S)}"/></g>`;
+  `<path fill-rule="evenodd" fill="${f.word(id)}" d="${VANTIX.d}"/>` +
+  `<path fill-rule="evenodd" fill="${f.descriptor}" d="${wordJustified("DIGITAL", SMALL, VANTIX.width, 0, 100 + STACK_GAP, STACK_S)}"/></g>`;
 
 /* ------------------------------------------------------------------ */
 /* Finishes                                                            */
@@ -285,13 +285,13 @@ for (const [finish, f] of Object.entries(FINISHES)) {
   // Emblem on its own, in a square. The white version is also the outline of the 3D hero emblem.
   files[`${FILE}-emblem-${finish}.svg`] = svg(120, 120, f.emblem(fit(base, { x: 6, y: 6, w: 108, h: 108 }), id), f.defs(id), `${NAME} emblem`);
 
-  // Wordmark, one line: VANTLIX DIGITAL.
+  // Wordmark, one line: VANTIX DIGITAL.
   files[`${FILE}-wordmark-${finish}.svg`] = svg(LINE_W, 100, line(f, id, 0, 0), f.defs(id));
 
-  // Wordmark, stacked: VANTLIX above DIGITAL.
+  // Wordmark, stacked: VANTIX above DIGITAL.
   files[`${FILE}-wordmark-stacked-${finish}.svg`] = svg(STACK_W, STACK_H, stack(f, id, 0, 0), f.defs(id));
 
-  // Horizontal logo: emblem + VANTLIX DIGITAL on one line. Used in the website header.
+  // Horizontal logo: emblem + VANTIX DIGITAL on one line. Used in the website header.
   {
     const H = 150;
     const mark = fit(base, { x: 0, y: 12, w: 9999, h: 126 }, "left");

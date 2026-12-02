@@ -10,7 +10,7 @@ import { heroState } from "@/lib/scroll";
  * The 3D emblem is extruded from this SVG file. Replace the file and the 3D
  * emblem follows, as long as the new file is drawn with filled paths.
  */
-const EMBLEM_URL = "/brand/vantlix-digital-emblem-white.svg";
+const EMBLEM_URL = "/brand/vantix-digital-emblem-white.svg";
 
 /** Size of the emblem in scene units (the camera sees about 4.6 units of height). */
 const EMBLEM_SIZE = 3.8;

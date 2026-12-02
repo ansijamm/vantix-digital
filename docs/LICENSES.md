@@ -2,7 +2,7 @@
 
 This file lists the third-party software and fonts the website uses. Versions and license names were read from the installed packages on 1 December 2026.
 
-Your own code, text, logo and artwork are **not** covered by any of these licenses. They belong to Vantlix Digital.
+Your own code, text, logo and artwork are **not** covered by any of these licenses. They belong to Vantix Digital.
 
 ## Software shipped to visitors (runs in the browser or on the server)
 
@@ -54,7 +54,7 @@ This is a plain-language summary, not legal advice. The license texts themselves
 
 The fonts are downloaded once at build time by Next.js (`next/font`) and then served from your own website. Visitors' browsers make no requests to Google. The Open Font License allows free commercial use; the fonts may not be sold on their own.
 
-The logo does **not** use any font. Every letter of the VANTLIX DIGITAL wordmark is drawn as a shape in `scripts/generate-brand.mjs`, so the logo carries no font license.
+The logo does **not** use any font. Every letter of the VANTIX DIGITAL wordmark is drawn as a shape in `scripts/generate-brand.mjs`, so the logo carries no font license.
 
 ## Indirect dependencies
 

@@ -1,5 +1,5 @@
 /**
- * Vantlix Digital — create a signed payment link for an agreed amount.
+ * Vantix Digital — create a signed payment link for an agreed amount.
  *
  *   npm run pay-link -- --ref VD-261201-ABC123 --amount 600 --label "Deposit" --days 14
  *

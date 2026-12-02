@@ -1,6 +1,6 @@
-# Vantlix Digital — website
+# Vantix Digital — website
 
-The source code of the Vantlix Digital website: a Next.js site with a 3D animated hero, scroll-driven sections, a portfolio and a working project inquiry form.
+The source code of the Vantix Digital website: a Next.js site with a 3D animated hero, scroll-driven sections, a portfolio and a working project inquiry form.
 
 ```powershell
 npm install
@@ -26,4 +26,4 @@ Everything you need to run, edit, deploy and hand over this project is in the [`
 | [docs/BRAND.md](docs/BRAND.md) | Logo system, colors and typography |
 | [docs/LICENSES.md](docs/LICENSES.md) | Third-party software and font licenses |
 
-© Vantlix Digital. All rights reserved.
+© Vantix Digital. All rights reserved.

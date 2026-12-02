@@ -26,16 +26,18 @@ function problemFor(code: string | undefined): Problem {
     case "too_fast":
       return { text: "Please take a moment to review your message, then send it again.", offerEmail: false };
     case "not_configured":
-      return { text: "Our form cannot send messages at the moment. Please email us directly:", offerEmail: true };
+      return { text: "Your question was not received: our form cannot take messages at the moment. Please email us directly:", offerEmail: true };
     case "delivery_failed":
-      return { text: "Your message could not be delivered. Please try again, or email us directly:", offerEmail: true };
+      return { text: "Your question was not received. Please try again, or email us directly:", offerEmail: true };
+    case "forbidden":
+      return { text: "Your question was not received. Please reload this page and try again, or email us directly:", offerEmail: true };
     case "network":
       return {
-        text: "We could not reach the server. Please check your connection and try again, or email us directly:",
+        text: "Your question was not sent: we could not reach the server. Please check your connection and try again, or email us directly:",
         offerEmail: true,
       };
     default:
-      return { text: "Something went wrong while sending. Please try again, or email us directly:", offerEmail: true };
+      return { text: "Your question was not received: something went wrong. Please try again, or email us directly:", offerEmail: true };
   }
 }
 
@@ -68,16 +70,20 @@ function Field({
   );
 }
 
-export function InquiryForm() {
+/**
+ * The "Ask a question" form.
+ * `about` names what the visitor was looking at (for example a theme), and starts the message for them.
+ */
+export function InquiryForm({ about }: { about?: string }) {
   const uid = useId();
   const fieldId = (name: string) => `${uid}-${name}`;
 
-  const [values, setValues] = useState<Inquiry>(emptyInquiry);
+  const [values, setValues] = useState<Inquiry>(() => ({ ...emptyInquiry, message: about ? `About the ${about} theme: ` : "" }));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<Problem>(NO_PROBLEM);
   const [sentTo, setSentTo] = useState("");
-  const [savedLocally, setSavedLocally] = useState(false);
+  const [reference, setReference] = useState("");
   const [trap, setTrap] = useState("");
 
   const form = useRef<HTMLFormElement>(null);
@@ -128,13 +134,14 @@ export function InquiryForm() {
       const result = (await response.json().catch(() => null)) as {
         ok?: boolean;
         error?: string;
-        delivery?: string;
+        reference?: string;
         fieldErrors?: FieldErrors;
       } | null;
 
+      // The server answers "ok" only after the question has really been saved or emailed.
       if (response.ok && result?.ok) {
         setSentTo(checked.data.email);
-        setSavedLocally(result.delivery === "logged");
+        setReference(result.reference ?? "");
         setValues(emptyInquiry);
         setStatus("success");
         return;
@@ -179,18 +186,17 @@ export function InquiryForm() {
             <circle cx="22" cy="22" r="21" stroke="#c7c9ce" strokeOpacity="0.5" />
             <path d="m14 22.5 5.5 5.5L30.5 17" stroke="#f5f5f6" strokeWidth="1.6" />
           </svg>
-          <h3 className="mt-7 text-3xl font-light tracking-[-0.02em] text-snow">Thank you. Your inquiry is in.</h3>
+          <h3 className="mt-7 text-3xl font-light tracking-[-0.02em] text-snow">Thank you. We have your question.</h3>
           <p className="mt-4 max-w-md leading-relaxed text-ash">
-            We will reply to <span className="break-all text-platinum">{sentTo}</span> to arrange a conversation.
+            We reply within one business day, to <span className="break-all text-platinum">{sentTo}</span>.
           </p>
-          {savedLocally && (
-            <p className="mt-5 max-w-md rounded-lg border border-white/10 px-4 py-3 text-sm leading-relaxed text-ash">
-              Development mode: email is not configured, so this inquiry was saved to{" "}
-              <code className="font-mono text-platinum">.data/inquiries.jsonl</code> and no email was sent.
+          {reference && (
+            <p className="mt-5 text-sm text-ash">
+              Reference: <span className="font-mono text-platinum">{reference}</span>
             </p>
           )}
           <Button type="button" variant="ghost" arrow={false} className="mt-9" onClick={reset}>
-            Send another inquiry
+            Ask another question
           </Button>
         </motion.div>
       ) : (
@@ -199,7 +205,8 @@ export function InquiryForm() {
           ref={form}
           noValidate
           onSubmit={onSubmit}
-          aria-label="Project inquiry"
+          aria-label="Ask a question"
+          aria-busy={submitting}
           className="relative"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -296,14 +303,14 @@ export function InquiryForm() {
             </div>
 
             <div className="sm:col-span-2">
-              <Field id={fieldId("message")} label="About the project" error={errors.message}>
+              <Field id={fieldId("message")} label="Your question" error={errors.message}>
                 <textarea
                   id={fieldId("message")}
                   name="message"
                   required
                   rows={5}
                   maxLength={limits.message.max}
-                  placeholder="What does your business do, and what should the website achieve?"
+                  placeholder="Ask about prices, timing, what a theme includes, or tell us about your project."
                   className="field mt-1"
                   value={values.message}
                   onChange={(event) => set("message", event.target.value)}
@@ -345,8 +352,15 @@ export function InquiryForm() {
           </div>
 
           <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <Button type="submit" disabled={submitting} aria-disabled={submitting}>
-              {submitting ? "Sending…" : "Send inquiry"}
+            <Button type="submit" disabled={submitting} aria-disabled={submitting} arrow={!submitting}>
+              {submitting ? (
+                <>
+                  <span className="spinner" aria-hidden="true" />
+                  Sending…
+                </>
+              ) : (
+                "Send question"
+              )}
             </Button>
             <p className="max-w-xs text-sm leading-relaxed text-smoke">{contact.privacyNote}</p>
           </div>

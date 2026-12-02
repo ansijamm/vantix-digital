@@ -64,7 +64,7 @@ export function validateInquiry(input: Record<string, unknown>): ValidationResul
   if (data.timeline && !timelineOptions.includes(data.timeline)) errors.timeline = "Please choose one of the listed options.";
 
   if (data.message.length < limits.message.min)
-    errors.message = `Please tell us a little more about the project (at least ${limits.message.min} characters).`;
+    errors.message = `Please write a little more, so we can give you a useful answer (at least ${limits.message.min} characters).`;
   else if (data.message.length > limits.message.max)
     errors.message = `Please keep your message under ${limits.message.max} characters.`;
   else if ((data.message.match(/https?:\/\//gi) ?? []).length > 5) errors.message = "Please include no more than five links.";

@@ -93,7 +93,7 @@ export async function createCheckoutSession(request: PayRequest, secretKey: stri
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(request.amount),
-    "line_items[0][price_data][product_data][name]": `Vantlix Digital: ${request.label}`,
+    "line_items[0][price_data][product_data][name]": `Vantix Digital: ${request.label}`,
   });
 
   try {

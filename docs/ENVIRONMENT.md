@@ -9,7 +9,7 @@ Environment variables are settings that live outside the code: the public addres
 | `NEXT_PUBLIC_SITE_URL` | Yes, in production | No | `https://www.yourdomain.com` | The public address of the site, without a trailing slash. Used for canonical links, the sitemap, `robots.txt` and social sharing previews |
 | `RESEND_API_KEY` | Yes, for the form to send email | **Yes** | `re_...` | API key from your own Resend account |
 | `CONTACT_TO_EMAIL` | Yes, for the form to send email | No | `hello@yourdomain.com` | The inbox that receives inquiries |
-| `CONTACT_FROM_EMAIL` | No | No | `Vantlix Digital <website@yourdomain.com>` | The sender shown on inquiry emails. Defaults to Resend's test sender |
+| `CONTACT_FROM_EMAIL` | No | No | `Vantix Digital <website@yourdomain.com>` | The sender shown on inquiry emails. Defaults to Resend's test sender |
 | `STRIPE_SECRET_KEY` | Only for payments | **Yes** | `sk_test_...` | Your Stripe secret key. Use the test key until you decide to go live. Empty means payments are off |
 | `STRIPE_WEBHOOK_SECRET` | Only for payments | **Yes** | `whsec_...` | Lets the site verify that payment messages really come from Stripe |
 | `PAYMENT_LINK_SECRET` | Only for payments | **Yes** | a long random value | Signs the payment links you create. Make one with `npm run pay-link -- --new-secret` |
@@ -49,7 +49,7 @@ A `.env.local` file already exists on this computer. It holds a locally generate
 
 1. Create your own account at https://resend.com with an email address you control.
 2. **API Keys → Create API key.** Give it "Sending access". Copy it once and store it in your password manager. This is `RESEND_API_KEY`.
-3. **Before you own a domain:** leave `CONTACT_FROM_EMAIL` at its default (`Vantlix Digital <onboarding@resend.dev>`) and set `CONTACT_TO_EMAIL` to the same address your Resend account uses. Resend's test sender only delivers to the account owner.
+3. **Before you own a domain:** leave `CONTACT_FROM_EMAIL` at its default (`Vantix Digital <onboarding@resend.dev>`) and set `CONTACT_TO_EMAIL` to the same address your Resend account uses. Resend's test sender only delivers to the account owner.
 4. **After you own a domain:** in Resend, **Domains → Add domain**, add the DNS records it shows at your registrar, wait for "Verified", then set `CONTACT_FROM_EMAIL` to an address on that domain. `CONTACT_TO_EMAIL` can then be any inbox.
 
 ## Rotating a key

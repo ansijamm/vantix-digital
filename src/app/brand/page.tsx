@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 
 /**
- * /brand — the Vantlix Digital logo system on one page, for review and download.
+ * /brand — the Vantix Digital logo system on one page, for review and download.
  * It is not linked from the menu and search engines are asked not to index it.
  */
 
 export const metadata: Metadata = {
   title: "Brand identity",
-  description: "The Vantlix Digital logo system: emblem, wordmark, lockups, colors and typography.",
+  description: "The Vantix Digital logo system: emblem, wordmark, lockups, colors and typography.",
   robots: { index: false, follow: false },
 };
 
-const FILE = "/brand/vantlix-digital";
+const FILE = "/brand/vantix-digital";
 
 type Finish = { id: "silver" | "white" | "graphite" | "black"; name: string; note: string; dark: boolean };
 
@@ -60,10 +60,10 @@ export default function BrandPage() {
       <div className="shell">
         <p className="eyebrow">Brand identity</p>
         <h1 className="mt-5 max-w-4xl text-[clamp(2.4rem,6vw,4.5rem)] font-light leading-[1.03] tracking-[-0.035em] text-snow">
-          The Vantlix Digital <em className="accent">logo system.</em>
+          The Vantix Digital <em className="accent">logo system.</em>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">
-          An original identity drawn for Vantlix Digital. Every file below is a scalable SVG with a transparent background, and
+          An original identity drawn for Vantix Digital. Every file below is a scalable SVG with a transparent background, and
           each has a matching PNG export.
         </p>
 
@@ -81,11 +81,11 @@ export default function BrandPage() {
             </p>
             <p className="mt-4 leading-relaxed text-ash">
               The wordmark is drawn by hand from straight strokes and arcs, not typed in a font. Both words lean forward.
-              VANTLIX carries the weight; DIGITAL is lighter and more widely spaced.
+              VANTIX carries the weight; DIGITAL is lighter and more widely spaced.
             </p>
           </div>
           <Tile dark className="aspect-square lg:col-span-4 lg:col-start-7">
-            <img src={`${FILE}-emblem-silver.svg`} alt="Vantlix Digital emblem" className="w-4/5" />
+            <img src={`${FILE}-emblem-silver.svg`} alt="Vantix Digital emblem" className="w-4/5" />
           </Tile>
         </section>
 
@@ -119,7 +119,7 @@ export default function BrandPage() {
                             </a>
                             <a
                               className="link-line text-ash hover:text-snow"
-                              href={`/brand/png/vantlix-digital-${lockup.id}-${finish.id}.png`}
+                              href={`/brand/png/vantix-digital-${lockup.id}-${finish.id}.png`}
                               download
                             >
                               PNG

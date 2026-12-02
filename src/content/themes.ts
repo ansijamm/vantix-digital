@@ -1,5 +1,5 @@
 /**
- * The website themes sold in the Vantlix Digital store.
+ * The website themes sold in the Vantix Digital store.
  *
  * THERE ARE EXACTLY FOUR. Do not add a fifth without the owners' approval.
  * Prices are NOT stored here. They live in src/content/pricing.ts so that one

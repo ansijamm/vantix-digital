@@ -84,8 +84,11 @@ export default async function ThemePage({ params }: Props) {
                     </div>
                   ))}
                 </dl>
-                <ButtonLink href={`/start?theme=${theme.id}`} className="mt-7 w-full">
-                  Build with this theme
+                <ButtonLink href={`${site.cta.href}?theme=${theme.id}`} className="mt-7 w-full">
+                  {site.cta.label}
+                </ButtonLink>
+                <ButtonLink href={`${site.ask.href}?about=${theme.id}`} variant="ghost" arrow={false} className="mt-3 w-full">
+                  {site.ask.label}
                 </ButtonLink>
               </>
             )}

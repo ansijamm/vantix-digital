@@ -13,7 +13,7 @@ next-env.d.ts
 .env.*
 !.env.example
 
-# Local inquiry log written by the form in development
+# Orders and questions saved by the website. Customer data: never commit it.
 /.data/
 
 # Hosting

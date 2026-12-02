@@ -8,12 +8,12 @@ import { ImageResponse } from "next/og";
  * proportions are read from the file, so a replaced logo still fits.
  */
 
-export const alt = "Vantlix Digital — premium website design and development";
+export const alt = "Vantix Digital — premium website design and development";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const logo = await readFile(join(process.cwd(), "public", "brand", "vantlix-digital-logo-stacked-silver.svg"));
+  const logo = await readFile(join(process.cwd(), "public", "brand", "vantix-digital-logo-stacked-silver.svg"));
   const source = `data:image/svg+xml;base64,${logo.toString("base64")}`;
 
   const box = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(logo.toString("utf8"));

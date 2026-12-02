@@ -1,6 +1,6 @@
-# Vantlix Digital website — project overview
+# Vantix Digital website — project overview
 
-This is the complete source code of the Vantlix Digital website. It is a standard Next.js project. Nothing in it depends on Claude Code, on a particular developer or on a proprietary website builder: anyone who knows React can open this folder and continue the work.
+This is the complete source code of the Vantix Digital website. It is a standard Next.js project. Nothing in it depends on Claude Code, on a particular developer or on a proprietary website builder: anyone who knows React can open this folder and continue the work.
 
 ## Documents
 
@@ -82,7 +82,7 @@ Before publishing a change, run `npm run lint`, `npm run typecheck` and `npm run
 ## Folder map
 
 ```
-vantlix-digital/
+vantix-digital/
 ├─ docs/                      Documentation (you are here)
 ├─ public/brand/              Logo files, icons, PNG exports
 ├─ scripts/                   Logo generator, PNG export, payment link, payment self-check

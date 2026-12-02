@@ -26,7 +26,7 @@ All wording lives in `src/content/`. Text is written between quotation marks. Ke
 | Services | `src/content/services.ts` |
 | Portfolio | `src/content/projects.ts` |
 | Process stages | `src/content/process.ts` |
-| "Why Vantlix" points | `src/content/values.ts` |
+| "Why Vantix" points | `src/content/values.ts` |
 
 Section headlines (for example "Held to a higher standard.") are in the section files under `src/components/sections/`, near the top of each file, in the `title=` part.
 
@@ -97,18 +97,18 @@ Every logo on the site is a file in `public/brand/`. Replace a file with a new o
 
 | File | Used for |
 | --- | --- |
-| `vantlix-digital-logo-horizontal-silver.svg` | Header and footer |
-| `vantlix-digital-logo-stacked-silver.svg` | Page transition, social sharing image |
-| `vantlix-digital-emblem-silver.svg` | Hero, before the 3D version loads |
-| `vantlix-digital-emblem-white.svg` | **Shape of the 3D emblem** |
-| `vantlix-digital-wordmark-white.svg` | The oversized type in the hero and footer (wide screens) |
-| `vantlix-digital-wordmark-stacked-white.svg` | The same, on phones |
-| `vantlix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon |
+| `vantix-digital-logo-horizontal-silver.svg` | Header and footer |
+| `vantix-digital-logo-stacked-silver.svg` | Page transition, social sharing image |
+| `vantix-digital-emblem-silver.svg` | Hero, before the 3D version loads |
+| `vantix-digital-emblem-white.svg` | **Shape of the 3D emblem** |
+| `vantix-digital-wordmark-white.svg` | The oversized type in the hero and footer (wide screens) |
+| `vantix-digital-wordmark-stacked-white.svg` | The same, on phones |
+| `vantix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home-screen icons |
 
 Things to know when replacing them:
 
-- **3D emblem.** It is built from `vantlix-digital-emblem-white.svg`. A replacement must be drawn with filled shapes (paths), not strokes, text or embedded images.
+- **3D emblem.** It is built from `vantix-digital-emblem-white.svg`. A replacement must be drawn with filled shapes (paths), not strokes, text or embedded images.
 - **Oversized type.** The two wordmark files are used as stencils, so only their shape matters, not their colors. If a new wordmark has different proportions, update `--wordmark-ratio` and `--wordmark-stacked-ratio` near the top of `src/app/globals.css` to each file's width divided by its height.
 - **PNG files.** After changing any SVG, run `npm run brand:png` to regenerate the icons and the transparent PNG copies in `public/brand/png/`.
 
@@ -327,11 +327,11 @@ git revert <commit-id>
 Every `git push` copies the complete history to your GitHub account. To restore onto a new computer:
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/vantlix-digital.git
+git clone https://github.com/YOUR-USERNAME/vantix-digital.git
 ```
 
 ```powershell
-cd vantlix-digital; npm install
+cd vantix-digital; npm install
 ```
 
 Then recreate `.env.local` from your password manager (secrets are never in Git).
@@ -341,7 +341,7 @@ Then recreate `.env.local` from your password manager (secrets are never in Git)
 This creates a single file containing every committed file:
 
 ```powershell
-git archive --format=zip --output="..\vantlix-digital-backup.zip" HEAD
+git archive --format=zip --output="..\vantix-digital-backup.zip" HEAD
 ```
 
 Store the zip somewhere other than this computer. To restore: unzip it, then run `npm install`.

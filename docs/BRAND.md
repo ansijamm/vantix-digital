@@ -1,14 +1,14 @@
-# Vantlix Digital — brand guidelines
+# Vantix Digital — brand guidelines
 
-The identity was created for Vantlix Digital and belongs to it. This page records how it is built so it stays consistent in future work.
+The identity was created for Vantix Digital and belongs to it. This page records how it is built so it stays consistent in future work.
 
 See every variation on one page by running the site and opening **`/brand`** (for example http://localhost:3000/brand).
 
 ## The name
 
-The official name is **Vantlix Digital**. Always write it in full. In the logo it is set in capitals: VANTLIX DIGITAL.
+The official name is **Vantix Digital**. Always write it in full. In the logo it is set in capitals: VANTIX DIGITAL.
 
-Do not shorten it to "Vantlix", do not abbreviate it, and do not change the spelling.
+Do not shorten it to "Vantix", do not abbreviate it, and do not change the spelling.
 
 ## The emblem: "the Wing"
 
@@ -22,22 +22,22 @@ The owner chose it on 1 December 2026 from three directions (Wing, Diamond, Pixe
 
 ## The wordmark
 
-**VANTLIX** is custom-drawn in heavy capitals built from straight strokes. **DIGITAL** is drawn lighter and more widely spaced. Both lean forward by 12 degrees. Neither uses a font, so the logo carries no font license and looks identical everywhere.
+**VANTIX** is custom-drawn in heavy capitals built from straight strokes. **DIGITAL** is drawn lighter and more widely spaced. Both lean forward by 12 degrees. Neither uses a font, so the logo carries no font license and looks identical everywhere.
 ## Logo files
 
 Everything is in `public/brand/`. File names follow one pattern:
 
 ```
-vantlix-digital-<lockup>-<finish>.svg
+vantix-digital-<lockup>-<finish>.svg
 ```
 
 | Lockup | Use it for |
 | --- | --- |
-| `logo-horizontal` | The standard logo: emblem + VANTLIX DIGITAL on one line. Website header, email signatures, documents |
+| `logo-horizontal` | The standard logo: emblem + VANTIX DIGITAL on one line. Website header, email signatures, documents |
 | `logo-stacked` | Emblem above the name. Covers, social posts, promotional material |
 | `emblem` | The emblem alone. Small spaces, watermarks, app icons |
-| `wordmark` | VANTLIX DIGITAL on one line, no emblem |
-| `wordmark-stacked` | VANTLIX above DIGITAL, no emblem |
+| `wordmark` | VANTIX DIGITAL on one line, no emblem |
+| `wordmark-stacked` | VANTIX above DIGITAL, no emblem |
 
 | Finish | Background | Notes |
 | --- | --- | --- |
@@ -50,9 +50,9 @@ Also in the folder:
 
 | File | Purpose |
 | --- | --- |
-| `vantlix-digital-avatar.svg`, `vantlix-digital-avatar-1024.png` | Social profile picture, dark. The emblem sits inside the area a circular crop keeps |
-| `vantlix-digital-avatar-light.svg`, `vantlix-digital-avatar-light-1024.png` | Social profile picture, light |
-| `vantlix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon. Drawn heavier so it stays clear at 16 pixels |
+| `vantix-digital-avatar.svg`, `vantix-digital-avatar-1024.png` | Social profile picture, dark. The emblem sits inside the area a circular crop keeps |
+| `vantix-digital-avatar-light.svg`, `vantix-digital-avatar-light-1024.png` | Social profile picture, light |
+| `vantix-digital-favicon.svg`, `favicon-48.png` | Browser tab icon. Drawn heavier so it stays clear at 16 pixels |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Phone home-screen icons |
 | `png/` | A transparent-background PNG of every logo, for places that do not accept SVG |
 
@@ -64,13 +64,13 @@ SVG files are vector: sharp at any size, and editable in Figma, Illustrator, Ink
 
 | Place | File |
 | --- | --- |
-| Header and footer | `vantlix-digital-logo-horizontal-silver.svg` |
-| Page transition (loading curtain) | `vantlix-digital-logo-stacked-silver.svg` |
-| Hero, before the 3D version loads | `vantlix-digital-emblem-silver.svg` |
-| 3D hero emblem (its shape) | `vantlix-digital-emblem-white.svg` |
-| Oversized type in the hero and footer | `vantlix-digital-wordmark-white.svg` (wide screens), `vantlix-digital-wordmark-stacked-white.svg` (phones) |
-| Social sharing image | `vantlix-digital-logo-stacked-silver.svg` |
-| Browser tab | `vantlix-digital-favicon.svg` |
+| Header and footer | `vantix-digital-logo-horizontal-silver.svg` |
+| Page transition (loading curtain) | `vantix-digital-logo-stacked-silver.svg` |
+| Hero, before the 3D version loads | `vantix-digital-emblem-silver.svg` |
+| 3D hero emblem (its shape) | `vantix-digital-emblem-white.svg` |
+| Oversized type in the hero and footer | `vantix-digital-wordmark-white.svg` (wide screens), `vantix-digital-wordmark-stacked-white.svg` (phones) |
+| Social sharing image | `vantix-digital-logo-stacked-silver.svg` |
+| Browser tab | `vantix-digital-favicon.svg` |
 
 ## Using the logo
 
@@ -107,7 +107,7 @@ Use it sparingly: one accent word per headline and the primary button. Everythin
 ```n#ffffff → #b4b7bd → #5d6067 (the horizon line, at the middle) → #e2e3e6 → #9da0a7   (top to bottom)
 ```
 
-There is no accent color. Contrast comes from black against silver and from light against shadow. The four theme examples in the store use their own palettes on purpose: they show customers' possible websites, not the Vantlix Digital brand.
+There is no accent color. Contrast comes from black against silver and from light against shadow. The four theme examples in the store use their own palettes on purpose: they show customers' possible websites, not the Vantix Digital brand.
 
 ## Typography
 
@@ -132,4 +132,4 @@ Confident, plain and specific. Short sentences. Say what will be done and what t
 ## Notes
 
 - No trademark search or registration has been done for the name or the emblem. Winged V shapes are a common motif, so a check matters more for this emblem than for most. If the brand matters commercially, have a professional check it where you trade.
-- The Instagram handle supplied is `@vantix.digitals`, which is spelled differently from "Vantlix". It is shown exactly as supplied. If it was a typing slip, correct it in `src/content/site.ts`.
+- The Instagram handle supplied is `@vantix.digitals`, which is spelled differently from "Vantix". It is shown exactly as supplied. If it was a typing slip, correct it in `src/content/site.ts`.

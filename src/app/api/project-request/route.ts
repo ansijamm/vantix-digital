@@ -1,13 +1,13 @@
-import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { estimate, isValidConfig, normalizeConfig } from "@/lib/estimate";
 import { deliverProjectRequest } from "@/lib/mailer";
 import { isJpeg, uploadRules, validateBrief, validateContact } from "@/lib/project-request";
 import { rateLimit } from "@/lib/rate-limit";
 import { clientIp, isSameOrigin, logSecurityEvent } from "@/lib/request-guard";
+import { newReference } from "@/lib/store";
 
 /**
- * POST /api/project-request — receives the project builder.
+ * POST /api/project-request — receives the "Place an order" process.
  *
  * Protection, in order:
  *   1. Form uploads only, and a hard limit on the size of the whole request.
@@ -17,8 +17,9 @@ import { clientIp, isSameOrigin, logSecurityEvent } from "@/lib/request-guard";
  *   5. Every choice is checked against the price list and the price is
  *      calculated again here. A total sent by the browser is never used.
  *   6. Pictures: count and size limits, JPEG only, checked by the first and
- *      last bytes of the file, renamed by the server. They are attached to the
- *      email and never saved where the website could serve or run them.
+ *      last bytes of the file, renamed by the server. They are kept with the
+ *      order in the private data folder and attached to the email, never
+ *      anywhere the website could serve or run them.
  */
 
 export const runtime = "nodejs";
@@ -110,20 +111,18 @@ export async function POST(request: Request) {
     pictures.push({ filename: `reference-${pictures.length + 1}.jpg`, bytes });
   }
 
-  const now = new Date();
-  const reference = `VD-${now.toISOString().slice(2, 10).replace(/-/g, "")}-${randomBytes(3).toString("hex").toUpperCase()}`;
+  const reference = newReference();
 
   const delivery = await deliverProjectRequest(
     { reference, config, estimate: estimate(config), brief: brief.data, contact: contact.data },
     pictures,
-    { receivedAt: now.toISOString(), ip, userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300) },
+    { receivedAt: new Date().toISOString(), ip, userAgent: (request.headers.get("user-agent") ?? "").slice(0, 300) },
   );
 
+  // "ok" is sent only when the order was really saved, really emailed, or both.
   switch (delivery.status) {
-    case "sent":
-      return reply({ ok: true, reference, delivery: "sent" });
-    case "logged":
-      return reply({ ok: true, reference, delivery: "logged" });
+    case "received":
+      return reply({ ok: true, reference });
     case "not_configured":
       return reply({ ok: false, error: "not_configured" }, 503);
     default:
