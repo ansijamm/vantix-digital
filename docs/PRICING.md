@@ -2,7 +2,7 @@
 
 How the Vantlix Digital prices were set, what the market charges, and where to change a price.
 
-**Status: recommended prices, awaiting the owners' approval.** They are shown on the local site so you can judge them in context. Nothing has been published.
+**Status (1 December 2026): the four theme starting prices were chosen by the owner.** They are lower than first recommended (previously $1,200, $2,900, $6,500 and $950). Add-on prices and payment terms were kept as recommended. Nothing has been published.
 
 Internal cost and margin working is deliberately **not** in this file. It is kept in the private vault note "Vantlix Digital - Pricing (internal)".
 
@@ -50,16 +50,16 @@ Payment terms seen in the market: deposits of 25% to 50%, with 50% common under 
 
 ---
 
-## 3. Vantlix Digital recommended prices
+## 3. Vantlix Digital prices
 
-These are **our recommendations**, not market data. Each sits inside the market range for comparable work.
+These are **our own prices**, not market data. Each sits inside the market range for comparable work.
 
 | Theme | From | Pages included | Extra page | Rounds of changes | Typical delivery | Where it sits |
 | --- | --- | --- | --- | --- | --- | --- |
-| Essential Studio | $1,200 | 4 | $150 | 2 | 2 to 3 weeks | Top of the template range, bottom of the freelance brochure range |
-| Modern Professional | $2,900 | 6 | $250 | 2 | 4 to 6 weeks | Between a small studio's entry package ($2,500) and its middle package ($4,500) |
-| Luxury Signature | $6,500 | 8 | $450 | 3 | 8 to 12 weeks | Upper half of the standard custom range, well below agency premium pricing |
-| Christmas Limited Edition | $950 | 1 | $200 | 1 | 1 to 2 weeks | Middle of the freelance landing page range |
+| Essential Studio | $900 | 4 | $150 | 2 | 2 to 3 weeks | Top of the one-week template range ($399 to $900), just below freelance brochure sites ($1,000 to $3,000) |
+| Modern Professional | $2,400 | 6 | $250 | 2 | 4 to 6 weeks | Just under a small studio's entry package ($2,500), with one more page |
+| Luxury Signature | $5,500 | 8 | $450 | 3 | 8 to 12 weeks | Middle of the standard custom range ($3,000 to $10,000), well below agency premium pricing |
+| Christmas Limited Edition | $750 | 1 | $200 | 1 | 1 to 2 weeks | Lower half of the freelance landing page range ($500 to $1,500) |
 
 Other figures in the price list:
 
@@ -84,9 +84,9 @@ Other figures in the price list:
 
 Payment structure used in the estimate (also awaiting approval): 50% deposit and 50% before launch under $5,000; 40% / 30% / 30% from $5,000 upward.
 
-**Why not cheaper.** Entry offers of $399 to $900 exist, but they are template installs with almost no tailoring. Matching them would leave little paid time per project.
+**Why not cheaper.** Entry offers of $399 to $900 exist, but most are template installs with almost no tailoring. Essential Studio now sits at the top of that band and includes tailoring to the brand, two rounds of changes and a launch. Going lower would leave little paid time per project.
 
-**Why not higher.** Vantlix Digital is new and its portfolio is demonstration work. Until there are real client projects and testimonials, prices near the bottom of each comparable range are easier to win. Review them after the first few projects.
+**Why not higher.** Vantlix Digital is new and its portfolio is demonstration work. Until there are real client projects and testimonials, prices near the bottom of each comparable range are easier to win. The owner chose the lower set for that reason. Review them after the first few projects: these prices leave less per hour than the first recommendation, so they are a launch position, not a permanent one.
 
 ---
 

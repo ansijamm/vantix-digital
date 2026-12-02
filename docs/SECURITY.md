@@ -130,7 +130,7 @@ All passed on 1 December 2026.
 | Attempt | Result |
 | --- | --- |
 | Valid request with two pictures, hostile file names (`../../evil.jpg`, `photo.php.jpg`) | Accepted, saved as `reference-1.jpg`, `reference-2.jpg` |
-| Browser sends its own total of $1 | Ignored. Server calculated $3,450 |
+| Browser sends its own total of $1 | Ignored. Server calculated $3,450, the correct figure at the prices in force during the test |
 | PNG file labelled as JPEG | Refused |
 | HTML file | Refused |
 | HTML file labelled as JPEG | Refused |

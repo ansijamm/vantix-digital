@@ -7,7 +7,8 @@ import type { ThemeId } from "./themes";
  * builder, the estimate emailed to you) is read from this file. Change a
  * number here and it changes everywhere. Never type a price anywhere else.
  *
- * STATUS: RECOMMENDED PRICES, AWAITING THE OWNERS' APPROVAL.
+ * STATUS (1 December 2026): the four theme starting prices were chosen by
+ * the owner. Add-on prices and payment terms were kept as recommended.
  * How they were worked out, and the market research behind them, is in
  * docs/PRICING.md. Nothing in this file is a confirmed quote.
  */
@@ -37,10 +38,10 @@ export type ThemePricing = {
 };
 
 export const themePricing: Record<ThemeId, ThemePricing> = {
-  "essential-studio": { from: 1200, pagesIncluded: 4, extraPage: 150, maxPages: 8, revisionRounds: 2, delivery: "2 to 3 weeks" },
-  "modern-professional": { from: 2900, pagesIncluded: 6, extraPage: 250, maxPages: 15, revisionRounds: 2, delivery: "4 to 6 weeks" },
-  "luxury-signature": { from: 6500, pagesIncluded: 8, extraPage: 450, maxPages: 20, revisionRounds: 3, delivery: "8 to 12 weeks" },
-  "christmas-limited-edition": { from: 950, pagesIncluded: 1, extraPage: 200, maxPages: 4, revisionRounds: 1, delivery: "1 to 2 weeks" },
+  "essential-studio": { from: 900,pagesIncluded: 4, extraPage: 150, maxPages: 8, revisionRounds: 2, delivery: "2 to 3 weeks" },
+  "modern-professional": { from: 2400,pagesIncluded: 6, extraPage: 250, maxPages: 15, revisionRounds: 2, delivery: "4 to 6 weeks" },
+  "luxury-signature": { from: 5500,pagesIncluded: 8, extraPage: 450, maxPages: 20, revisionRounds: 3, delivery: "8 to 12 weeks" },
+  "christmas-limited-edition": { from: 750,pagesIncluded: 1, extraPage: 200, maxPages: 4, revisionRounds: 1, delivery: "1 to 2 weeks" },
 };
 
 /* ------------------------------------------------------------------ */
