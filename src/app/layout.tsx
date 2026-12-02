@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
@@ -76,7 +77,11 @@ const structuredData = {
   ...(site.social.length > 0 ? { sameAs: site.social.map((item) => item.href) } : {}),
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // The random value set for this request by src/proxy.ts. Reading it also makes sure every page is
+  // rendered per request, which the Content Security Policy needs.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}>
       <body>
@@ -100,6 +105,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div className="grain" aria-hidden="true" />
 
         <script
+          nonce={nonce}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />

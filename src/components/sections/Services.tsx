@@ -16,7 +16,7 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="section-pad relative">
       <div className="shell">
         <SectionHeader
-          index="02"
+          index="03"
           label="Services"
           id="services-title"
           title={

@@ -62,7 +62,7 @@ export function Process() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Reveal>
-              <SectionLabel index="04" label="Process" />
+              <SectionLabel index="06" label="Process" />
             </Reveal>
             <Reveal>
               <h2 id="process-title" className="h-section mt-7">

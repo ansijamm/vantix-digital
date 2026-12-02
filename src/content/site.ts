@@ -6,6 +6,13 @@
 export type NavItem = { label: string; href: string };
 export type SocialLink = { label: string; href: string };
 
+/** Contact details exactly as supplied by the owners. Do not "correct" the spelling of a username. */
+type ContactConfig = {
+  phone: { display: string; href: string };
+  instagram: { handle: string; href: string };
+  discord: { username: string };
+};
+
 type SiteConfig = {
   /** The official name. Always written in full: "Vantlix Digital". */
   name: string;
@@ -13,6 +20,7 @@ type SiteConfig = {
   description: string;
   url: string;
   email: string;
+  contact: ContactConfig;
   nav: NavItem[];
   cta: NavItem;
   social: SocialLink[];
@@ -31,15 +39,24 @@ export const site: SiteConfig = {
   // Public contact address shown in the contact section and footer.
   email: "abduladelmailman@gmail.com",
 
+  contact: {
+    // The link assumes a United States number (+1).
+    phone: { display: "716-936-5478", href: "tel:+17169365478" },
+    // The handle is written exactly as supplied.
+    instagram: { handle: "@vantix.digitals", href: "https://www.instagram.com/vantix.digitals/" },
+    // A Discord username, not a server. There is no invite link.
+    discord: { username: "itspect" },
+  },
+
   nav: [
     { label: "About", href: "/#about" },
     { label: "Services", href: "/#services" },
+    { label: "Themes", href: "/themes" },
     { label: "Work", href: "/#work" },
     { label: "Process", href: "/#process" },
-    { label: "Why us", href: "/#why" },
   ],
 
-  cta: { label: "Start a project", href: "/#contact" },
+  cta: { label: "Start a project", href: "/start" },
 
   // Add your real profiles here, for example:
   //   { label: "Instagram", href: "https://www.instagram.com/your-handle" },

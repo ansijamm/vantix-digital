@@ -11,27 +11,13 @@ export const hero = {
     { text: "Built with ", accent: "precision." },
   ],
   lead: "Vantlix Digital designs and builds premium websites for businesses that want to look established, load fast and turn visitors into inquiries.",
-  primaryCta: { label: "Start a project", href: "/#contact" },
-  secondaryCta: { label: "View our work", href: "/#work" },
+  primaryCta: { label: "Start a project", href: "/start" },
+  secondaryCta: { label: "Explore the themes", href: "/#themes" },
 };
 
 export const about = {
   statement:
     "Vantlix Digital is a website design and development studio. We partner with businesses that take their image seriously, and build them websites that look exceptional, load quickly and are simple to run.",
-  principles: [
-    {
-      title: "Design-led",
-      text: "Every project starts with a considered visual direction, shaped around your brand rather than a template.",
-    },
-    {
-      title: "Engineered properly",
-      text: "Clean, modern code that is fast, accessible and built to be maintained for years.",
-    },
-    {
-      title: "Yours to own",
-      text: "You keep the code, the content and the accounts. No lock-in and no hidden dependencies.",
-    },
-  ],
 };
 
 export const servicesIntro =

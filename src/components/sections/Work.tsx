@@ -8,7 +8,7 @@ export function Work() {
     <section id="work" aria-labelledby="work-title" className="section-pad relative bg-carbon">
       <div className="shell">
         <SectionHeader
-          index="03"
+          index="05"
           label="Work"
           id="work-title"
           title={

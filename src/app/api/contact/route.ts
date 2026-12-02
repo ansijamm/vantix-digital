@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { validateInquiry } from "@/lib/inquiry";
 import { deliverInquiry } from "@/lib/mailer";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIp, isSameOrigin, logSecurityEvent } from "@/lib/request-guard";
 
 /**
  * POST /api/contact — receives the inquiry form.
@@ -31,21 +32,12 @@ export async function POST(request: Request) {
   }
 
   // Only accept submissions made from this website's own pages.
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (origin) {
-    let originHost = "";
-    try {
-      originHost = new URL(origin).host;
-    } catch {
-      originHost = "";
-    }
-    if (!host || originHost !== host) return reply({ ok: false, error: "forbidden" }, 403);
+  if (!isSameOrigin(request)) {
+    logSecurityEvent("contact refused", "cross-origin");
+    return reply({ ok: false, error: "forbidden" }, 403);
   }
-  const fetchSite = request.headers.get("sec-fetch-site");
-  if (fetchSite && fetchSite !== "same-origin") return reply({ ok: false, error: "forbidden" }, 403);
 
-  const ip = (request.headers.get("x-forwarded-for")?.split(",")[0] ?? request.headers.get("x-real-ip") ?? "unknown").trim();
+  const ip = clientIp(request);
   const limit = rateLimit(`contact:${ip}`);
   if (!limit.ok) return reply({ ok: false, error: "rate_limited" }, 429, { "Retry-After": String(limit.retryAfter) });
 

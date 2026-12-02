@@ -1,0 +1,5 @@
+# Keep the same line endings on every computer.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

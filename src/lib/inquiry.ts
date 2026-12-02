@@ -28,13 +28,13 @@ export const limits = {
   message: { min: 20, max: 4000 },
 };
 
-const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
+export const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
 // Control characters other than tab, line feed and carriage return.
 const CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
-const text = (value: unknown): string => (typeof value === "string" ? value.replace(CONTROL_CHARACTERS, "").trim() : "");
+export const text = (value: unknown): string => (typeof value === "string" ? value.replace(CONTROL_CHARACTERS, "").trim() : "");
 /** Single-line fields may not contain line breaks (also blocks email header injection). */
-const line = (value: unknown): string => text(value).replace(/[\r\n\t]+/g, " ").replace(/ {2,}/g, " ");
+export const line = (value: unknown): string => text(value).replace(/[\r\n\t]+/g, " ").replace(/ {2,}/g, " ");
 
 export type ValidationResult = { ok: true; data: Inquiry } | { ok: false; errors: FieldErrors };
 

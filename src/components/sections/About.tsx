@@ -57,17 +57,6 @@ export function About() {
                 </Fragment>
               ))}
             </p>
-
-            <div className="mt-16 grid gap-10 sm:grid-cols-3 md:mt-24">
-              {about.principles.map((principle, index) => (
-                <Reveal key={principle.title} delay={index * 0.08}>
-                  <div className="border-t border-white/[0.12] pt-6">
-                    <h3 className="text-lg font-medium text-snow">{principle.title}</h3>
-                    <p className="mt-3 leading-relaxed text-ash">{principle.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </div>
       </div>

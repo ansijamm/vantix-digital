@@ -1,10 +1,21 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
 
 // The 3D code (three.js) is loaded only in the browser, after the page is interactive.
 const EmblemCanvas = dynamic(() => import("./EmblemCanvas"), { ssr: false });
+
+/** If the 3D emblem fails for any reason, show nothing and keep the flat emblem. */
+class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 /** Can this device comfortably show the 3D emblem? */
 function canRender3d(): boolean {
@@ -71,7 +82,9 @@ export function HeroEmblem() {
 
       {use3d && (
         <div className={`absolute inset-0 transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}>
-          <EmblemCanvas onReady={() => setReady(true)} />
+          <Quiet>
+            <EmblemCanvas onReady={() => setReady(true)} />
+          </Quiet>
         </div>
       )}
     </div>

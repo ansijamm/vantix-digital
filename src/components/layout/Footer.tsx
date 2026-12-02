@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ButtonLink } from "@/components/ui/Button";
 import { TransitionLink } from "./TransitionLink";
 import { BackToTop, CurrentYear, FooterWordmark } from "./FooterParts";
@@ -38,10 +39,8 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-3">
-            <h2 className="eyebrow">Contact</h2>
-            <a href={`mailto:${site.email}`} className="link-line mt-6 inline-block break-all text-platinum hover:text-snow">
-              {site.email}
-            </a>
+            <h2 className="eyebrow sr-only">Contact</h2>
+            <ContactDetails compact />
 
             {site.social.length > 0 && (
               <>

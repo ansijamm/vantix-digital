@@ -378,6 +378,22 @@ for (const [finish, f] of Object.entries(FINISHES)) {
   );
 }
 
+// Weight studies of the emblem, kept for review on the /brand page. Not used elsewhere.
+{
+  mkdirSync(join(OUT, "studies"), { recursive: true });
+  const studies = { fine: { T: 15, t: 7, g: 4 }, standard: {}, bold: { T: 24, t: 12, g: 6 } };
+  const silver = FINISHES.silver;
+  for (const [label, params] of Object.entries(studies)) {
+    files[`studies/${FILE}-emblem-study-${label}.svg`] = svg(
+      120,
+      120,
+      silver.emblem(emblem(params), "s"),
+      silver.emblemDefs("s"),
+      `${NAME} emblem study, ${label}`,
+    );
+  }
+}
+
 for (const [name, contents] of Object.entries(files)) {
   writeFileSync(join(OUT, name), contents, "utf8");
 }

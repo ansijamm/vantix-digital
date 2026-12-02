@@ -45,7 +45,7 @@ export function Why() {
     <section id="why" aria-labelledby="why-title" className="section-pad relative bg-carbon">
       <div className="shell">
         <SectionHeader
-          index="05"
+          index="07"
           label="Why Vantlix Digital"
           id="why-title"
           title={

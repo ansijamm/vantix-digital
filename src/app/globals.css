@@ -565,6 +565,49 @@
   }
 }
 
+/* Theme examples (Christmas Limited Edition) */
+.demo-snow {
+  animation: demo-snow linear infinite;
+}
+
+.demo-twinkle {
+  animation: demo-twinkle 2.6s ease-in-out infinite;
+}
+
+.demo-sway {
+  transform-origin: 50% 100%;
+  animation: demo-sway 4s ease-in-out infinite;
+}
+
+@keyframes demo-snow {
+  from {
+    transform: translate3d(0, -20px, 0);
+  }
+  to {
+    transform: translate3d(18px, 1400px, 0);
+  }
+}
+
+@keyframes demo-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes demo-sway {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+
 @keyframes float-slow {
   0%,
   100% {
