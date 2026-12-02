@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Vantlix Digital">
+  <title>Vantlix Digital</title>
+  <defs>
+    <radialGradient id="a-glow" cx="0.5" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#26262b"/>
+      <stop offset="1" stop-color="#050506" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.42" stop-color="#dcdee2"/>
+      <stop offset="1" stop-color="#9da0a7"/>
+    </linearGradient>
+    <linearGradient id="a-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a9da4"/>
+      <stop offset="1" stop-color="#5d6067"/>
+    </linearGradient>
+    <linearGradient id="a-light" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f7f8"/>
+      <stop offset="1" stop-color="#a8abb1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#050506"/>
+  <rect width="1024" height="1024" fill="url(#a-glow)"/>
+  <path d="M300.03 276.48L402.43 276.48L563.2 633.74L512 747.52Z" fill="url(#a-blade)"/>
+  <path d="M425.47 276.48L471.55 276.48L574.72 505.74L574.72 608.14Z" fill="url(#a-shade)"/>
+  <path d="M574.72 505.74L677.89 276.48L723.97 276.48L574.72 608.14Z" fill="url(#a-light)"/>
+</svg>

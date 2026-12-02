@@ -1,0 +1,49 @@
+# Environment variables
+
+Environment variables are settings that live outside the code: the public address of the site and the secret key for sending email. They are never committed to Git.
+
+## The variables
+
+| Name | Required | Secret | Example | Purpose |
+| --- | --- | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Yes, in production | No | `https://www.yourdomain.com` | The public address of the site, without a trailing slash. Used for canonical links, the sitemap, `robots.txt` and social sharing previews |
+| `RESEND_API_KEY` | Yes, for the form to send email | **Yes** | `re_...` | API key from your own Resend account |
+| `CONTACT_TO_EMAIL` | Yes, for the form to send email | No | `hello@yourdomain.com` | The inbox that receives inquiries |
+| `CONTACT_FROM_EMAIL` | No | No | `Vantlix Digital <website@yourdomain.com>` | The sender shown on inquiry emails. Defaults to Resend's test sender |
+
+`NEXT_PUBLIC_SITE_URL` is read when the site is **built**. After changing it, redeploy.
+
+## What happens when they are missing
+
+| Situation | Behaviour |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` missing | The site works, but SEO links point to `http://localhost:3000`. Set it before going live |
+| Email variables missing, on your computer (`npm run dev`) | The form works and saves each inquiry to `.data/inquiries.jsonl`. The confirmation message says so |
+| Email variables missing, on the live site | The form does **not** pretend to succeed. The visitor sees a message asking them to email you directly, and the server log records the reason |
+| Email variables set but Resend rejects the message | The visitor is asked to try again or email you directly. The reason is written to the server log |
+
+## On your computer
+
+1. Copy `.env.example` to a new file named `.env.local` in the project folder.
+2. Fill in the values.
+3. Restart `npm run dev`.
+
+`.env.local` is ignored by Git. Never rename it to something that is not ignored, and never paste its contents into a chat, an email or a screenshot.
+
+## On Vercel
+
+1. Open your project on vercel.com.
+2. Go to **Settings → Environment Variables**.
+3. Add each name and value. Select the **Production** environment (and **Preview** if you want the form to work on preview links).
+4. Go to **Deployments**, open the latest one and choose **Redeploy** so the new values take effect.
+
+## Getting the Resend values
+
+1. Create your own account at https://resend.com with an email address you control.
+2. **API Keys → Create API key.** Give it "Sending access". Copy it once and store it in your password manager. This is `RESEND_API_KEY`.
+3. **Before you own a domain:** leave `CONTACT_FROM_EMAIL` at its default (`Vantlix Digital <onboarding@resend.dev>`) and set `CONTACT_TO_EMAIL` to the same address your Resend account uses. Resend's test sender only delivers to the account owner.
+4. **After you own a domain:** in Resend, **Domains → Add domain**, add the DNS records it shows at your registrar, wait for "Verified", then set `CONTACT_FROM_EMAIL` to an address on that domain. `CONTACT_TO_EMAIL` can then be any inbox.
+
+## Rotating a key
+
+If a key may have been exposed: delete it in Resend, create a new one, update it in Vercel and in `.env.local`, then redeploy.

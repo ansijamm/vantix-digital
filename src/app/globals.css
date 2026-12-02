@@ -1,0 +1,601 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Brand tokens — edit colors and fonts here                           */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Deep black → charcoal → metallic silver → white */
+  --color-ink: #050506;
+  --color-carbon: #0a0a0c;
+  --color-charcoal: #111113;
+  --color-graphite: #1a1a1d;
+  --color-steel: #2b2b30;
+  --color-smoke: #7c7e85;
+  --color-ash: #9c9ea5;
+  --color-silver: #c7c9ce;
+  --color-platinum: #e6e7ea;
+  --color-snow: #f5f5f6;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --header-h: 4.5rem;
+
+  /* Width / height of the two wordmark files in public/brand/. Update if those files change shape. */
+  --wordmark-ratio: 1268.3 / 100; /* vantlix-digital-wordmark-white.svg (one line) */
+  --wordmark-stacked-ratio: 586.3 / 180; /* vantlix-digital-wordmark-stacked-white.svg */
+
+  /* Brushed-silver gradient used for accent type and primary buttons. */
+  --metal: linear-gradient(180deg, #ffffff 0%, #eceef0 22%, #b9bcc2 52%, #8f9299 64%, #d5d7db 84%, #a4a7ad 100%);
+  --hairline: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--color-ink);
+    color: var(--color-platinum);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-silver);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-snow);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  select option {
+    background: var(--color-charcoal);
+    color: var(--color-snow);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout and type helpers                                             */
+/* ------------------------------------------------------------------ */
+
+@utility shell {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility section-pad {
+  padding-block: clamp(5.5rem, 11vw, 10.5rem);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+@utility h-section {
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  color: var(--color-snow);
+}
+
+@utility text-metal {
+  background-image: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@layer components {
+  /* Italic serif accent used inside headlines. */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.07em;
+    letter-spacing: -0.015em;
+    padding-right: 0.08em;
+    background-image: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    transform: translateY(-200%);
+    border-radius: 999px;
+    background: var(--color-snow);
+    padding: 0.7rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    transition: transform 0.3s var(--ease-expo);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Underline that draws in on hover. */
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    padding-bottom: 2px;
+    transition:
+      background-size 0.5s var(--ease-expo),
+      color 0.3s ease;
+  }
+
+  .link-line:hover,
+  .link-line:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Film grain over the whole page. One static layer, no blend mode. */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------------- Hero ---------------- */
+
+  .hero-light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(58% 52% at 74% 40%, rgba(196, 200, 208, 0.17), transparent 70%),
+      radial-gradient(42% 40% at 12% 8%, rgba(255, 255, 255, 0.05), transparent 70%),
+      linear-gradient(180deg, transparent 55%, var(--color-ink) 100%);
+  }
+
+  .intro-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .intro-line > span {
+    display: block;
+    animation: intro-rise 1.15s var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 95ms + 200ms);
+  }
+
+  .intro-fade {
+    animation: intro-fade 1.1s var(--ease-expo) both;
+    animation-delay: calc(var(--i, 0) * 95ms + 200ms);
+  }
+
+  .intro-emblem {
+    animation: intro-emblem 1.6s var(--ease-expo) both;
+    animation-delay: 150ms;
+  }
+
+  /*
+   * Oversized VANTLIX DIGITAL type. The shape comes from the SVG file, the silver from CSS.
+   * Phones use the stacked wordmark so the letters stay large; wider screens use one line.
+   */
+  .wordmark {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: var(--wordmark-stacked-ratio);
+    -webkit-mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
+    mask: url("/brand/vantlix-digital-wordmark-stacked-white.svg") center / contain no-repeat;
+    background: linear-gradient(180deg, #f6f7f8 0%, #c6c9ce 40%, #8d9097 100%);
+  }
+
+  @media (min-width: 768px) {
+    .wordmark {
+      aspect-ratio: var(--wordmark-ratio);
+      -webkit-mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
+      mask-image: url("/brand/vantlix-digital-wordmark-white.svg");
+      background: linear-gradient(180deg, #f6f7f8 0%, #c6c9ce 38%, #7b7d84 78%, #3a3a40 100%);
+    }
+  }
+
+  .wordmark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.8) 50%, transparent 62%);
+    transform: translateX(-110%);
+    animation: sheen 9s var(--ease-cine) 1.8s infinite;
+  }
+
+  .wordmark--intro {
+    animation: wordmark-in 1.5s var(--ease-expo) 0.55s both;
+  }
+
+  .wordmark.wordmark--dim {
+    background: linear-gradient(180deg, #45454b 0%, #2a2a2f 100%);
+  }
+
+  .wordmark--dim::after {
+    opacity: 0.35;
+    animation-duration: 12s;
+  }
+
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 3rem;
+    margin: 0.9rem auto 0;
+    background: linear-gradient(180deg, var(--color-silver), transparent);
+    transform-origin: top;
+    animation: cue 2.4s var(--ease-cine) infinite;
+  }
+
+  /* ---------------- Marquee ---------------- */
+
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 3.5rem;
+    min-width: 100%;
+    padding-right: 3.5rem;
+    animation: marquee 42s linear infinite;
+  }
+
+  /* ---------------- Spotlight surfaces ---------------- */
+
+  .spot {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.075), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.5), transparent 70%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .spot:hover::before,
+  .spot:hover::after,
+  .spot:focus-within::after {
+    opacity: 1;
+  }
+
+  /* ---------------- Buttons ---------------- */
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    border-radius: 999px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      transform 0.5s var(--ease-expo),
+      border-color 0.4s ease,
+      background-color 0.4s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn--primary {
+    background: linear-gradient(180deg, #ffffff 0%, #dcdee2 48%, #b3b6bc 100%);
+    color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 18px 40px -18px rgba(210, 214, 222, 0.45);
+  }
+
+  .btn--primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-expo);
+  }
+
+  .btn--primary:hover::before,
+  .btn--primary:focus-visible::before {
+    transform: translateX(120%);
+  }
+
+  .btn--primary:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 0 0 1px rgba(255, 255, 255, 0.3),
+      0 22px 50px -16px rgba(210, 214, 222, 0.6);
+  }
+
+  .btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--color-snow);
+  }
+
+  .btn--ghost:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn[disabled] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .btn__arrow {
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  .btn:hover .btn__arrow,
+  .btn:focus-visible .btn__arrow {
+    transform: translateX(4px);
+  }
+
+  /* ---------------- Form ---------------- */
+
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.85rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-snow);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-smoke);
+  }
+
+  .field:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .field:focus,
+  .field:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-snow);
+    box-shadow: 0 1px 0 0 var(--color-snow);
+  }
+
+  .field[aria-invalid="true"] {
+    border-bottom-color: #f0a8a0;
+    box-shadow: 0 1px 0 0 #f0a8a0;
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%239c9ea5' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.25rem center;
+  }
+
+  textarea.field {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  /* Honeypot field: off-screen for people, visible to simple bots. */
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyframes                                                           */
+/* ------------------------------------------------------------------ */
+
+@keyframes intro-rise {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-emblem {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wordmark-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28%, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-110%);
+  }
+  26%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: keep every state, drop the movement                  */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee__track {
+    animation: none !important;
+  }
+
+  .wordmark::after,
+  .scroll-cue::after {
+    display: none;
+  }
+}

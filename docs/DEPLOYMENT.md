@@ -1,0 +1,178 @@
+# Deployment
+
+How to put the website online using accounts that **you** own, and how to move it elsewhere later.
+
+Recommended setup: **GitHub** (code) → **Vercel** (hosting) → **your domain**.
+
+Whenever a step asks you to sign in, create an account, accept terms or pay, do that part yourself. Never share a password or an API key with anyone, including an AI assistant.
+
+---
+
+## Before you start
+
+- The project builds cleanly: `npm run build` finishes without errors.
+- You have an email address you will keep long-term. Use it for every account below.
+
+---
+
+## Step 1 — Tell Git who you are (once per computer)
+
+```powershell
+git config --global user.name "Your Name"
+```
+
+```powershell
+git config --global user.email "you@example.com"
+```
+
+The project already contains a local Git repository with the first commit.
+
+## Step 2 — Put the code on GitHub
+
+1. Create your account at https://github.com (free). Turn on two-factor authentication.
+2. Click **New repository**.
+   - Name: `vantlix-digital`
+   - Visibility: **Private** (recommended: the code is your business asset)
+   - Do **not** add a README, .gitignore or license. The project already has them.
+3. GitHub shows a page with commands. In a terminal in the project folder, run the two it lists under "push an existing repository". They look like this, with your username:
+
+```powershell
+git remote add origin https://github.com/YOUR-USERNAME/vantlix-digital.git
+```
+
+```powershell
+git push -u origin main
+```
+
+4. A browser window opens and asks you to sign in to GitHub. Sign in yourself.
+5. Refresh the repository page. Your files are there.
+
+From now on, `git push` uploads every new commit.
+
+## Step 3 — Host it on Vercel
+
+1. Go to https://vercel.com and choose **Continue with GitHub**, so the Vercel account is tied to your GitHub account.
+2. Read the plan terms. Vercel's free plan is meant for personal, non-commercial projects, so a business website may need the paid plan. Choose yourself.
+3. **Add New → Project**, then **Import** the `vantlix-digital` repository. If it is not listed, click **Adjust GitHub App Permissions** and give Vercel access to that one repository.
+4. Vercel detects Next.js. Leave the build settings as they are.
+5. Open **Environment Variables** and add the values described in Step 4.
+6. Click **Deploy**. After about a minute you get an address like `vantlix-digital.vercel.app`.
+
+## Step 4 — Environment variables
+
+Add these in Vercel under **Settings → Environment Variables** (details in [ENVIRONMENT.md](ENVIRONMENT.md)):
+
+| Name | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Your public address, for example `https://www.yourdomain.com`. Until you have a domain, use the `.vercel.app` address |
+| `RESEND_API_KEY` | From your Resend account |
+| `CONTACT_TO_EMAIL` | The inbox for inquiries |
+| `CONTACT_FROM_EMAIL` | Optional. See ENVIRONMENT.md |
+
+After adding or changing a variable: **Deployments → latest → Redeploy**.
+
+## Step 5 — Connect your domain
+
+Do this after you have bought a domain from a registrar of your choice.
+
+1. In Vercel: **Settings → Domains → Add**, type your domain (add both `yourdomain.com` and `www.yourdomain.com`).
+2. Vercel shows DNS records. Usually:
+   - an **A** record for `yourdomain.com`
+   - a **CNAME** record for `www`
+   Use the exact values Vercel displays.
+3. Sign in to your registrar, open the DNS settings for the domain and add those records.
+4. Wait. DNS changes take from a few minutes to a day. Vercel shows a tick when the domain is connected and issues the HTTPS certificate automatically.
+5. Choose which address is the main one (with or without `www`). Vercel redirects the other.
+6. Set `NEXT_PUBLIC_SITE_URL` to the main address and **redeploy**.
+7. In Resend, add and verify the same domain so inquiry emails can be sent from it (ENVIRONMENT.md).
+
+## Step 6 — Check the live site
+
+Go through this list on the real address:
+
+- [ ] The home page loads on a phone and on a computer
+- [ ] Every menu link scrolls to its section; the mobile menu opens and closes
+- [ ] Each portfolio card opens its page
+- [ ] Send a test inquiry. The confirmation appears **and** the email arrives in your inbox
+- [ ] Reply to that email. The reply is addressed to the person who filled in the form
+- [ ] `https://yourdomain.com/sitemap.xml` and `/robots.txt` show your real domain, not `localhost`
+- [ ] Share the address in a messaging app. The preview shows the Vantlix Digital image
+- [ ] The browser shows the padlock (HTTPS)
+- [ ] Optional: run a speed test at https://pagespeed.web.dev
+
+Then tell search engines about the site: add it in Google Search Console and submit `https://yourdomain.com/sitemap.xml`.
+
+## Updating the site later
+
+1. Change the files.
+2. Check locally: `npm run dev`, then `npm run build`.
+3. Save the change in Git and upload it:
+
+```powershell
+git add -A
+```
+
+```powershell
+git commit -m "Describe what changed"
+```
+
+```powershell
+git push
+```
+
+Vercel builds and publishes every push to `main` automatically, usually within a minute or two. Pushes to any other branch get their own preview address, which is a safe way to look at a change before it goes live.
+
+## Undoing a bad release
+
+- **Fastest:** Vercel → **Deployments** → pick the last good one → **Promote to Production** (or **Instant Rollback**).
+- **In the code:** `git revert <commit>` then `git push`.
+
+---
+
+## Moving to another host
+
+The site is a standard Next.js application. It is not tied to Vercel.
+
+### What any host needs
+
+- Node.js 20.9 or newer
+- The ability to run a Node server (the inquiry form needs a server route, so plain static file hosting is not enough)
+- The environment variables from Step 4
+
+### The universal recipe
+
+```powershell
+npm ci
+```
+
+```powershell
+npm run build
+```
+
+```powershell
+npm run start
+```
+
+`npm run start` serves the site on port 3000. Set the `PORT` environment variable to change it. Put it behind HTTPS (most hosts do this for you).
+
+### Options
+
+| Host type | Examples | Notes |
+| --- | --- | --- |
+| Next.js-aware platforms | Netlify, Render, Railway, AWS Amplify, Cloudflare (via their Next.js adapter) | Connect the GitHub repository, set the environment variables, deploy |
+| Your own server or VPS | Any Linux server | Run the universal recipe under a process manager such as systemd or PM2, behind Nginx or Caddy |
+| Containers | Any Docker host | Add `output: "standalone"` to `next.config.ts` and use the official Next.js Dockerfile example |
+
+### What changes when you move
+
+| Thing | What to do |
+| --- | --- |
+| DNS | Point the domain's records at the new host |
+| Environment variables | Re-enter them at the new host |
+| Rate limiting | The built-in limiter uses memory on each server. Behaviour is the same on any host |
+| Email | Nothing. Resend is independent of the host |
+| Vercel-only features | None are used. No Vercel Analytics, storage, cron or edge config |
+
+### If you want to drop the server entirely
+
+Replace the form's server route with a form service, then set `output: "export"` in `next.config.ts` to produce plain static files that any web host can serve. That is a code change in `src/components/contact/InquiryForm.tsx` and removal of `src/app/api/contact/`.

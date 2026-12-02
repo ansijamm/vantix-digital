@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1461.3 150" width="1461.3" height="150" role="img" aria-label="Vantlix Digital">
+  <title>Vantlix Digital</title>
+  <defs>
+    <linearGradient id="g-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a40"/>
+      <stop offset="0.5" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="g-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a8d94"/>
+      <stop offset="1" stop-color="#5d6067"/>
+    </linearGradient>
+    <linearGradient id="g-light" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#44464c"/>
+    </linearGradient>
+    <linearGradient id="g-word" gradientUnits="userSpaceOnUse" x1="0" y1="25" x2="0" y2="125">
+      <stop offset="0" stop-color="#2b2b30"/>
+      <stop offset="0.5" stop-color="#111113"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0L32.61 0L83.8 113.77L67.5 150Z" fill="url(#g-blade)"/>
+  <path d="M39.95 0L54.62 0L87.47 73.01L87.47 105.62Z" fill="url(#g-shade)"/>
+  <path d="M87.47 73.01L120.33 0L135 0L87.47 105.62Z" fill="url(#g-light)"/>
+  <path fill-rule="evenodd" fill="url(#g-word)" d="M193 25L212.8 25L243 90.65L273.2 25L293 25L247 125L239 125ZM307.3 25L315.3 25L361.3 125L341.5 125L332.3 105L290.3 105L281.1 125L261.3 125ZM311.3 59.35L325.86 91L296.74 91ZM371.3 125L371.3 25L393.3 25L445.3 99.29L445.3 25L463.3 25L463.3 125L441.3 125L389.3 50.71L389.3 125ZM475.3 25L563.3 25L563.3 41L528.3 41L528.3 125L510.3 125L510.3 41L475.3 41ZM571.3 25L589.3 25L589.3 109L643.3 109L643.3 125L571.3 125ZM653.3 25L671.3 25L671.3 125L653.3 125ZM683.3 25L705.7 25L731.3 59.78L756.9 25L779.3 25L742.5 75L779.3 125L756.9 125L731.3 90.22L705.7 125L683.3 125L720.1 75Z"/>
+  <path fill-rule="evenodd" fill="#5d6067" d="M841.3 25H881.3A50 50 0 0 1 881.3 125H841.3ZM851.3 35H881.3A40 40 0 0 1 881.3 115H851.3ZM961.3 25L971.3 25L971.3 125L961.3 125ZM1095.75 45.61A50 50 0 1 0 1105.05 70H1061.3V80H1094.99A40 40 0 1 1 1087.66 51.49ZM1135.3 25L1145.3 25L1145.3 125L1135.3 125ZM1179.3 25L1263.3 25L1263.3 35L1226.3 35L1226.3 125L1216.3 125L1216.3 35L1179.3 35ZM1326.3 25L1334.3 25L1375.3 125L1364.49 125L1352.19 95L1308.41 95L1296.11 125L1285.3 125ZM1330.3 41.61L1348.09 85L1312.51 85ZM1395.3 25L1405.3 25L1405.3 115L1461.3 115L1461.3 125L1395.3 125Z"/>
+</svg>

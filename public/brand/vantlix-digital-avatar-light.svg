@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Vantlix Digital">
+  <title>Vantlix Digital</title>
+  <defs>
+    <linearGradient id="l-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a40"/>
+      <stop offset="0.5" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="l-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a8d94"/>
+      <stop offset="1" stop-color="#5d6067"/>
+    </linearGradient>
+    <linearGradient id="l-light" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17171a"/>
+      <stop offset="1" stop-color="#44464c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#f5f5f6"/>
+  <path d="M300.03 276.48L402.43 276.48L563.2 633.74L512 747.52Z" fill="url(#l-blade)"/>
+  <path d="M425.47 276.48L471.55 276.48L574.72 505.74L574.72 608.14Z" fill="url(#l-shade)"/>
+  <path d="M574.72 505.74L677.89 276.48L723.97 276.48L574.72 608.14Z" fill="url(#l-light)"/>
+</svg>
