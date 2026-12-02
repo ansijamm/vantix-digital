@@ -21,8 +21,44 @@ export type FormBackend = "netlify" | "server";
 /** Decided when the site is built. "server" everywhere except on Netlify. */
 export const formBackend: FormBackend = process.env.NEXT_PUBLIC_FORM_BACKEND === "netlify" ? "netlify" : "server";
 
-/** Netlify only accepts form posts that are sent to a static file. This is that file. */
-const FORMS_ADDRESS = "/__forms.html";
+/**
+ * Netlify only accepts form posts that are addressed to a static file of the
+ * site. This small text file (public/__vantix-digital-inbox.txt) is that file.
+ * Its content does not matter.
+ */
+const INBOX_FILE = "__vantix-digital-inbox.txt";
+const ATTEMPTS = 3;
+
+/**
+ * Returns the address of the inbox file, written differently every time.
+ *
+ * WHY: found by testing on the live host on 2 December 2026. If anyone sends
+ * Netlify a form post it does not recognize, Netlify answers "not found" and
+ * then REMEMBERS that answer for the address, so every later post to the same
+ * address is refused too, real ones included, until the site is next published.
+ * One stray request could silence the forms.
+ *
+ * The same file can be addressed in a great many equivalent spellings (a
+ * letter written as itself or as its %-code). Netlify remembers answers per
+ * spelling, so a spelling nobody has used before always reaches the real form
+ * handler. Each send picks a new random one out of about a hundred million.
+ * The ".txt" ending is always left as it is.
+ */
+function freshAddress(): string {
+  const dot = INBOX_FILE.lastIndexOf(".");
+  let address = "/";
+  let changed = 0;
+  for (const char of INBOX_FILE.slice(0, dot)) {
+    if (Math.random() < 0.5) {
+      address += char;
+      continue;
+    }
+    const code = char.charCodeAt(0).toString(16);
+    address += `%${Math.random() < 0.5 ? code : code.toUpperCase()}`;
+    changed += 1;
+  }
+  return changed >= 4 ? address + INBOX_FILE.slice(dot) : freshAddress();
+}
 
 type Upload = { field: string; blob: Blob; filename: string };
 
@@ -40,27 +76,34 @@ export function newBrowserReference(): string {
  * and the form then tells the visitor plainly that nothing was received.
  *
  * Checked on the live host: a post Netlify does not recognize is answered
- * "404 not found", never "ok".
+ * "404 not found", never "ok". A refused post is tried again at a new address,
+ * because a refusal means nothing was stored.
  */
 async function post(form: "order" | "question", fields: Record<string, string>, uploads: Upload[] = []): Promise<boolean> {
-  try {
+  const send = (): Promise<Response> => {
     if (uploads.length === 0) {
-      const response = await fetch(FORMS_ADDRESS, {
+      return fetch(freshAddress(), {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({ "form-name": form, ...fields }).toString(),
       });
-      return response.ok;
     }
-
     // With pictures the browser must choose the encoding itself, so no Content-Type is set here.
     const data = new FormData();
     data.append("form-name", form);
     for (const [name, value] of Object.entries(fields)) data.append(name, value);
     for (const upload of uploads) data.append(upload.field, upload.blob, upload.filename);
-    const response = await fetch(FORMS_ADDRESS, { method: "POST", body: data });
-    return response.ok;
+    return fetch(freshAddress(), { method: "POST", body: data });
+  };
+
+  try {
+    for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
+      const response = await send();
+      if (response.ok) return true;
+    }
+    return false;
   } catch {
+    // The connection failed part-way. We cannot know what arrived, so we do not claim success.
     return false;
   }
 }

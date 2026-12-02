@@ -14,10 +14,19 @@ export function proxy(request: NextRequest) {
   const nonce = btoa(crypto.randomUUID());
   const development = process.env.NODE_ENV !== "production";
 
+  // On Netlify's free plan, Netlify adds its own small script to every page (the
+  // "Powered by Netlify" badge). It comes from this site's own address and carries
+  // no nonce. The strictest setting below would block it, which would amount to
+  // hiding the badge without paying for the plan that removes it. So on Netlify,
+  // script files from this site's own address are allowed, plus scripts with the
+  // nonce. Scripts from any other website stay blocked either way.
+  const onNetlify = process.env.NEXT_PUBLIC_FORM_BACKEND === "netlify";
+
   const policy = [
     "default-src 'self'",
-    // 'strict-dynamic' lets the scripts we trust load the rest of the app's own code.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ""}`,
+    // 'strict-dynamic' (used everywhere except Netlify): only scripts carrying the nonce may run,
+    // and they may load the rest of the app's own code.
+    `script-src 'self' 'nonce-${nonce}'${onNetlify ? "" : " 'strict-dynamic'"}${development ? " 'unsafe-eval'" : ""}`,
     // Animation libraries position elements with inline style attributes.
     "style-src 'self' 'unsafe-inline'",
     // blob: is used for the picture previews in the project builder, data: for the film-grain texture.

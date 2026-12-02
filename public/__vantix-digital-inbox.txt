@@ -1,0 +1,3 @@
+Vantix Digital. This file is the address that the website's forms are sent to
+when the site is hosted on Netlify. Its content does not matter. Do not delete
+or rename it without changing INBOX_FILE in src/lib/netlify-forms.ts as well.
